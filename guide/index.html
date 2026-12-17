@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d’utilisation Colony et Cigale · BigAnt Solutions</title>
+<meta name="description" content="Guide pas à pas pour utiliser Colony (caisse, réservations, bar) et Cigale (dépenses et trésorerie) de BigAnt Solutions.">
+<meta property="og:title" content="Guide d’utilisation Colony et Cigale">
+<meta property="og:description" content="Pas à pas : notes, chambres, bar, reçus, factures, rapports, dépenses et trésorerie.">
+<meta property="og:image" content="https://bigantsolutions.com/img/bigant-og.png">
+<link rel="icon" type="image/svg+xml" href="/img/bigant-mark.svg?v=2">
+<link rel="icon" type="image/png" href="/img/bigant-mark.png?v=2">
+<link rel="apple-touch-icon" href="/img/bigant-mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1d2320; --mute: #5a625d; --line: #e3e1da; --bg: #f6f5f1; --card: #fff;
+  --green: #0a7a4b; --green-soft: #e7f3ec; --orange: #b5530c; --orange-soft: #fdf4ec;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font: 16px/1.6 Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+h1, h2, h3, .logo { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.01em; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none !important; }
+
+header { position: sticky; top: 0; z-index: 10; background: rgba(246, 245, 241, 0.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.logo { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
+.logo svg { width: 40px; height: 40px; flex: none; }
+.logo .wm { display: flex; flex-direction: column; gap: 3px; }
+.logo .wm b { font-size: 24px; line-height: 0.95; font-weight: 700; letter-spacing: -0.02em; color: #14211C; }
+.logo .wm small { font: 600 9px/1 "Space Grotesk", sans-serif; letter-spacing: 0.4em; color: var(--green); }
+header nav { display: flex; align-items: center; gap: 20px; margin-left: auto; font-size: 15px; }
+header nav a { text-decoration: none; color: var(--mute); }
+header nav a:hover { color: var(--ink); }
+.lang { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 10px; font: 500 14px Inter, sans-serif; cursor: pointer; }
+.btn { display: inline-block; white-space: nowrap; text-decoration: none; border-radius: 10px; padding: 12px 20px; font-weight: 600; font-size: 15px; cursor: pointer; font-family: Inter, sans-serif; border: 0; }
+.btn.pri { background: var(--green); color: #fff; }
+.btn.pri:hover { background: #086640; }
+.btn.sec { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.btn.sm { padding: 8px 14px; font-size: 14px; }
+
+.hero { padding: 56px 0 28px; }
+.eyebrow { color: var(--green); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; margin: 12px 0 14px; max-width: 780px; }
+.hero p { font-size: 18px; color: var(--mute); max-width: 680px; }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+.layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; padding-bottom: 64px; }
+.toc { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; background: var(--card);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; }
+.toc summary { font: 600 13px Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mute); cursor: pointer; list-style: none; padding: 0 6px 8px; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc ol { list-style: none; counter-reset: s; }
+.toc li { counter-increment: s; }
+.toc li a { display: block; text-decoration: none; font-size: 14px; color: var(--mute); padding: 6px 8px 6px 34px; border-radius: 8px; position: relative; line-height: 1.35; }
+.toc li a::before { content: counter(s); position: absolute; left: 8px; top: 6px; width: 20px; text-align: right; font-variant-numeric: tabular-nums; color: #a3aaa5; }
+.toc li a:hover, .toc li a.on { background: var(--green-soft); color: var(--green); }
+
+.doc { min-width: 0; }
+.gs { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 32px; margin-bottom: 18px; }
+.gs h2 { font-size: clamp(22px, 2.6vw, 28px); margin-bottom: 12px; }
+.gs h3 { font-size: 18px; margin: 24px 0 8px; }
+.gs p { margin: 10px 0; }
+.gs ul, .gs ol { margin: 10px 0 10px 22px; }
+.gs li { margin: 6px 0; padding-left: 4px; }
+.gs ol > li::marker { font-weight: 600; color: var(--green); }
+.gs strong { font-weight: 600; }
+.tw { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { background: #faf9f6; font-weight: 600; font-size: 14px; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 500; }
+.cig .gs { }
+.gs.cg { background: var(--orange-soft); border-color: #f1dfcd; }
+.gs.cg h2 { color: var(--orange); }
+.gs.cg ol > li::marker { color: var(--orange); }
+.gs.cg th { background: #fbeadb; }
+.gs.cg .tw { border-color: #f1dfcd; }
+.gs.cg td, .gs.cg th { border-color: #f1dfcd; }
+
+footer { padding: 32px 0 48px; color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  .toc { position: static; max-height: none; }
+  .toc:not([open]) { padding-bottom: 8px; }
+  .toc summary { padding-bottom: 8px; }
+  .toc summary::after { content: " ▾"; }
+  header nav a.hide-sm { display: none; }
+}
+@media (max-width: 560px) {
+  header nav { gap: 8px; }
+  .logo { font-size: 17px; gap: 8px; }
+  .logo svg { width: 32px; height: 32px; }
+  .logo .wm b { font-size: 20px; }
+  .logo .wm small { font-size: 8px; }
+  header .wrap { gap: 10px; padding: 0 16px; }
+  .wrap { padding: 0 16px; }
+  .hero { padding-top: 36px; }
+  .gs { padding: 20px 18px; border-radius: 14px; }
+  table { font-size: 14px; }
+  th, td { padding: 8px 10px; }
+}
+@media print {
+  header, .toc, .cta, footer { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .layout { display: block; }
+  .hero { padding: 0 0 12px; }
+  .gs, .gs.cg { border: 0; padding: 0; margin: 0 0 18px; background: #fff; break-inside: auto; }
+  .gs h2 { break-after: avoid; margin-top: 10px; }
+  h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="BigAnt Solutions"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#14211C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 18 L36 8 L30 4"/><path d="M56 18 L64 8 L70 4"/><path d="M43 38 L26 28 L20 17"/><path d="M57 38 L74 28 L80 17"/><path d="M42 46 L23 46 L15 39"/><path d="M58 46 L77 46 L85 39"/><path d="M43 53 L26 61 L19 72"/><path d="M57 53 L74 61 L81 72"/></g><g fill="#14211C"><circle cx="50" cy="26" r="11"/><ellipse cx="50" cy="45" rx="8.5" ry="9"/><ellipse cx="50" cy="70" rx="14" ry="17"/></g></svg><span class="wm"><b>BigAnt</b><small>SOLUTIONS</small></span></a>
+    <nav>
+      <a class="hide-sm" href="/"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
+      <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+      <a class="btn sec sm" href="https://app.bigantsolutions.com"><span lang="fr">Se connecter</span><span lang="en">Sign in</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div lang="fr">
+    <div class="hero"><div class="wrap">
+      <div class="eyebrow">Guide d’utilisation</div>
+      <h1>Colony et Cigale, pas à pas</h1>
+      <p>Ce guide explique, étape par étape, comment utiliser Colony (caisse, réservations, bar) et Cigale (dépenses et trésorerie) au quotidien. Il s’adresse au gérant qui installe l’application et à chaque employé qui l’utilise.</p>
+      <div class="cta"><a class="btn pri" href="https://app.bigantsolutions.com">Ouvrir Colony</a><button class="btn sec" type="button" data-print>Imprimer ou enregistrer en PDF</button></div>
+    </div></div>
+    <div class="wrap layout">
+      <details class="toc" open><summary>Sommaire</summary><ol><li><a href="#fr-qui-fait-quoi">Qui fait quoi</a></li><li><a href="#fr-premiers-pas">Premiers pas</a></li><li><a href="#fr-colony-les-notes">Colony : les notes</a></li><li><a href="#fr-colony-chambres-et-reservations">Colony : chambres et réservations</a></li><li><a href="#fr-colony-le-bar">Colony : le bar</a></li><li><a href="#fr-colony-recus-impression-et-bons">Colony : reçus, impression et bons</a></li><li><a href="#fr-colony-factures-a-payer-plus-tard">Colony : factures à payer plus tard</a></li><li><a href="#fr-colony-rapports-et-fin-de-journee">Colony : rapports et fin de journée</a></li><li><a href="#fr-colony-reglages-et-utilisateurs">Colony : réglages et utilisateurs</a></li><li><a href="#fr-cigale-largent-qui-sort">Cigale : l’argent qui sort</a></li><li><a href="#fr-cigale-journaux-banque-et-comptable">Cigale : journaux, banque et comptable</a></li><li><a href="#fr-abonnement">Abonnement</a></li><li><a href="#fr-depannage">Dépannage</a></li></ol></details>
+      <div class="doc"><section class="gs"><h2 id="fr-qui-fait-quoi">Qui fait quoi</h2>
+<p>Chaque personne a un accès. Le gérant le choisit dans Réglages › Utilisateurs.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Accès</th>
+<th>Ce que la personne voit et fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administrateur</td>
+<td>Tout : notes, réservations, reçus, rapports, réglages, factures, corrections. Seul à voir et saisir dans Cigale.</td>
+</tr>
+<tr>
+<td>Accès complet (employé, réception)</td>
+<td>Notes, réservations, check-in, encaissements, reçus et rapports. Pas les Réglages.</td>
+</tr>
+<tr>
+<td>Bar seulement</td>
+<td>Le bar et le comptoir, les commandes sur les chambres et fiches (avec les prix, jamais les nuits), le paiement, sa clôture de service.</td>
+</tr>
+<tr>
+<td>Gestion des chambres</td>
+<td>Les chambres et le calendrier, sans montants. Ajoute des réservations et coche le ménage. Ne modifie pas une réservation enregistrée.</td>
+</tr>
+<tr>
+<td>Comptable</td>
+<td>Lecture seule : reçus, rapports, exports, et Cigale. Ne modifie rien.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Colony et Cigale s’ouvrent à la même adresse : <strong>app.bigantsolutions.com</strong>. L’application est en français et en anglais.</p>
+</section><section class="gs"><h2 id="fr-premiers-pas">Premiers pas</h2>
+<h3>Créer votre entreprise (le gérant, une seule fois)</h3>
+<ol>
+<li>Ouvrez <strong>app.bigantsolutions.com</strong> et touchez <strong>Créer un compte</strong> : e-mail et mot de passe.</li>
+<li>Confirmez votre e-mail (lien reçu par e-mail), puis connectez-vous.</li>
+<li>Choisissez <strong>Créer une entreprise (propriétaire)</strong> : votre nom et le nom de l’entreprise. L’essai gratuit de 14 jours commence.</li>
+<li>L’<strong>Assistant de configuration</strong> vous guide en 6 étapes : type d’activité, entreprise (nom, adresse, NIF, Clé : ils s’impriment sur les reçus), taxes et paiements, chambres (Création rapide : nombre, premier n°, prix par nuit), menu et produits, équipe.</li>
+<li>Touchez <strong>Commencer à utiliser Colony</strong>. Tout se modifie ensuite dans Réglages, et l’assistant peut être relancé.</li>
+</ol>
+<h3>Inviter vos employés</h3>
+<ol>
+<li>Dans Réglages › Utilisateurs, copiez le <strong>code d’invitation</strong> ou touchez <strong>Envoyer le code par WhatsApp</strong>.</li>
+<li>L’employé ouvre Colony, crée son propre compte, choisit <strong>Rejoindre une entreprise</strong> et saisit le code.</li>
+<li>Le gérant choisit ensuite son accès dans Réglages › Utilisateurs : Accès complet, Bar seulement, Gestion des chambres ou Comptable.</li>
+</ol>
+<p>Chaque personne a son propre compte. Ne partagez pas un compte entre plusieurs employés : chaque note, paiement et clôture garde le nom de qui l’a fait.</p>
+<h3>Installer l’application sur une tablette ou un téléphone</h3>
+<ul>
+<li>iPhone ou iPad (Safari) : ouvrez l’adresse, touchez Partager, puis <strong>Sur l’écran d’accueil</strong>.</li>
+<li>Android (Chrome) : ouvrez l’adresse, menu ⋮, puis <strong>Ajouter à l’écran d’accueil</strong> ou <strong>Installer l’application</strong>.</li>
+<li>Les tablettes louées par BigAnt arrivent déjà configurées.</li>
+</ul>
+<h3>Les petites choses à savoir</h3>
+<ul>
+<li><strong>FR / EN</strong> en haut à droite change la langue.</li>
+<li>La ligne grise en haut indique la synchronisation. « Tout est sauvegardé » : tout est envoyé. « hors ligne » : continuez à travailler, Colony envoie tout dès le retour de la connexion.</li>
+<li>Quand une nouvelle version sort, un message <strong>Mise à jour de Colony nécessaire</strong> apparaît : touchez <strong>Actualiser</strong>. Après la mise à jour, « Nouveau dans Colony » explique ce qui a changé.</li>
+<li>Le premier lancement sur un appareil demande internet.</li>
+</ul>
+</section><section class="gs"><h2 id="fr-colony-les-notes">Colony : les notes</h2>
+<p>Une note, c’est la facture en cours d’un client. Elle reste ouverte tant que le client consomme, puis elle est clôturée en reçu numéroté. La page <strong>Notes</strong> montre en haut ce qui reste à encaisser, les chambres occupées et les arrivées du jour.</p>
+<p>Il existe trois sortes de notes :</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Note</th>
+<th>Pour qui</th>
+<th>Comment l’ouvrir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chambre</td>
+<td>Un client de l’hôtel : nuits, taxe touristique et consommations</td>
+<td>Check-in depuis sa réservation (page Résa)</td>
+</tr>
+<tr>
+<td>Bar / Restaurant</td>
+<td>Une table ou le comptoir, ouverte et payée dans la journée</td>
+<td><strong>+ Bar / Restaurant</strong> sur la page Notes</td>
+</tr>
+<tr>
+<td>Client mensuel (fiche)</td>
+<td>Un client long terme qui paie au mois ou sur facture</td>
+<td><strong>+ Client mensuel</strong> sur la page Notes</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ajouter des articles</h3>
+<ol>
+<li>Ouvrez la note.</li>
+<li>Touchez les articles du menu : chacun s’ajoute à la note. Les boutons <strong>−</strong> et <strong>+</strong> changent la quantité.</li>
+<li>Pour une commande d’un autre jour, changez la <strong>Date de travail</strong> en haut de la note (elle devient orange).</li>
+<li><strong>🛒 Achat pour le client</strong> : un achat fait dehors pour le client (cigarettes, etc.). Il s’ajoute sans TVA et ne compte pas dans les ventes.</li>
+</ol>
+<h3>Encaisser</h3>
+<ol>
+<li>En bas de la note, choisissez le mode : Espèces, Orange Money, MTN MoMo, Carte (Visa) ou Virement.</li>
+<li>Le montant proposé est le reste à payer. Changez-le pour un paiement partiel.</li>
+<li>Touchez <strong>Ajouter le paiement</strong>. Pour une carte, Colony ajoute les frais carte et affiche le « Total à payer par carte ».</li>
+<li>Pour un virement ou une carte, indiquez la date qui apparaît sur le relevé de banque.</li>
+</ol>
+<h3>Clôturer</h3>
+<ol>
+<li>Quand le reste à payer est à 0, touchez <strong>Clôturer et imprimer</strong>, puis <strong>Oui, clôturer</strong>.</li>
+<li>Un reçu numéroté est créé et s’ouvre pour impression. Ensuite, seul un administrateur peut le corriger.</li>
+</ol>
+<p>Pour montrer la note au client sans la clôturer : <strong>🖨 Imprimer la note</strong> ou <strong>📄 Note (PDF)</strong>.</p>
+<p><strong>Annuler la note</strong> supprime une note ouverte sans paiement (deuxième touche pour confirmer). Un administrateur peut la récupérer dans Réglages › Suppressions.</p>
+</section><section class="gs"><h2 id="fr-colony-chambres-et-reservations">Colony : chambres et réservations</h2>
+<p>La page <strong>Résa</strong> montre en haut une tuile par chambre (Libre ou Occupée, ce soir), puis le calendrier du mois : une ligne par chambre, une colonne par jour.</p>
+<h3>Couleurs du calendrier</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Couleur</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rouge</td>
+<td>Réservé, non payé</td>
+</tr>
+<tr>
+<td>Vert</td>
+<td>Compte ouvert, non payé (le client est là)</td>
+</tr>
+<tr>
+<td>Gris</td>
+<td>Payé</td>
+</tr>
+<tr>
+<td>Bleu</td>
+<td>Facturé, non payé</td>
+</tr>
+<tr>
+<td>Rayé orange</td>
+<td>Client absent : chambre libre, la note reste ouverte</td>
+</tr>
+<tr>
+<td>Rayé gris</td>
+<td>Maintenance : chambre bloquée</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Faire une réservation</h3>
+<ol>
+<li>Touchez <strong>+ Réservation</strong>, ou une case vide du calendrier.</li>
+<li>Choisissez la ou les chambres, la date d’arrivée et de départ, le client, la société et le nombre de personnes.</li>
+<li>Choisissez un tarif TTC (le prix annoncé au client) ou tapez le prix par nuit. Colony calcule le prix hors taxes.</li>
+<li>Pour un client exonéré, choisissez <strong>Exonéré de TVA</strong> et le n° d’attestation.</li>
+<li>Statut : <strong>Réservé, non payé</strong> pour une réservation simple. <strong>Compte ouvert</strong> ouvre directement la note.</li>
+<li><strong>Enregistrer</strong>. Les autres appareils reçoivent un message « Changement dans les réservations ».</li>
+</ol>
+<p><strong>📄 Pro forma du séjour</strong> sur la réservation donne un devis à envoyer au client. Ce n’est pas une facture.</p>
+<h3>L’arrivée (check-in)</h3>
+<ol>
+<li>Ouvrez la réservation et touchez <strong>Check-in (ouvrir le séjour)</strong>.</li>
+<li>La note de la chambre s’ouvre. Laissez la date de départ vide tant que le client est là : une nuit s’ajoute chaque jour.</li>
+<li>Si des nuits sont déjà payées, Colony ouvre la note à partir de la première nuit non payée. Si tout est payé, il ouvre une note extras pour les consommations.</li>
+</ol>
+<h3>Pendant le séjour</h3>
+<ul>
+<li><strong>↪ Changer de chambre</strong> : à partir de ce soir (le client déménage) ou tout le séjour (erreur de saisie).</li>
+<li><strong>+ Absence</strong> : le client part et revient. Les nuits d’absence ne sont pas facturées et la chambre peut être relouée.</li>
+<li><strong>Joindre une chambre à cette facture</strong> : plusieurs chambres, une seule facture et un seul paiement (groupes, familles).</li>
+</ul>
+<h3>Le départ (check-out)</h3>
+<ol>
+<li>Le jour du départ, touchez <strong>Check-out aujourd’hui</strong> sur la note, avant d’encaisser.</li>
+<li>Encaissez et clôturez comme une note normale.</li>
+<li>L’heure de départ est réglée dans Réglages › Heures de départ (6 h par défaut). Jusqu’à cette heure, la chambre reste occupée, même payée.</li>
+<li><strong>🕑 Départ tardif</strong> garde la chambre jusqu’à l’heure choisie et ajoute un pourcentage d’une nuit (0 % = offert).</li>
+</ol>
+<p>Un client parti sans payer ne bloque pas la chambre : sa note passe sous <strong>Partis, non payés</strong> et reste ouverte jusqu’au paiement.</p>
+<h3>Maintenance et ménage</h3>
+<ul>
+<li><strong>Bloquer une chambre</strong> (administrateur) : dates et raison. La chambre ne peut ni être réservée ni recevoir un client.</li>
+<li>La carte <strong>Ménage</strong>, sous les chambres : touchez une chambre quand elle est nettoyée. Elle repasse « à nettoyer » après une nuit occupée.</li>
+</ul>
+</section><section class="gs"><h2 id="fr-colony-le-bar">Colony : le bar</h2>
+<p>Le barman a l’accès <strong>Bar seulement</strong>. Sa page montre son service en cours, les chambres occupées, les fiches des clients mensuels, les tables ouvertes et ce qui arrive bientôt.</p>
+<h3>Une table ou le comptoir</h3>
+<ol>
+<li><strong>+ Bar / Restaurant</strong>, puis le n° de table ou le nom.</li>
+<li>Touchez les articles commandés.</li>
+<li>Encaissez, puis <strong>Clôturer et imprimer</strong>. Le reçu s’imprime pour le client.</li>
+</ol>
+<h3>Une commande pour une chambre ou une fiche</h3>
+<ol>
+<li>Touchez la chambre (ou la fiche) dans la liste.</li>
+<li>Ajoutez les articles : ils vont sur la note du client. Le barman voit les prix des consommations, jamais les nuits.</li>
+<li>Si le client paie tout de suite au bar, ajoutez le paiement. Sinon, la commande reste sur sa note et la réception encaisse au départ.</li>
+<li>Le bar ne peut ni retirer ni changer un article ou un paiement déjà enregistré. En cas d’erreur, appelez la réception ou le gérant.</li>
+</ol>
+<h3>Corriger le mode de paiement</h3>
+<p>Pendant son service, le barman peut corriger le mode d’un paiement qu’il a pris lui-même : touchez le mode sous le paiement et choisissez le bon (Espèces, Orange Money, MTN MoMo ou Carte). Colony garde l’ancien mode entre parenthèses. Le montant ne change pas.</p>
+<h3>À venir</h3>
+<p>La carte <strong>À venir</strong> liste les arrivées (en orange), les retours et les départs jusqu’à après-demain. Un départ signale une note à régler avant que le client parte.</p>
+<h3>Clôturer son service</h3>
+<ol>
+<li>Page <strong>Rapports</strong> › <strong>Clôturer mon service</strong>.</li>
+<li>Comptez la caisse (sans la monnaie de départ) et l’argent reçu sur Orange Money et MTN MoMo depuis le début du service.</li>
+<li>Entrez les totaux et <strong>Enregistrer la clôture</strong>. Colony compare avec ce qui est attendu et note l’écart (Manque, Surplus ou Juste) au nom du barman, avec l’heure.</li>
+<li>Imprimez la feuille et faites-la signer par le barman et le responsable.</li>
+</ol>
+</section><section class="gs"><h2 id="fr-colony-recus-impression-et-bons">Colony : reçus, impression et bons</h2>
+<p>Chaque reçu a un numéro unique de la forme AAAAMMJJ-XX-NNN (date, code de la caisse, numéro du jour). La page <strong>Reçus</strong> les liste tous, du plus récent au plus ancien.</p>
+<h3>Imprimer ou envoyer un reçu</h3>
+<p>Touchez un reçu pour l’ouvrir. Les boutons, de haut en bas :</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Ce qu’il fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🖨 Imprimer</td>
+<td>Le reçu du client, sur papier</td>
+</tr>
+<tr>
+<td>🖨 Imprimer avec le bon</td>
+<td>Le reçu suivi des photos des bons (copie de l’entreprise)</td>
+</tr>
+<tr>
+<td>📄 Copie client (PDF)</td>
+<td>Un PDF à envoyer par WhatsApp ou e-mail, avec le cachet si activé</td>
+</tr>
+<tr>
+<td>📄 Copie (initiales de l’entreprise) avec bon (PDF)</td>
+<td>Le PDF de l’entreprise avec tous les bons, deux par ligne</td>
+</tr>
+<tr>
+<td>Modifier / Annuler le reçu</td>
+<td>Administrateur seulement, avec un motif obligatoire</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sur téléphone et tablette, un PDF ouvre le menu de partage. Sur ordinateur, il va dans Téléchargements.</p>
+<h3>Plusieurs reçus à la fois</h3>
+<ol>
+<li>Reçus › <strong>☑ Sélectionner plusieurs reçus</strong>.</li>
+<li>Choisissez le jour (hier par défaut), cochez les reçus, cochez « Avec les bons » si besoin.</li>
+<li><strong>Ouvrir</strong>, puis Imprimer (un reçu par page) ou Télécharger (un seul PDF).</li>
+</ol>
+<h3>Les bons (photos des bons de commande papier)</h3>
+<ol>
+<li>Sur une note ou un reçu, carte <strong>Bons de commande</strong> › <strong>Joindre le bon</strong>.</li>
+<li>Photographiez le bon papier. Il est envoyé tout de suite, ou dès le retour de la connexion.</li>
+<li>Gardez le papier : la photo est une copie de sécurité.</li>
+</ol>
+<h3>Corriger ou annuler un reçu (administrateur)</h3>
+<ul>
+<li><strong>Modifier</strong> : changer un article ou un paiement. Les paiements doivent égaler le total.</li>
+<li><strong>Annuler le reçu</strong> : le reçu garde son numéro, s’affiche ANNULÉ et ne compte plus dans les rapports. Le motif est obligatoire et l’action ne peut pas être défaite.</li>
+</ul>
+</section><section class="gs"><h2 id="fr-colony-factures-a-payer-plus-tard">Colony : factures à payer plus tard</h2>
+<p>Pour un client qui paie sur facture (entreprise, client mensuel, groupe), la note devient une facture numérotée avec une date limite. Réservé à l’administrateur.</p>
+<h3>Émettre la facture</h3>
+<ol>
+<li>Ouvrez la note du client mensuel ou de la chambre.</li>
+<li>Carte <strong>🧾 Facture à payer plus tard</strong> : choisissez la date limite (15 jours par défaut).</li>
+<li><strong>Émettre la facture</strong>, puis <strong>Oui, émettre la facture</strong>.</li>
+<li>La facture apparaît sur la page Notes sous <strong>Factures émises, non payées</strong>, et dans Reçus › <strong>Factures à encaisser</strong>. Les nuits facturées sont en bleu dans le calendrier.</li>
+</ol>
+<h3>Encaisser un paiement</h3>
+<ol>
+<li>Ouvrez la facture et touchez <strong>💰 Encaisser un paiement</strong>.</li>
+<li>Choisissez le mode (pas de carte : une carte s’encaisse sur une note), le montant et la date du paiement.</li>
+<li><strong>Enregistrer le paiement</strong>. Le badge passe de « À payer » (ou « En retard ») à « Payée » quand tout est réglé.</li>
+</ol>
+<p>Les rapports comptent la vente à la date de la facture et chaque paiement à sa propre date.</p>
+<h3>Pro forma</h3>
+<p>Sur une réservation, <strong>📄 Pro forma du séjour</strong> prépare le montant prévu du séjour, à envoyer au client pour un bon de commande ou un acompte. Ce document n’est pas une facture et n’est enregistré nulle part.</p>
+</section><section class="gs"><h2 id="fr-colony-rapports-et-fin-de-journee">Colony : rapports et fin de journée</h2>
+<h3>Le rapport des ventes</h3>
+<ol>
+<li>Page <strong>Rapports</strong>. Choisissez la période : Aujourd’hui, 7 derniers jours, 30 derniers jours, Ce mois, ou des dates Du / Au.</li>
+<li>Le rapport montre les reçus clôturés, les ventes hors taxes par catégorie, les paiements par mode, et les notes ouvertes qui restent à encaisser.</li>
+<li><strong>Imprimer le rapport</strong>, ou <strong>Exporter vers Excel (.xlsx)</strong> pour le comptable. Le bar a seulement le rapport imprimable.</li>
+</ol>
+<h3>Les clôtures de service</h3>
+<p>Chaque clôture du barman (voir « Le bar ») est listée dans Rapports › <strong>Clôtures de service</strong>, avec l’écart. Le gérant peut aussi clôturer le service du bar lui-même (<strong>Clôturer le service du bar</strong>) et annuler une clôture avec un motif.</p>
+<h3>Clôturer une journée (administrateur)</h3>
+<p>Réglages › <strong>Clôture de journée</strong> : choisissez une date et touchez <strong>Clôturer cette journée</strong> quand tout est saisi. Ensuite, plus aucun article, nuit ou reçu de cette date ne peut être ajouté, modifié ou annulé. <strong>Rouvrir</strong> la débloque si besoin.</p>
+<p>Faites-le chaque matin pour la veille, une fois la caisse comptée : vos chiffres ne bougent plus.</p>
+</section><section class="gs"><h2 id="fr-colony-reglages-et-utilisateurs">Colony : réglages et utilisateurs</h2>
+<p>La page <strong>Réglages</strong> est réservée à l’administrateur. Chaque changement est envoyé à tous les appareils.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Carte</th>
+<th>Ce qu’on y règle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entreprise</td>
+<td>Nom, adresse et téléphone, NIF, Clé, devise, code caisse de l’appareil, message en bas du reçu</td>
+</tr>
+<tr>
+<td>Cachet et signature</td>
+<td>Photo du cachet sur une feuille blanche ; Colony enlève le fond. Choisissez s’il apparaît sur la copie client (PDF) et sur les reçus imprimés</td>
+</tr>
+<tr>
+<td>Taxes</td>
+<td>Taux de TVA, TVA sur les chambres, le bar et les clients mensuels, taxe touristique par personne et par nuit, frais carte Visa (%), MTN MoMo utilisé ou non, prix du menu saisis hors TVA ou TVA incluse</td>
+</tr>
+<tr>
+<td>Heures de départ</td>
+<td>Heure de départ (6 h par défaut), heure et pourcentage proposés pour un départ tardif</td>
+</tr>
+<tr>
+<td>Tarifs chambre TTC</td>
+<td>Les prix annoncés aux clients, taxes comprises. Colony calcule le prix hors taxes</td>
+</tr>
+<tr>
+<td>Chambres</td>
+<td>N° ou nom de chaque chambre et prix par nuit</td>
+</tr>
+<tr>
+<td>Menu / tarifs</td>
+<td>Articles par catégorie, prix, avec ou sans TVA, ordre (▲▼), « Disponible aujourd’hui ». Imprimer le menu ou l’envoyer par WhatsApp en PDF</td>
+</tr>
+<tr>
+<td>Clôture de journée</td>
+<td>Bloquer une date passée (voir Rapports)</td>
+</tr>
+<tr>
+<td>Écran de veille</td>
+<td>Le logo s’affiche après 1 à 30 minutes sans toucher l’appareil</td>
+</tr>
+<tr>
+<td>Utilisateurs</td>
+<td>Code d’invitation, accès de chaque personne, retirer quelqu’un</td>
+</tr>
+<tr>
+<td>Suppressions (corbeille)</td>
+<td>Tout ce qui a été supprimé : notes, articles, paiements. Touchez Reconstruire ou Remettre</td>
+</tr>
+<tr>
+<td>Abonnement</td>
+<td>Date de fin, formules, comment payer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vérifiez les taux de TVA et de taxe touristique avec votre comptable ou la DGI avant d’ouvrir.</p>
+<h3>Le code caisse</h3>
+<p>Chaque appareil a son code caisse (1 à 3 lettres ou chiffres, par exemple A pour la réception, B pour le bar). Il apparaît dans le numéro des reçus. Deux appareils ne doivent pas avoir le même code : Colony en choisit un tout seul au départ.</p>
+</section><section class="gs"><h2 id="fr-cigale-largent-qui-sort">Cigale : l’argent qui sort</h2>
+<p>Colony compte ce qui entre, Cigale compte ce qui sort. Les ventes arrivent toutes seules depuis Colony ; dans Cigale, on saisit les dépenses, les salaires et les transferts entre caisses. Cigale montre alors ce qu’il doit y avoir dans chaque caisse : espèces, Orange Money, MTN MoMo et banque.</p>
+<p>Cigale est un module en option, activé par BigAnt Solutions. Seuls l’administrateur et le comptable le voient ; le comptable ne modifie rien. Passez de Colony à Cigale avec le sélecteur en haut de l’écran. Le bouton <strong>❔ Comment utiliser Cigale</strong> remontre le guide de départ.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>À quoi elle sert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aujourd’hui</td>
+<td>Ce qu’il y a dans chaque caisse ce jour, les mouvements du jour</td>
+</tr>
+<tr>
+<td>Mois</td>
+<td>Ce qui doit encore entrer et sortir ce mois, salaires, fournisseurs, épargne</td>
+</tr>
+<tr>
+<td>Dépenses</td>
+<td>Toutes les dépenses, entrées et transferts, par rubrique</td>
+</tr>
+<tr>
+<td>Caisse</td>
+<td>Position de chaque caisse, soldes de départ, comptes, journaux et relevés</td>
+</tr>
+<tr>
+<td>Rapports</td>
+<td>Compte de résultat, export pour le comptable</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Le premier jour : le solde de départ</h3>
+<ol>
+<li>Caisse › <strong>Solde de départ</strong>.</li>
+<li>Choisissez le jour où vous commencez et notez ce qu’il y a dans chaque caisse ce matin-là : espèces comptées, solde Orange Money, solde MoMo, solde de la banque.</li>
+<li>Dans Caisse › <strong>Comptes et frais</strong>, indiquez vos comptes bancaires et les frais de la banque sur les paiements par carte (commission et taxe). Cigale enregistre ces frais tout seul.</li>
+</ol>
+<h3>Saisir une dépense</h3>
+<ol>
+<li><strong>+ Dépense</strong> (sur Aujourd’hui ou Dépenses).</li>
+<li>Montant, rubrique (achats, salaires, carburant, entretien…), payé à, payé avec quelle caisse, n° de facture ou de reçu, et la TVA de la facture si elle y figure.</li>
+<li><strong>Enregistrer</strong>. Gardez la facture papier avec son numéro.</li>
+<li>Une erreur ? Ouvrez la dépense, <strong>Annuler cette dépense</strong> avec la raison, puis ressaisissez-la.</li>
+</ol>
+<h3>Les autres mouvements</h3>
+<ul>
+<li><strong>⇄ Transfert</strong> : de l’argent déplacé d’une caisse à l’autre (espèces déposées à la banque, retrait). Ce n’est pas une dépense.</li>
+<li><strong>+ Entrée</strong> : de l’argent qui ne vient pas d’un client (apport de l’associé, prêt). Les paiements des clients s’encaissent dans Colony.</li>
+<li><strong>+ Facture fournisseur</strong> : (page Mois) une facture reçue, payée ou pas. Les paiements à ce fournisseur la soldent ; la page Mois montre ce qui lui est dû.</li>
+</ul>
+<h3>Chaque jour</h3>
+<p>La page <strong>Aujourd’hui</strong> montre ce qu’il doit y avoir dans chaque caisse. Comptez les espèces, regardez les soldes Orange Money et MoMo, et comparez. Un écart veut dire qu’une dépense ou un paiement n’a pas été saisi.</p>
+<h3>Le mois et les salaires</h3>
+<ul>
+<li><strong>Mois</strong> montre la fin du mois prévue : ce qui doit encore entrer et sortir (impôts, CNSS, loyer, TVA et taxe touristique à reverser, calculées toutes seules). <strong>+ Prévu ce mois</strong> ajoute une somme attendue, une fois ou chaque mois.</li>
+<li><strong>Salaires</strong> : ajoutez chaque employé avec son salaire de base. Saisissez les heures sup. et primes du mois ; Cigale calcule le brut, la CNSS, la RTS et le net, déduit les avances, puis <strong>Ajouter aux prévus</strong>. Vérifiez les taux avec votre comptable.</li>
+</ul>
+</section><section class="gs"><h2 id="fr-cigale-journaux-banque-et-comptable">Cigale : journaux, banque et comptable</h2>
+<h3>Le journal d’une caisse</h3>
+<ol>
+<li>Page <strong>Caisse</strong>, touchez <strong>Journal</strong> sur la caisse voulue (espèces, Orange Money, MoMo ou banque).</li>
+<li>Le journal liste chaque entrée et sortie avec le solde de début, le solde après chaque ligne et le solde de fin.</li>
+<li><strong>Télécharger le journal (.xlsx)</strong> pour l’envoyer au comptable.</li>
+</ol>
+<h3>Vérifier le relevé de banque</h3>
+<ol>
+<li>Ouvrez le journal de la banque et touchez <strong>📄 Importer un relevé de banque</strong> (PDF Ecobank, Excel ou CSV).</li>
+<li>Cigale compare le relevé avec ce qui est saisi et montre trois listes : lignes retrouvées, lignes sur le relevé mais pas dans Cigale, lignes dans Cigale mais pas sur le relevé.</li>
+<li>Pour chaque ligne manquante, touchez <strong>+ Dépense</strong>, <strong>+ Entrée</strong> ou <strong>⇄ Transfert</strong> : la ligne se crée avec la date et le montant du relevé.</li>
+<li>Un paiement de client sur le relevé s’encaisse dans Colony, sur sa note, avec la date du relevé.</li>
+</ol>
+<p>Quand tout correspond, Cigale affiche « Tout correspond ».</p>
+<h3>Pour le comptable</h3>
+<p>Page <strong>Rapports</strong> de Cigale, sur la période choisie :</p>
+<ul>
+<li><strong>Compte de résultat (SIG)</strong> : chiffre d’affaires, marge, valeur ajoutée, EBE et résultat, à imprimer.</li>
+<li><strong>Export pour le comptable (.xlsx)</strong> : toutes les écritures, prêtes à reprendre dans son logiciel.</li>
+<li><strong>Journaux pour le comptable (.txt)</strong> : les journaux de caisse et de banque.</li>
+</ul>
+<p>Le comptable peut aussi se connecter avec l’accès <strong>Comptable</strong> et télécharger lui-même ce dont il a besoin.</p>
+</section><section class="gs"><h2 id="fr-abonnement">Abonnement</h2>
+<p>Chaque entreprise a 14 jours d’essai gratuit. Ensuite, Colony fonctionne tant que l’abonnement est payé. Les prix sont hors TVA et comprennent Colony et Cigale, avec utilisateurs et appareils illimités et l’assistance par WhatsApp.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formule</th>
+<th>Prix (GNF, HT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mensuel</td>
+<td>1 500 000 par mois</td>
+</tr>
+<tr>
+<td>6 mois</td>
+<td>8 100 000, payé d’avance (−10 %)</td>
+</tr>
+<tr>
+<td>12 mois</td>
+<td>15 000 000, payé d’avance (2 mois offerts)</td>
+</tr>
+<tr>
+<td>Tablette louée et configurée par BigAnt (option)</td>
+<td>250 000 par tablette et par mois</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Payer</h3>
+<ol>
+<li>Réglages › <strong>Abonnement</strong> › <strong>Voir les formules</strong> (ou le bandeau en haut de l’écran).</li>
+<li>Payez par Orange Money au <strong>623 13 93 12</strong>, avec le code de votre entreprise en motif (il est affiché sur la page).</li>
+<li>Envoyez la capture du paiement par WhatsApp avec le bouton <strong>Envoyer sur WhatsApp</strong>.</li>
+<li>BigAnt active l’abonnement, en général dans la journée. Touchez <strong>J’ai payé, vérifier</strong> pour voir la nouvelle date.</li>
+</ol>
+<h3>Si l’abonnement se termine</h3>
+<ul>
+<li>Un bandeau prévient l’administrateur pendant l’essai et les 30 derniers jours.</li>
+<li>Après la date de fin, il reste 7 jours de grâce.</li>
+<li>Ensuite, Colony est bloqué pour tout le monde : seule la page Abonnement s’ouvre. Rien n’est effacé ; tout revient dès le paiement enregistré.</li>
+</ul>
+</section><section class="gs"><h2 id="fr-depannage">Dépannage</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« hors ligne » ou « modification(s) en attente d’envoi »</td>
+<td>Continuez à travailler. Tout part au retour d’internet. Touchez la ligne grise pour réessayer.</td>
+</tr>
+<tr>
+<td>Un autre appareil ne voit pas une note</td>
+<td>Vérifiez que les deux appareils sont en ligne et sur la même version (Actualiser si un message le demande).</td>
+</tr>
+<tr>
+<td>« modification(s) refusée(s) par le serveur »</td>
+<td>L’action n’est pas permise pour cet accès (par exemple le bar qui retire un article). Demandez à l’administrateur.</td>
+</tr>
+<tr>
+<td>Mauvais article ou paiement sur un reçu déjà clôturé</td>
+<td>L’administrateur ouvre le reçu › Modifier, avec un motif.</td>
+</tr>
+<tr>
+<td>Note annulée par erreur</td>
+<td>L’administrateur la retrouve dans Réglages › Suppressions › Reconstruire.</td>
+</tr>
+<tr>
+<td>Impossible d’ajouter quoi que ce soit à une date</td>
+<td>La journée est clôturée. L’administrateur peut la rouvrir dans Réglages › Clôture de journée.</td>
+</tr>
+<tr>
+<td>Mot de passe oublié</td>
+<td>Contactez BigAnt Solutions par WhatsApp.</td>
+</tr>
+<tr>
+<td>Colony bloqué, seule la page Abonnement s’ouvre</td>
+<td>L’abonnement est terminé : payez puis touchez « J’ai payé, vérifier ».</td>
+</tr>
+</tbody>
+</table></div>
+<p>Assistance BigAnt Solutions : WhatsApp au 623 13 93 12, e-mail nouhouconde@bigantsolutions.com.</p></section></div>
+    </div>
+  </div>
+  <div lang="en">
+    <div class="hero"><div class="wrap">
+      <div class="eyebrow">User guide</div>
+      <h1>Colony and Cigale, step by step</h1>
+      <p>This guide shows, step by step, how to use Colony (till, bookings, bar) and Cigale (expenses and cash) every day. It is for the manager who sets up the app and for every member of staff who uses it.</p>
+      <div class="cta"><a class="btn pri" href="https://app.bigantsolutions.com">Open Colony</a><button class="btn sec" type="button" data-print>Print or save as PDF</button></div>
+    </div></div>
+    <div class="wrap layout">
+      <details class="toc" open><summary>Contents</summary><ol><li><a href="#en-who-does-what">Who does what</a></li><li><a href="#en-getting-started">Getting started</a></li><li><a href="#en-colony-tabs">Colony: tabs</a></li><li><a href="#en-colony-rooms-and-bookings">Colony: rooms and bookings</a></li><li><a href="#en-colony-the-bar">Colony: the bar</a></li><li><a href="#en-colony-receipts-printing-and-slips">Colony: receipts, printing and slips</a></li><li><a href="#en-colony-invoices-paid-later">Colony: invoices paid later</a></li><li><a href="#en-colony-reports-and-end-of-day">Colony: reports and end of day</a></li><li><a href="#en-colony-settings-and-users">Colony: settings and users</a></li><li><a href="#en-cigale-money-going-out">Cigale: money going out</a></li><li><a href="#en-cigale-journals-bank-and-accountant">Cigale: journals, bank and accountant</a></li><li><a href="#en-subscription">Subscription</a></li><li><a href="#en-troubleshooting">Troubleshooting</a></li></ol></details>
+      <div class="doc"><section class="gs"><h2 id="en-who-does-what">Who does what</h2>
+<p>Each person has an access level. The manager picks it in Settings › Users.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Access</th>
+<th>What the person sees and does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admin</td>
+<td>Everything: tabs, bookings, receipts, reports, settings, invoices, corrections. The only one who sees and enters data in Cigale.</td>
+</tr>
+<tr>
+<td>Full access (staff, reception)</td>
+<td>Tabs, bookings, check-in, payments, receipts and reports. Not Settings.</td>
+</tr>
+<tr>
+<td>Bar only</td>
+<td>The bar and counter, orders on rooms and monthly clients (with prices, never room nights), payments, their own shift close.</td>
+</tr>
+<tr>
+<td>Room management</td>
+<td>Rooms and the calendar, with no amounts. Adds bookings and ticks housekeeping. Cannot change a saved booking.</td>
+</tr>
+<tr>
+<td>Accountant</td>
+<td>Read only: receipts, reports, exports, and Cigale. Changes nothing.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Colony and Cigale open at the same address: <strong>app.bigantsolutions.com</strong>. The app is in French and English.</p>
+</section><section class="gs"><h2 id="en-getting-started">Getting started</h2>
+<h3>Create your business (the manager, once)</h3>
+<ol>
+<li>Open <strong>app.bigantsolutions.com</strong> and tap <strong>Create account</strong>: e-mail and password.</li>
+<li>Confirm your e-mail (link sent by e-mail), then sign in.</li>
+<li>Choose <strong>Create a business (owner)</strong>: your name and the business name. The 14-day free trial starts.</li>
+<li>The <strong>Setup wizard</strong> takes you through 6 steps: type of business, business details (name, address, NIF, Clé: they print on receipts), taxes and payments, rooms (Quick create: number, first number, price per night), menu and products, team.</li>
+<li>Tap <strong>Start using Colony</strong>. Everything can be changed later in Settings, and the wizard can be run again.</li>
+</ol>
+<h3>Invite your staff</h3>
+<ol>
+<li>In Settings › Users, copy the <strong>invitation code</strong> or tap <strong>Send the code by WhatsApp</strong>.</li>
+<li>The employee opens Colony, creates their own account, chooses <strong>Join a business</strong> and enters the code.</li>
+<li>The manager then picks their access in Settings › Users: Full access, Bar only, Room management or Accountant.</li>
+</ol>
+<p>Each person has their own account. Do not share one account between several people: every tab, payment and close keeps the name of who did it.</p>
+<h3>Install the app on a tablet or phone</h3>
+<ul>
+<li>iPhone or iPad (Safari): open the address, tap Share, then <strong>Add to Home Screen</strong>.</li>
+<li>Android (Chrome): open the address, menu ⋮, then <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+<li>Tablets rented from BigAnt arrive already set up.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>FR / EN</strong> at the top right switches the language.</li>
+<li>The grey line at the top shows syncing. "Everything is saved": all sent. "offline": keep working, Colony sends everything when the connection is back.</li>
+<li>When a new version comes out, <strong>Colony needs to be updated</strong> appears: tap <strong>Refresh</strong>. After the update, "New in Colony" explains what changed.</li>
+<li>The first start on a device needs internet.</li>
+</ul>
+</section><section class="gs"><h2 id="en-colony-tabs">Colony: tabs</h2>
+<p>A tab is a guest's running bill. It stays open while the guest orders, then it is closed into a numbered receipt. The <strong>Tabs</strong> page shows at the top what is still to collect, rooms occupied and today's arrivals.</p>
+<p>There are three kinds of tab:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>For whom</th>
+<th>How to open it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room</td>
+<td>A hotel guest: nights, tourist tax and orders</td>
+<td>Check in from their booking (Bookings page)</td>
+</tr>
+<tr>
+<td>Bar / Restaurant</td>
+<td>A table or the counter, opened and paid the same day</td>
+<td><strong>+ Bar / Restaurant</strong> on the Tabs page</td>
+</tr>
+<tr>
+<td>Monthly client</td>
+<td>A long-term client who pays monthly or on invoice</td>
+<td><strong>+ Monthly client</strong> on the Tabs page</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Add items</h3>
+<ol>
+<li>Open the tab.</li>
+<li>Tap menu items: each one is added to the tab. The <strong>−</strong> and <strong>+</strong> buttons change the quantity.</li>
+<li>For an order from another day, change the <strong>Working date</strong> at the top of the tab (it turns orange).</li>
+<li><strong>🛒 Bought for the client</strong>: something bought outside for the guest (cigarettes, etc.). It is added with no VAT and does not count as a sale.</li>
+</ol>
+<h3>Take payment</h3>
+<ol>
+<li>At the bottom of the tab, pick the method: Cash, Orange Money, MTN MoMo, Card (Visa) or Bank transfer.</li>
+<li>The amount offered is what is left to pay. Change it for a part payment.</li>
+<li>Tap <strong>Add payment</strong>. For a card, Colony adds the card fee and shows the "Total to pay by card".</li>
+<li>For a transfer or a card, enter the date shown on the bank statement.</li>
+</ol>
+<h3>Close</h3>
+<ol>
+<li>When nothing is left to pay, tap <strong>Close and print</strong>, then <strong>Yes, close it</strong>.</li>
+<li>A numbered receipt is made and opens for printing. After that, only an admin can correct it.</li>
+</ol>
+<p>To show the guest the tab without closing it: <strong>🖨 Print the bill</strong> or <strong>📄 Bill (PDF)</strong>.</p>
+<p><strong>Cancel tab</strong> removes an open tab with no payment (tap a second time to confirm). An admin can bring it back from Settings › Deletions.</p>
+</section><section class="gs"><h2 id="en-colony-rooms-and-bookings">Colony: rooms and bookings</h2>
+<p>The <strong>Bookings</strong> page shows one tile per room at the top (Free or Occupied, tonight), then the month's calendar: one row per room, one column per day.</p>
+<h3>Calendar colours</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Colour</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red</td>
+<td>Booked, unpaid</td>
+</tr>
+<tr>
+<td>Green</td>
+<td>Account open, unpaid (the guest is in)</td>
+</tr>
+<tr>
+<td>Grey</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>Blue</td>
+<td>Invoiced, unpaid</td>
+</tr>
+<tr>
+<td>Orange stripes</td>
+<td>Guest away: room free, the tab stays open</td>
+</tr>
+<tr>
+<td>Grey stripes</td>
+<td>Maintenance: room blocked</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Make a booking</h3>
+<ol>
+<li>Tap <strong>+ Booking</strong>, or an empty square in the calendar.</li>
+<li>Pick the room or rooms, arrival and departure dates, guest, company and number of people.</li>
+<li>Pick a room rate including taxes (the price told to the guest) or type the price per night. Colony works out the price before tax.</li>
+<li>For a VAT-exempt guest, choose <strong>VAT exempt</strong> and the certificate number.</li>
+<li>Status: <strong>Booked, unpaid</strong> for a simple booking. <strong>Account open</strong> opens the tab straight away.</li>
+<li><strong>Save</strong>. Other devices get a "Change in bookings" message.</li>
+</ol>
+<p><strong>📄 Pro forma for the stay</strong> on the booking gives a quote to send to the guest. It is not an invoice.</p>
+<h3>Arrival (check-in)</h3>
+<ol>
+<li>Open the booking and tap <strong>Check in (open the stay)</strong>.</li>
+<li>The room tab opens. Leave the check-out date empty while the guest stays: a night is added every day.</li>
+<li>If some nights are already paid, Colony starts the tab at the first unpaid night. If all are paid, it opens an extras tab for orders.</li>
+</ol>
+<h3>During the stay</h3>
+<ul>
+<li><strong>↪ Change room</strong>: from tonight (the guest moves) or the whole stay (wrong room entered).</li>
+<li><strong>+ Absence</strong>: the guest leaves and comes back. Nights away are not charged and the room can be let again.</li>
+<li><strong>Add another room to this bill</strong>: several rooms, one bill and one payment (groups, families).</li>
+</ul>
+<h3>Departure (check-out)</h3>
+<ol>
+<li>On the day of departure, tap <strong>Check out today</strong> on the tab, before taking payment.</li>
+<li>Take payment and close like any tab.</li>
+<li>The checkout time is set in Settings › Checkout times (6:00 by default). Until then, the room stays occupied, even if paid.</li>
+<li><strong>🕑 Late checkout</strong> keeps the room until the chosen time and adds a percentage of one night (0% = free).</li>
+</ol>
+<p>A guest who left without paying does not block the room: the tab moves under <strong>Booked out, not paid</strong> and stays open until it is paid.</p>
+<h3>Maintenance and housekeeping</h3>
+<ul>
+<li><strong>Block a room</strong> (admin): dates and reason. The room cannot be booked or given to a guest.</li>
+<li>The <strong>Housekeeping</strong> card, under the rooms: tap a room when it is clean. It goes back to "to clean" after an occupied night.</li>
+</ul>
+</section><section class="gs"><h2 id="en-colony-the-bar">Colony: the bar</h2>
+<p>The barman has <strong>Bar only</strong> access. Their page shows the current service, occupied rooms, monthly clients, open tables and what is coming up.</p>
+<h3>A table or the counter</h3>
+<ol>
+<li><strong>+ Bar / Restaurant</strong>, then the table number or a name.</li>
+<li>Tap the items ordered.</li>
+<li>Take payment, then <strong>Close and print</strong>. The receipt prints for the guest.</li>
+</ol>
+<h3>An order for a room or a monthly client</h3>
+<ol>
+<li>Tap the room (or the client) in the list.</li>
+<li>Add the items: they go on the guest's tab. The barman sees the prices of orders, never room nights.</li>
+<li>If the guest pays at the bar, add the payment. Otherwise the order stays on their tab and reception collects at departure.</li>
+<li>The bar cannot remove or change an item or a payment already saved. If there is a mistake, call reception or the manager.</li>
+</ol>
+<h3>Fix a payment method</h3>
+<p>During their service, the barman can correct the method of a payment they took themselves: tap the method under the payment and pick the right one (Cash, Orange Money, MTN MoMo or Card). Colony keeps the old method in brackets. The amount does not change.</p>
+<h3>Coming up</h3>
+<p>The <strong>Coming up</strong> card lists arrivals (in orange), returns and departures until the day after tomorrow. A departure flags a tab to settle before the guest leaves.</p>
+<h3>Close the shift</h3>
+<ol>
+<li><strong>Reports</strong> page › <strong>Close my shift</strong>.</li>
+<li>Count the cash (without the starting float) and the money received on Orange Money and MTN MoMo since the start of the shift.</li>
+<li>Enter the totals and tap <strong>Record the close</strong>. Colony compares with what is expected and records the difference (Short, Over or Balanced) under the barman's name, with the time.</li>
+<li>Print the sheet and have it signed by the barman and the manager.</li>
+</ol>
+</section><section class="gs"><h2 id="en-colony-receipts-printing-and-slips">Colony: receipts, printing and slips</h2>
+<p>Every receipt has a unique number like YYYYMMDD-XX-NNN (date, till code, number of the day). The <strong>Receipts</strong> page lists them all, newest first.</p>
+<h3>Print or send a receipt</h3>
+<p>Tap a receipt to open it. The buttons, top to bottom:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🖨 Print</td>
+<td>The guest's receipt, on paper</td>
+</tr>
+<tr>
+<td>🖨 Print with the slip</td>
+<td>The receipt followed by the photos of the order slips (the business's copy)</td>
+</tr>
+<tr>
+<td>📄 Client copy (PDF)</td>
+<td>A PDF to send by WhatsApp or e-mail, with the stamp if switched on</td>
+</tr>
+<tr>
+<td>📄 (business initials) copy with slip (PDF)</td>
+<td>The business's PDF with every slip, two per row</td>
+</tr>
+<tr>
+<td>Edit / Void receipt</td>
+<td>Admin only, with a reason</td>
+</tr>
+</tbody>
+</table></div>
+<p>On a phone or tablet, a PDF opens the share menu. On a computer, it goes to Downloads.</p>
+<h3>Several receipts at once</h3>
+<ol>
+<li>Receipts › <strong>☑ Select several receipts</strong>.</li>
+<li>Pick the day (yesterday by default), tick the receipts, tick "With the slips" if needed.</li>
+<li><strong>Open</strong>, then Print (one receipt per page) or Download (one PDF).</li>
+</ol>
+<h3>Slips (photos of paper order slips)</h3>
+<ol>
+<li>On a tab or a receipt, <strong>Order slips</strong> card › <strong>Attach the slip</strong>.</li>
+<li>Take a photo of the paper slip. It uploads at once, or as soon as the connection is back.</li>
+<li>Keep the paper: the photo is a backup copy.</li>
+</ol>
+<h3>Correct or void a receipt (admin)</h3>
+<ul>
+<li><strong>Edit</strong>: change an item or a payment. Payments must equal the total.</li>
+<li><strong>Void receipt</strong>: the receipt keeps its number, shows VOID and no longer counts in reports. A reason is required and it cannot be undone.</li>
+</ul>
+</section><section class="gs"><h2 id="en-colony-invoices-paid-later">Colony: invoices paid later</h2>
+<p>For a client who pays on invoice (company, monthly client, group), the tab becomes a numbered invoice with a due date. Admin only.</p>
+<h3>Issue the invoice</h3>
+<ol>
+<li>Open the monthly client's tab or the room tab.</li>
+<li><strong>🧾 Invoice, paid later</strong> card: pick the due date (15 days by default).</li>
+<li><strong>Issue the invoice</strong>, then <strong>Yes, issue the invoice</strong>.</li>
+<li>The invoice shows on the Tabs page under <strong>Bills invoiced, not paid</strong>, and in Receipts › <strong>Invoices to collect</strong>. Invoiced nights are blue in the calendar.</li>
+</ol>
+<h3>Record a payment</h3>
+<ol>
+<li>Open the invoice and tap <strong>💰 Record a payment</strong>.</li>
+<li>Pick the method (no card: a card is taken on a tab), the amount and the payment date.</li>
+<li><strong>Save the payment</strong>. The badge goes from "To pay" (or "Overdue") to "Paid" once everything is settled.</li>
+</ol>
+<p>Reports count the sale on the invoice date and each payment on its own date.</p>
+<h3>Pro forma</h3>
+<p>On a booking, <strong>📄 Pro forma for the stay</strong> gives the expected amount of the stay, to send to the guest for a purchase order or a deposit. It is not an invoice and is not saved anywhere.</p>
+</section><section class="gs"><h2 id="en-colony-reports-and-end-of-day">Colony: reports and end of day</h2>
+<h3>The sales report</h3>
+<ol>
+<li><strong>Reports</strong> page. Pick the period: Today, Last 7 days, Last 30 days, This month, or From / To dates.</li>
+<li>The report shows closed receipts, sales before tax by category, payments by method, and open tabs still to collect.</li>
+<li><strong>Print report</strong>, or <strong>Export to Excel (.xlsx)</strong> for the accountant. The bar only has the printable report.</li>
+</ol>
+<h3>Shift closes</h3>
+<p>Every barman's close (see "The bar") is listed in Reports › <strong>Shift closes</strong>, with the difference. The manager can also close the bar shift themselves (<strong>Close the bar shift</strong>) and cancel a close with a reason.</p>
+<h3>Close a day (admin)</h3>
+<p>Settings › <strong>Close the day</strong>: pick a date and tap <strong>Close this day</strong> once everything is entered. After that, no item, night or receipt on that date can be added, changed or voided. <strong>Reopen</strong> unlocks it if needed.</p>
+<p>Do it every morning for the day before, once the till is counted: your figures stop moving.</p>
+</section><section class="gs"><h2 id="en-colony-settings-and-users">Colony: settings and users</h2>
+<p>The <strong>Settings</strong> page is for admins only. Every change goes to all devices.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What you set there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business</td>
+<td>Name, address and phone, NIF, Clé, currency, this device's till code, message at the bottom of receipts</td>
+</tr>
+<tr>
+<td>Stamp and signature</td>
+<td>Photo of the stamp on white paper; Colony removes the background. Choose whether it shows on the client copy (PDF) and on printed receipts</td>
+</tr>
+<tr>
+<td>Taxes</td>
+<td>VAT rate, VAT on rooms, bar and monthly clients, tourist tax per person per night, Visa card fee (%), MTN MoMo used or not, menu prices entered before VAT or including VAT</td>
+</tr>
+<tr>
+<td>Checkout times</td>
+<td>Checkout time (6:00 by default), time and percentage suggested for a late checkout</td>
+</tr>
+<tr>
+<td>Room rates (TTC)</td>
+<td>Prices told to guests, taxes included. Colony works out the price before tax</td>
+</tr>
+<tr>
+<td>Hotel rooms</td>
+<td>Number or name of each room and price per night</td>
+</tr>
+<tr>
+<td>Menu / prices</td>
+<td>Items by category, price, with or without VAT, order (▲▼), "Available today". Print the menu or send it by WhatsApp as a PDF</td>
+</tr>
+<tr>
+<td>Close the day</td>
+<td>Lock a past date (see Reports)</td>
+</tr>
+<tr>
+<td>Resting screen</td>
+<td>The logo shows after 1 to 30 minutes without touching the device</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>Invitation code, each person's access, remove someone</td>
+</tr>
+<tr>
+<td>Deletions (trash)</td>
+<td>Everything deleted: tabs, items, payments. Tap Rebuild or Put back</td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td>End date, plans, how to pay</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check the VAT and tourist tax rates with your accountant or the tax office (DGI) before you start.</p>
+<h3>The till code</h3>
+<p>Each device has its own till code (1 to 3 letters or digits, for example A for reception, B for the bar). It appears in receipt numbers. Two devices must not share a code: Colony picks one on its own at the start.</p>
+</section><section class="gs"><h2 id="en-cigale-money-going-out">Cigale: money going out</h2>
+<p>Colony counts what comes in, Cigale counts what goes out. Sales arrive on their own from Colony; in Cigale you enter expenses, salaries and transfers between tills. Cigale then shows what should be in each till: cash, Orange Money, MTN MoMo and bank.</p>
+<p>Cigale is an optional add-on, switched on by BigAnt Solutions. Only the admin and the accountant see it; the accountant changes nothing. Switch between Colony and Cigale with the selector at the top of the screen. The <strong>❔ How to use Cigale</strong> button shows the starting guide again.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today</td>
+<td>What is in each till today, today's movements</td>
+</tr>
+<tr>
+<td>Month</td>
+<td>What still has to come in and go out this month, salaries, suppliers, savings</td>
+</tr>
+<tr>
+<td>Expenses</td>
+<td>Every expense, money in and transfer, by category</td>
+</tr>
+<tr>
+<td>Cash</td>
+<td>Each till's position, starting balances, accounts, journals and statements</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Profit and loss, export for the accountant</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Day one: the starting balance</h3>
+<ol>
+<li>Cash › <strong>Starting balance</strong>.</li>
+<li>Pick the day you start and enter what is in each till that morning: cash counted, Orange Money balance, MoMo balance, bank balance.</li>
+<li>In Cash › <strong>Accounts and fees</strong>, enter your bank accounts and the bank's fees on card payments (commission and tax). Cigale records those fees on its own.</li>
+</ol>
+<h3>Enter an expense</h3>
+<ol>
+<li><strong>+ Expense</strong> (on Today or Expenses).</li>
+<li>Amount, category (purchases, salaries, fuel, maintenance…), paid to, paid from which till, invoice or receipt number, and the VAT on the invoice if shown.</li>
+<li><strong>Save</strong>. Keep the paper invoice with its number.</li>
+<li>A mistake? Open the expense, <strong>Cancel this expense</strong> with the reason, then enter it again.</li>
+</ol>
+<h3>Other movements</h3>
+<ul>
+<li><strong>⇄ Transfer</strong>: money moved from one till to another (cash paid into the bank, a withdrawal). It is not an expense.</li>
+<li><strong>+ Money in</strong>: money that does not come from a guest (partner's contribution, a loan). Guests' payments are taken in Colony.</li>
+<li><strong>+ Supplier invoice</strong> (Month page): an invoice received, paid or not. Payments to that supplier settle it; the Month page shows what is owed.</li>
+</ul>
+<h3>Every day</h3>
+<p>The <strong>Today</strong> page shows what should be in each till. Count the cash, check the Orange Money and MoMo balances, and compare. A difference means an expense or a payment was not entered.</p>
+<h3>The month and salaries</h3>
+<ul>
+<li><strong>Month</strong> shows the expected end of the month: what still has to come in and go out (taxes, CNSS, rent, VAT and tourist tax to pay over, worked out on their own). <strong>+ Planned this month</strong> adds an expected amount, once or every month.</li>
+<li><strong>Salaries</strong>: add each employee with their base salary. Enter the month's overtime and bonuses; Cigale works out gross pay, CNSS, RTS and net pay, takes off advances, then <strong>Add to planned items</strong>. Check the rates with your accountant.</li>
+</ul>
+</section><section class="gs"><h2 id="en-cigale-journals-bank-and-accountant">Cigale: journals, bank and accountant</h2>
+<h3>A till's journal</h3>
+<ol>
+<li><strong>Cash</strong> page, tap <strong>Journal</strong> on the till you want (cash, Orange Money, MoMo or bank).</li>
+<li>The journal lists every movement in and out with the opening balance, the balance after each line and the closing balance.</li>
+<li><strong>Download the journal (.xlsx)</strong> to send to the accountant.</li>
+</ol>
+<h3>Check the bank statement</h3>
+<ol>
+<li>Open the bank's journal and tap <strong>📄 Import a bank statement</strong> (Ecobank PDF, Excel or CSV).</li>
+<li>Cigale compares the statement with what was entered and shows three lists: lines found, lines on the statement but not in Cigale, lines in Cigale but not on the statement.</li>
+<li>For each missing line, tap <strong>+ Expense</strong>, <strong>+ Money in</strong> or <strong>⇄ Transfer</strong>: the line is created with the statement's date and amount.</li>
+<li>A guest's payment on the statement is taken in Colony, on their tab, with the statement date.</li>
+</ol>
+<p>When everything agrees, Cigale shows "Everything matches."</p>
+<h3>For the accountant</h3>
+<p>Cigale's <strong>Reports</strong> page, for the chosen period:</p>
+<ul>
+<li><strong>Profit and loss (SIG)</strong>: turnover, margin, value added, EBITDA and result, to print.</li>
+<li><strong>Export for the accountant (.xlsx)</strong>: every entry, ready to load into their software.</li>
+<li><strong>Journals for the accountant (.txt)</strong>: the cash and bank journals.</li>
+</ul>
+<p>The accountant can also sign in with <strong>Accountant</strong> access and download what they need themselves.</p>
+</section><section class="gs"><h2 id="en-subscription">Subscription</h2>
+<p>Every business gets a 14-day free trial. After that, Colony works as long as the subscription is paid. Prices are before VAT and include Colony and Cigale, with unlimited users and devices and WhatsApp support.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price (GNF, before VAT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monthly</td>
+<td>1,500,000 per month</td>
+</tr>
+<tr>
+<td>6 months</td>
+<td>8,100,000, paid in advance (−10%)</td>
+</tr>
+<tr>
+<td>12 months</td>
+<td>15,000,000, paid in advance (2 months free)</td>
+</tr>
+<tr>
+<td>Tablet rented and set up by BigAnt (option)</td>
+<td>250,000 per tablet per month</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Pay</h3>
+<ol>
+<li>Settings › <strong>Subscription</strong> › <strong>See the plans</strong> (or the banner at the top of the screen).</li>
+<li>Pay by Orange Money to <strong>623 13 93 12</strong>, with your business code as the reference (it is shown on the page).</li>
+<li>Send the payment screenshot by WhatsApp with the <strong>Send on WhatsApp</strong> button.</li>
+<li>BigAnt switches the subscription on, usually the same day. Tap <strong>I have paid, check</strong> to see the new date.</li>
+</ol>
+<h3>If the subscription ends</h3>
+<ul>
+<li>A banner warns the admin during the trial and in the last 30 days.</li>
+<li>After the end date there are 7 days of grace.</li>
+<li>After that, Colony is locked for everyone: only the Subscription page opens. Nothing is deleted; everything comes back as soon as the payment is recorded.</li>
+</ul>
+</section><section class="gs"><h2 id="en-troubleshooting">Troubleshooting</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"offline" or "change(s) waiting to upload"</td>
+<td>Keep working. Everything is sent when internet is back. Tap the grey line to try again.</td>
+</tr>
+<tr>
+<td>Another device does not see a tab</td>
+<td>Check both devices are online and on the same version (Refresh if a message asks).</td>
+</tr>
+<tr>
+<td>"change(s) refused by the server"</td>
+<td>That access is not allowed to do this (for example the bar removing an item). Ask the admin.</td>
+</tr>
+<tr>
+<td>Wrong item or payment on a closed receipt</td>
+<td>The admin opens the receipt › Edit, with a reason.</td>
+</tr>
+<tr>
+<td>Tab cancelled by mistake</td>
+<td>The admin finds it in Settings › Deletions › Rebuild.</td>
+</tr>
+<tr>
+<td>Nothing can be added on a date</td>
+<td>The day is closed. The admin can reopen it in Settings › Close the day.</td>
+</tr>
+<tr>
+<td>Forgotten password</td>
+<td>Contact BigAnt Solutions on WhatsApp.</td>
+</tr>
+<tr>
+<td>Colony locked, only the Subscription page opens</td>
+<td>The subscription has ended: pay, then tap "I have paid, check".</td>
+</tr>
+</tbody>
+</table></div>
+<p>BigAnt Solutions support: WhatsApp 623 13 93 12, e-mail nouhouconde@bigantsolutions.com.</p></section></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 BigAnt Solutions · <span lang="fr">Guinée</span><span lang="en">Guinea</span></div>
+    <div><a href="https://app.bigantsolutions.com"><span lang="fr">Accès clients</span><span lang="en">Client sign-in</span></a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById("lang");
+  function set(l) {
+    root.lang = l;
+    document.title = l === "fr" ? "Guide d’utilisation Colony et Cigale · BigAnt Solutions" : "Colony and Cigale user guide · BigAnt Solutions";
+    btn.textContent = l === "fr" ? "EN" : "FR";
+    try { localStorage.setItem("ba-lang", l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("ba-lang"); } catch (e) {}
+  var q = /[?&]lang=(fr|en)/.exec(location.search);
+  set(q ? q[1] : saved || (/^en\b/i.test(navigator.language || "") ? "en" : "fr"));
+  btn.addEventListener("click", function () { set(root.lang === "fr" ? "en" : "fr"); });
+  document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
+  // Cigale sections in Cigale's orange
+  document.querySelectorAll(".gs h2").forEach(function (h) { if (/^Cigale/.test(h.textContent)) h.parentNode.classList.add("cg"); });
+  // small screens: contents folded; tapping a link folds it again
+  var small = window.matchMedia("(max-width: 900px)");
+  document.querySelectorAll(".toc").forEach(function (d) {
+    if (small.matches) d.removeAttribute("open");
+    d.addEventListener("click", function (e) { if (e.target.closest("a") && small.matches) d.removeAttribute("open"); });
+  });
+  // highlight the section being read
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.querySelector("h2").id;
+        document.querySelectorAll(".toc a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+      });
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    document.querySelectorAll(".gs").forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
