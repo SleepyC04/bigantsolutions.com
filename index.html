@@ -147,7 +147,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <a class="btn pri" href="#contact"><span lang="fr">Demander une démonstration</span><span lang="en">Book a demo</span></a>
         <a class="btn sec" href="#colony"><span lang="fr">Découvrir Colony</span><span lang="en">See Colony</span></a>
       </div>
-      <div class="shot"><picture><source media="(max-width: 600px)" srcset="img/colony-notes-phone.jpg" width="390" height="770"><img src="img/colony-notes.jpg" alt="Colony : écran des notes sur tablette" data-en="Colony: the bills screen on a tablet" width="1024" height="460"></picture></div>
+      <div class="shot" lang="fr"><picture><source media="(max-width: 600px)" srcset="img/colony-notes-phone.jpg" width="390" height="770"><img src="img/colony-notes.jpg" alt="Colony : écran des notes sur tablette" width="1024" height="440"></picture></div>
+      <div class="shot" lang="en"><picture><source media="(max-width: 600px)" srcset="img/colony-notes-phone-en.jpg" width="390" height="770"><img src="img/colony-notes-en.jpg" alt="Colony: the bills screen on a tablet" width="1024" height="440"></picture></div>
     </div>
   </div>
 
@@ -173,7 +174,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="card"><h3><span lang="fr">Même sans Internet</span><span lang="en">Works offline</span></h3>
           <p><span lang="fr">Continue pendant les coupures et synchronise tous les appareils au retour de la connexion.</span><span lang="en">Keeps going during outages and syncs every device when the connection comes back.</span></p></div>
       </div>
-      <div class="shot"><picture><source media="(max-width: 600px)" srcset="img/colony-resa-phone.jpg" width="390" height="630"><img src="img/colony-resa.jpg" alt="Colony : calendrier des réservations" data-en="Colony: the bookings calendar" width="1024" height="960" loading="lazy"></picture></div>
+      <div class="shot" lang="fr"><picture><source media="(max-width: 600px)" srcset="img/colony-resa-phone.jpg" width="390" height="620"><img src="img/colony-resa.jpg" alt="Colony : calendrier des réservations" width="1024" height="956" loading="lazy"></picture></div>
+      <div class="shot" lang="en"><picture><source media="(max-width: 600px)" srcset="img/colony-resa-phone-en.jpg" width="390" height="620"><img src="img/colony-resa-en.jpg" alt="Colony: the bookings calendar" width="1024" height="956" loading="lazy"></picture></div>
     </div>
   </section>
 
@@ -195,7 +197,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
             <p><span lang="fr">Les journaux du mois, prêts en Excel.</span><span lang="en">The month's journals, ready in Excel.</span></p></div>
         </div>
       </div>
-      <div class="phone"><img src="img/cigale-jour.jpg" alt="Cigale : la journée sur téléphone" data-en="Cigale: the day view on a phone" width="390" height="780" loading="lazy"></div>
+      <div class="phone" lang="fr"><img src="img/cigale-jour.jpg" alt="Cigale : la journée sur téléphone" width="390" height="780" loading="lazy"></div>
+      <div class="phone" lang="en"><img src="img/cigale-jour-en.jpg" alt="Cigale: the day view on a phone" width="390" height="780" loading="lazy"></div>
     </div>
   </section>
 
@@ -255,10 +258,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   function set(l) {
     root.lang = l;
     document.title = l === "fr" ? "BigAnt Solutions · Logiciels pour hôtels en Guinée" : "BigAnt Solutions · Hotel software in Guinea";
-    document.querySelectorAll("img[data-en]").forEach(function (i) {
-      if (!i.dataset.fr) i.dataset.fr = i.alt;
-      i.alt = l === "fr" ? i.dataset.fr : i.dataset.en;
-    });
     btn.textContent = l === "fr" ? "EN" : "FR";
     try { localStorage.setItem("ba-lang", l); } catch (e) {}
   }
