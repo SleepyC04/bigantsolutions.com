@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; }
 body { font: 16px/1.55 Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 h1, h2, h3, .logo { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.01em; }
 a { color: inherit; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
 /* language: show only the active one */
@@ -102,6 +102,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   header nav a:not(.btn) { display: none; }
   .grid, .offer .grid { grid-template-columns: 1fr; }
   .hero { padding-top: 44px; }
+  .shot { max-width: 320px; margin-left: auto; margin-right: auto; border-radius: 26px; }
+  .phone { max-width: 320px; }
+  section { padding: 48px 0; }
+  #cigale .split { gap: 28px; }
 }
 </style>
 </head>
@@ -136,7 +140,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <a class="btn pri" href="#contact"><span lang="fr">Demander une démonstration</span><span lang="en">Book a demo</span></a>
         <a class="btn sec" href="#colony"><span lang="fr">Découvrir Colony</span><span lang="en">See Colony</span></a>
       </div>
-      <div class="shot"><img src="img/colony-notes.jpg" alt="Colony : écran des notes sur tablette" data-en="Colony: the bills screen on a tablet" width="1024" height="460"></div>
+      <div class="shot"><picture><source media="(max-width: 600px)" srcset="img/colony-notes-phone.jpg" width="390" height="770"><img src="img/colony-notes.jpg" alt="Colony : écran des notes sur tablette" data-en="Colony: the bills screen on a tablet" width="1024" height="460"></picture></div>
     </div>
   </div>
 
@@ -162,7 +166,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="card"><h3><span lang="fr">Même sans Internet</span><span lang="en">Works offline</span></h3>
           <p><span lang="fr">Continue pendant les coupures et synchronise tous les appareils au retour de la connexion.</span><span lang="en">Keeps going during outages and syncs every device when the connection comes back.</span></p></div>
       </div>
-      <div class="shot"><img src="img/colony-resa.jpg" alt="Colony : calendrier des réservations" data-en="Colony: the bookings calendar" width="1024" height="960" loading="lazy"></div>
+      <div class="shot"><picture><source media="(max-width: 600px)" srcset="img/colony-resa-phone.jpg" width="390" height="630"><img src="img/colony-resa.jpg" alt="Colony : calendrier des réservations" data-en="Colony: the bookings calendar" width="1024" height="960" loading="lazy"></picture></div>
     </div>
   </section>
 
