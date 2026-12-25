@@ -206,8 +206,8 @@ body > header nav a:hover { color: var(--leaf); }
 /* the ants bring the receipts, the cicada sings, and its song builds the twelve months */
 .scene { position: absolute; left: 0; right: 9%; top: 0; height: 138px; }
 #song { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #3a1700; }
-.bug { position: absolute; left: 3%; bottom: -34px; width: 132px; overflow: visible; }
-.bug .wl { transform-origin: 134px 104px; } .bug .wr { transform-origin: 166px 104px; }
+.bug { position: absolute; left: 3%; bottom: -12px; width: 128px; overflow: visible; color: #3a1700; }
+.bug .wl { transform-origin: 28px 19px; } .bug .wr { transform-origin: 36px 19px; }
 .bug.fly .wl { animation: wl 0.09s linear infinite alternate; } .bug.fly .wr { animation: wr 0.09s linear infinite alternate; }
 .bug.sing .wl { animation: sl 0.07s linear infinite alternate; } .bug.sing .wr { animation: sr 0.07s linear infinite alternate; }
 @keyframes wl { from { transform: rotate(28deg); } to { transform: rotate(74deg); } }
@@ -309,7 +309,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
   #cigale { padding-bottom: 0; } .cgt { gap: 14px; }
   .four { gap: 10px 18px; margin-top: 20px; } .four p { display: none; } .four h3 { font-size: 17px; }
   .duo { padding: 0; height: 322px; clip-path: inset(-240px -24px 0); } .duo .tablet { display: none; }
-  .scene { position: relative; right: auto; height: 96px; width: min(100%, 320px); margin: 0 auto; } .bug { width: 88px; bottom: -22px; left: 0; }
+  .scene { position: relative; right: auto; height: 96px; width: min(100%, 320px); margin: 0 auto; } .bug { width: 86px; bottom: -7px; left: 0; }
   .duo .phone { position: relative; right: auto; bottom: auto; width: min(100%, 300px); margin: 0 auto; border-radius: 34px 34px 0 0; padding: 10px; box-shadow: none; } .duo .phone img { border-radius: 25px; }
   .btn.wa { bottom: 12px; right: 12px; } footer { padding-bottom: 84px; }
   /* the demo in one screen: the boss's phone, the ant's line, the tablet */
@@ -504,18 +504,13 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
         <div class="duo">
           <div class="scene" id="scene" aria-hidden="true">
             <svg id="song"></svg>
-            <svg class="bug" id="bug" viewBox="0 0 300 330" aria-hidden="true">
-          <g fill="none" stroke="#5c2602" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M112 96 L70 82 L50 52"/><path d="M188 96 L230 82 L250 52"/><path d="M108 124 L62 134 L34 116"/><path d="M192 124 L238 134 L266 116"/></g>
-          <g class="wl"><path d="M126 104 C64 134 26 218 40 308 C44 324 60 322 72 308 C108 262 136 196 140 122 Z" fill="#ffc98f"/><path d="M124 124 C92 176 62 236 56 304 M130 142 C112 200 92 246 72 284 M112 146 C82 178 58 212 44 252" fill="none" stroke="#a84a08" stroke-width="3" stroke-linecap="round" opacity=".65"/></g>
-          <g class="wr"><path d="M174 104 C236 134 274 218 260 308 C256 324 240 322 228 308 C192 262 164 196 160 122 Z" fill="#ffb469"/><path d="M176 124 C208 176 238 236 244 304 M170 142 C188 200 208 246 228 284 M188 146 C218 178 242 212 256 252" fill="none" stroke="#a84a08" stroke-width="3" stroke-linecap="round" opacity=".65"/></g>
-          <path d="M118 104 C116 180 126 252 150 286 C174 252 184 180 182 104 Z" fill="#5c2602"/>
-          <path d="M150 104 L182 104 C184 180 174 252 150 286 Z" fill="#421a00"/>
-          <g stroke="#a84a08" stroke-width="4" stroke-linecap="round"><path d="M124 160 H176"/><path d="M127 184 H173"/><path d="M131 208 H169"/><path d="M136 232 H164"/></g>
-          <path d="M98 74 C98 42 124 34 150 34 C176 34 202 42 202 74 C202 108 184 122 150 122 C116 122 98 108 98 74 Z" fill="#6e2f04"/>
-          <path d="M150 34 C176 34 202 42 202 74 C202 108 184 122 150 122 Z" fill="#5c2602"/>
-          <circle cx="98" cy="58" r="15" fill="#ffc93c"/><circle cx="202" cy="58" r="15" fill="#f2b21e"/><circle cx="94" cy="54" r="5" fill="#fff3c9"/><circle cx="198" cy="54" r="5" fill="#fff3c9"/>
-          <g fill="none" stroke="#5c2602" stroke-width="4" stroke-linecap="round"><path d="M134 36 C130 22 124 14 114 8"/><path d="M166 36 C170 22 176 14 186 8"/></g>
-        </svg>
+            <svg class="bug" id="bug" viewBox="2 0 60 64" aria-hidden="true">
+              <!-- the Cigale mark, with the legs and feelers of the BigAnt ant -->
+              <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 22 L15 17 L11 9"/><path d="M37 22 L49 17 L53 9"/><path d="M26 28 L12 27 L6 21"/><path d="M38 28 L52 27 L58 21"/><path d="M29 11 L25.5 5 L22 3"/><path d="M35 11 L38.5 5 L42 3"/></g>
+              <g class="wl"><ellipse cx="22.5" cy="38" rx="8" ry="21" transform="rotate(16 22.5 38)" fill="#ffd9b0"/></g>
+              <g class="wr"><ellipse cx="41.5" cy="38" rx="8" ry="21" transform="rotate(-16 41.5 38)" fill="#ffd9b0"/></g>
+              <g fill="currentColor"><ellipse cx="32" cy="33" rx="7" ry="17"/><ellipse cx="32" cy="15" rx="10" ry="6"/><circle cx="22.5" cy="13.5" r="3.4"/><circle cx="41.5" cy="13.5" r="3.4"/></g>
+            </svg>
           </div>
         <div class="tablet">
           <img data-i src="img/cgbud-fr.webp" width="1600" height="1112" loading="lazy" alt="Budget de l’année dans Cigale : entrées et sorties mois par mois, et ce qui reste" data-en="The year's budget in Cigale: money in and out month by month, and what is left">
