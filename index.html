@@ -202,24 +202,7 @@ body > header nav a:hover { color: var(--leaf); }
 #cigale .lead { color: #ffe9d4; }
 .cgt { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(32px, 4.5vw, 72px); align-items: center; }
 .soon { display: inline-block; background: #fff; color: var(--clayd); font-weight: 600; font-size: 15px; border-radius: 99px; padding: 5px 14px; margin-bottom: 14px; }
-.duo { position: relative; padding: 138px 9% 26px 0; }
-/* the ants bring the receipts, the cicada sings, and its song builds the twelve months */
-.scene { position: absolute; left: 0; right: 9%; top: 0; height: 138px; }
-#song { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #3a1700; }
-.bug { position: absolute; left: 3%; bottom: -12px; width: 128px; overflow: visible; color: #3a1700; }
-.bug .wl { transform-origin: 28px 19px; } .bug .wr { transform-origin: 36px 19px; }
-.bug.fly .wl { animation: wl 0.09s linear infinite alternate; } .bug.fly .wr { animation: wr 0.09s linear infinite alternate; }
-.bug.sing .wl { animation: sl 0.07s linear infinite alternate; } .bug.sing .wr { animation: sr 0.07s linear infinite alternate; }
-@keyframes wl { from { transform: rotate(28deg); } to { transform: rotate(74deg); } }
-@keyframes wr { from { transform: rotate(-28deg); } to { transform: rotate(-74deg); } }
-@keyframes sl { from { transform: rotate(0); } to { transform: rotate(7deg); } }
-@keyframes sr { from { transform: rotate(0); } to { transform: rotate(-7deg); } }
-#song .bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1); }
-#song.all .bar, #song .bar.up { transform: none; }
-#song.end .bar { animation: wave 0.5s ease-in-out 3 alternate; animation-delay: calc(var(--i) * 60ms); }
-@keyframes wave { to { transform: scaleY(0.55); } }
-#song .arc { opacity: 0; } #song.hum .arc { animation: hum 0.8s ease-out; animation-delay: calc(var(--i) * 0.12s); }
-@keyframes hum { 30% { opacity: 1; } to { opacity: 0; } }
+.duo { position: relative; padding: 0 9% 26px 0; }
 .duo .phone { position: absolute; right: 0; bottom: 0; width: 25%; border-radius: clamp(16px, 2vw, 28px); padding: clamp(4px, 0.6vw, 8px); }
 .duo .phone img { border-radius: clamp(12px, 1.6vw, 21px); }
 .duo .tablet { position: relative; }
@@ -306,11 +289,10 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
   .hero .tablet img { border-radius: 25px 25px 0 0; }
   .cal { margin-top: 24px; } .cal .tablet { display: none; }
   .slip { gap: 26px; } .slip > .paper { grid-row: 2; } .paper { width: min(100%, 270px); } .slip > div > h3 { margin-bottom: 16px; }
-  #cigale { padding-bottom: 0; } .cgt { gap: 14px; }
+  #cigale { padding-bottom: 0; } .cgt { gap: 26px; }
   .four { gap: 10px 18px; margin-top: 20px; } .four p { display: none; } .four h3 { font-size: 17px; }
-  .duo { padding: 0; height: 322px; clip-path: inset(-240px -24px 0); } .duo .tablet { display: none; }
-  .scene { position: relative; right: auto; height: 96px; width: min(100%, 320px); margin: 0 auto; } .bug { width: 86px; bottom: -7px; left: 0; }
-  .duo .phone { position: relative; right: auto; bottom: auto; width: min(100%, 300px); margin: 0 auto; border-radius: 34px 34px 0 0; padding: 10px; box-shadow: none; } .duo .phone img { border-radius: 25px; }
+  .duo { padding: 0; height: 300px; overflow: hidden; } .duo .tablet { display: none; }
+  .duo .phone { position: static; width: min(100%, 300px); margin: 0 auto; border-radius: 34px 34px 0 0; padding: 10px; box-shadow: none; } .duo .phone img { border-radius: 25px; }
   .btn.wa { bottom: 12px; right: 12px; } footer { padding-bottom: 84px; }
   /* the demo in one screen: the boss's phone, the ant's line, the tablet */
   #demo { padding-top: 26px; } #demo .lead { display: none; }
@@ -502,16 +484,6 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
           </div>
         </div>
         <div class="duo">
-          <div class="scene" id="scene" aria-hidden="true">
-            <svg id="song"></svg>
-            <svg class="bug" id="bug" viewBox="2 0 60 64" aria-hidden="true">
-              <!-- the Cigale mark, with the legs and feelers of the BigAnt ant -->
-              <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 22 L15 17 L11 9"/><path d="M37 22 L49 17 L53 9"/><path d="M26 28 L12 27 L6 21"/><path d="M38 28 L52 27 L58 21"/><path d="M29 11 L25.5 5 L22 3"/><path d="M35 11 L38.5 5 L42 3"/></g>
-              <g class="wl"><ellipse cx="22.5" cy="38" rx="8" ry="21" transform="rotate(16 22.5 38)" fill="#ffd9b0"/></g>
-              <g class="wr"><ellipse cx="41.5" cy="38" rx="8" ry="21" transform="rotate(-16 41.5 38)" fill="#ffd9b0"/></g>
-              <g fill="currentColor"><ellipse cx="32" cy="33" rx="7" ry="17"/><ellipse cx="32" cy="15" rx="10" ry="6"/><circle cx="22.5" cy="13.5" r="3.4"/><circle cx="41.5" cy="13.5" r="3.4"/></g>
-            </svg>
-          </div>
         <div class="tablet">
           <img data-i src="img/cgbud-fr.webp" width="1600" height="1112" loading="lazy" alt="Budget de l’année dans Cigale : entrées et sorties mois par mois, et ce qui reste" data-en="The year's budget in Cigale: money in and out month by month, and what is left">
         </div>
@@ -649,123 +621,6 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     else trail.pauseAnimations();
   });
   heroSeen.observe(hero);
-
-  /* ---------- the cicada: an ant arrives with a receipt, the cicada sings, a month goes up ---------- */
-  const scene = $("scene"),
-    song = $("song"),
-    bug = $("bug"),
-    MONTHS = [0.5, 0.62, 0.74, 0.7, 0.86, 0.8, 0.66, 0.58, 0.72, 0.84, 0.92, 1],
-    later = (ms) => new Promise((ok) => setTimeout(ok, ms));
-  let sceneW = 0,
-    way = [],
-    sceneRun = 0,
-    landed = false;
-  function drawScene() {
-    const W = scene.clientWidth,
-      H = scene.clientHeight,
-      small = H < 110,
-      box = bug.getBoundingClientRect(),
-      bw = box.width,
-      bx = box.left - scene.getBoundingClientRect().left,
-      x0 = bx + bw + (small ? 12 : 26),
-      step = (W - x0 - (small ? 44 : 24)) / 12,
-      top = H * 0.5,
-      hx = bx + bw * 0.5,
-      hy = H * 0.34;
-    if (!W || W === sceneW) return;
-    sceneW = W;
-    song.innerHTML =
-      `<path id="way2" d="M${W + (small ? 30 : 110)} ${H * 0.02} C${W * 0.9} ${H * 0.36} ${W * 0.78} ${H * 0.02} ${W * 0.62} ${H * 0.2} S${hx + bw * 0.75} ${H * 0.36} ${hx} ${hy}" fill="none" stroke="#e08a4a" stroke-width="${small ? 3 : 4}" stroke-linecap="round" stroke-dasharray="0 ${small ? 9 : 13}"/>` +
-      MONTHS.map((v, i) => `<rect class="bar" style="--i:${i}" x="${x0 + i * step}" y="${H - top * v}" width="${step * 0.62}" height="${top * v + 6}" rx="${small ? 2 : 4}" fill="${i % 2 ? "#ffd9b0" : "#ffc93c"}"/>`).join("") +
-      [0, 1, 2].map((i) => `<path class="arc" style="--i:${i}" d="M${x0 - 14 + i * 9 - (small ? 4 : 0)} ${H * 0.5 - 7 - i * 5} q${5 + i * 2} ${7 + i * 5} 0 ${14 + i * 10}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`).join("") +
-      "<g></g>";
-    const p = $("way2"),
-      n = p.getTotalLength();
-    way = [...Array(31)].map((_, i) => {
-      const a = p.getPointAtLength((n * i) / 30),
-        z = p.getPointAtLength(Math.min(n, (n * i) / 30 + 2)),
-        y = p.getPointAtLength(Math.max(0, (n * i) / 30 - 2));
-      return `translate(${a.x}px, ${a.y}px) rotate(${(((Math.atan2(z.y - y.y, z.x - y.x) * 180) / Math.PI + 360) % 360) + 90}deg) scale(${small ? 0.34 : 0.48}) translate(-50px, -46px)`;
-    });
-    if (calm)
-      song.lastChild.innerHTML = [6, 14].map((i, k) => `<g style="transform:${way[i]}">${ant(k ? "coin" : "slip")}</g>`).join("");
-    song.classList.add("all");
-    if (landed) playScene();
-  }
-  async function hum(ms) {
-    bug.classList.add("sing");
-    song.classList.add("hum");
-    await later(ms);
-    bug.classList.remove("sing");
-    song.classList.remove("hum");
-  }
-  async function playScene() {
-    const me = ++sceneRun,
-      off = () => me !== sceneRun,
-      layer = song.lastChild,
-      bars = song.querySelectorAll(".bar");
-    layer.innerHTML = "";
-    song.classList.remove("all", "end");
-    bars.forEach((b) => b.classList.remove("up"));
-    if (!landed) {
-      landed = true;
-      const f = scene.clientWidth;
-      bug.classList.add("fly");
-      await bug.animate(
-        [
-          { transform: `translate(${f}px, -190px) rotate(-50deg) scale(0.6)` },
-          { transform: `translate(${f * 0.55}px, -60px) rotate(-70deg) scale(0.8)`, offset: 0.4 },
-          { transform: `translate(${f * 0.16}px, -96px) rotate(-28deg)`, offset: 0.75 },
-          { transform: "none" },
-        ],
-        { duration: 1900, easing: "ease-in-out" },
-      ).finished;
-      bug.classList.remove("fly");
-      if (off()) return;
-    }
-    const loads = ["slip", "coin", "slip", "note"];
-    const walk = async (i) => {
-      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      g.innerHTML = ant(loads[i % 4]);
-      layer.append(g);
-      await g.animate(way.map((t, k) => ({ transform: t, opacity: k > 28 ? 0 : 1 })), { duration: 4200, fill: "both" }).finished;
-      g.remove();
-      if (off()) return;
-      hum(620);
-      bars[i].classList.add("up");
-    };
-    const all = [];
-    for (let i = 0; i < 12; i++) {
-      all.push(walk(i));
-      await later(1150);
-      if (off()) return;
-    }
-    await Promise.all(all);
-    if (off()) return;
-    // the year is complete: one last song
-    song.classList.add("end");
-    await hum(2300);
-    await later(3500);
-    if (!off()) playScene();
-  }
-  const sceneSize = new ResizeObserver(() => drawScene());
-  sceneSize.observe(scene);
-  drawScene();
-  const sceneSeen = new IntersectionObserver(
-    (e) => {
-      if (calm) return;
-      if (e[0].isIntersecting) playScene();
-      else {
-        // out of sight: everything stops, with the full year on show
-        sceneRun++;
-        if (song.lastChild) song.lastChild.innerHTML = "";
-        song.classList.remove("end");
-        song.classList.add("all");
-      }
-    },
-    { threshold: 0.6 },
-  );
-  sceneSeen.observe(scene);
 
   /* ---------- the small demo: a tablet, a phone, and the line between them ---------- */
   const MENU = [
