@@ -141,7 +141,6 @@ body > header nav a:hover { color: var(--leaf); }
 .key:hover:not(:disabled) { border-color: var(--leaf); }
 .key:active:not(:disabled) { background: var(--mint); }
 .key.pay { background: var(--leaf); border-color: var(--leaf); color: #fff; min-height: 48px; }
-.key.pay:last-child { grid-column: span 2; }
 .key:disabled { opacity: 0.45; cursor: default; }
 .bill { padding: 18px; display: flex; flex-direction: column; min-height: 340px; }
 .bill ul, .feed { list-style: none; font-size: 15px; }
@@ -311,7 +310,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
   .say { min-height: 1.5em; padding: 0; } .paid { min-height: 0; margin: 0; } .paid button { min-height: 44px; }
   .pick { padding: 10px 12px 12px; } .pick p { display: none; }
   .pick { padding-top: 8px; } .keys { gap: 7px; }
-  .key { min-height: 46px; padding: 3px 12px; font-size: 15px; line-height: 1.2; } .key small { font-size: 13px; } .keys + p + .keys { grid-template-columns: repeat(3, 1fr); margin-top: 8px; } .key.pay { font-size: 14px; padding: 4px 8px; text-align: center; } .key.pay:last-child { grid-column: auto; }
+  .key { min-height: 46px; padding: 3px 12px; font-size: 15px; line-height: 1.2; } .key small { font-size: 13px; } .keys + p + .keys { margin-top: 8px; } .key.pay { font-size: 14px; padding: 4px 8px; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -362,7 +361,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
           <a class="btn go" data-w="demo" href="https://wa.me/224623139312?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20Colony."><span lang="fr">Demander une démonstration</span><span lang="en">Book a demo</span></a>
           <a class="btn line" href="#demo"><span lang="fr">Essayer maintenant</span><span lang="en">Try it now</span></a>
         </div>
-        <p class="plus"><span lang="fr">14 jours d’essai gratuit. Orange Money, MoMo, espèces et carte.</span><span lang="en">Free 14-day trial. Orange Money, MoMo, cash and card.</span></p>
+        <p class="plus"><span lang="fr">14 jours d’essai gratuit. Orange Money, espèces et carte.</span><span lang="en">Free 14-day trial. Orange Money, cash and card.</span></p>
       </div>
       <div class="tablet" id="herotab">
         <picture><source media="(max-width: 560px)" data-i srcset="img/resa-phone-fr.webp" width="640" height="1132"><img data-i src="img/resa-fr.webp" width="1600" height="1112" fetchpriority="high" alt="L’écran Chambres de Colony : qui occupe chaque chambre et ce qui reste à payer" data-en="Colony's Rooms screen: who is in each room and what is left to pay"></picture>
@@ -447,7 +446,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
           <div><h3><span lang="fr">Taxes calculées</span><span lang="en">Taxes worked out</span></h3>
             <p><span lang="fr">NIF, TVA et taxe touristique sur chaque facture, cachet et signature compris.</span><span lang="en">Tax ID, VAT and tourist tax on every invoice, stamp and signature included.</span></p></div>
           <div><h3><span lang="fr">Orange Money sur la note</span><span lang="en">Orange Money on the bill</span></h3>
-            <p><span lang="fr">Le client scanne et paie. Vous prenez aussi MTN MoMo, espèces et carte.</span><span lang="en">The guest scans and pays. You take MTN MoMo, cash and card too.</span></p></div>
+            <p><span lang="fr">Le client scanne et paie. Vous prenez aussi les espèces et la carte.</span><span lang="en">The guest scans and pays. You take cash and card too.</span></p></div>
           <div><h3><span lang="fr">Bons papier gardés</span><span lang="en">Paper slips kept</span></h3>
             <p><span lang="fr">La photo du bon est jointe à la note : plus de bon perdu.</span><span lang="en">A photo of each order slip is attached to the bill: no more lost slips.</span></p></div>
           </div>
@@ -476,7 +475,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
           </p>
       <div class="four">
             <div><h3><span lang="fr">Combien vous avez, et où</span><span lang="en">How much you have, and where</span></h3>
-              <p><span lang="fr">Espèces, Orange Money, MoMo et banque, au jour le jour, sans rien ressaisir.</span><span lang="en">Cash, Orange Money, MoMo and bank, day by day, with nothing typed twice.</span></p></div>
+              <p><span lang="fr">Espèces, Orange Money et banque, au jour le jour, sans rien ressaisir.</span><span lang="en">Cash, Orange Money and bank, day by day, with nothing typed twice.</span></p></div>
             <div><h3><span lang="fr">Où part l’argent</span><span lang="en">Where the money goes</span></h3>
               <p><span lang="fr">Dépenses, salaires et fournisseurs. Chaque dépense a son numéro de pièce.</span><span lang="en">Expenses, payroll and suppliers. Every expense gets a voucher number.</span></p></div>
             <div><h3><span lang="fr">Les 12 mois à venir</span><span lang="en">The next 12 months</span></h3>
@@ -647,12 +646,11 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     PAY = [
       { k: "cash", fr: "Espèces", en: "Cash" },
       { k: "om", fr: "Orange Money", en: "Orange Money" },
-      { k: "momo", fr: "MTN MoMo", en: "MTN MoMo" },
     ],
     NIGHT = { fr: "Chambre 2 × 2 nuits", en: "Room 2 × 2 nights", p: 1320000 };
   let D, on, queue, sending;
   const fresh = () => {
-    D = { items: [NIGHT], paid: "", say: null, boss: { due: NIGHT.p, till: { cash: 860000, om: 1240000, momo: 0 }, feed: [] } };
+    D = { items: [NIGHT], paid: "", say: null, boss: { due: NIGHT.p, till: { cash: 860000, om: 1240000 }, feed: [] } };
     on = true;
     queue = [];
     sending = false;
@@ -681,8 +679,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     const b = D.boss;
     $("tills").innerHTML =
       `<div>${T("Reste à encaisser", "Still to collect")}<b>${nn(b.due)}</b></div>` +
-      PAY.slice(0, 2).map((m) => `<div>${T("Encaissé · ", "Collected · ") + T(m.fr, m.en)}<b>${nn(b.till[m.k])}</b></div>`).join("");
-    if (b.till.momo) $("tills").innerHTML += `<div style="grid-column:span 2">${T("Encaissé · ", "Collected · ")}MTN MoMo<b>${nn(b.till.momo)}</b></div>`;
+      PAY.map((m) => `<div>${T("Encaissé · ", "Collected · ") + T(m.fr, m.en)}<b>${nn(b.till[m.k])}</b></div>`).join("");
     $("feed").innerHTML =
       b.feed
         .slice(0, 4)
