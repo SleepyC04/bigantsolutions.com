@@ -4,269 +4,853 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BigAnt Solutions · Logiciels de gestion en Guinée</title>
-<meta name="claude:search" content="One-page company website for BigAnt Solutions, in French and English. It presents Colony, a hotel till and booking app, and Cigale, its accounting add-on, with screenshots, features and a contact section. A small business landing page.">
-<meta name="description" content="BigAnt Solutions conçoit Colony (caisse, notes et réservations) et Cigale (comptabilité) pour les entreprises de Guinée et d'Afrique de l'Ouest.">
+<meta name="claude:search" content="Company website for BigAnt Solutions, in French and English. It presents Colony, a hotel till and booking app, and Cigale, its accounting add-on, with a small working demo, app pictures, prices, questions and a WhatsApp demo request. Green and orange, with ants walking along a trail.">
+<meta name="description" content="Colony (caisse, notes et réservations) et Cigale (comptabilité) : les logiciels de gestion de BigAnt Solutions pour les hôtels, bars et restaurants de Guinée. 14 jours d’essai gratuit.">
+<link rel="canonical" href="https://bigantsolutions.com/">
+<link rel="alternate" hreflang="fr" href="https://bigantsolutions.com/">
+<link rel="alternate" hreflang="en" href="https://bigantsolutions.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bigantsolutions.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bigantsolutions.com/">
 <meta property="og:title" content="BigAnt Solutions">
 <meta property="og:description" content="Votre caisse, vos ventes et votre comptabilité, au même endroit. Conçues en Guinée.">
-<link rel="alternate" hreflang="fr" href="https://bigantsolutions.com/">
-<meta property="og:image" content="https://bigantsolutions.com/img/bigant-og.png">
+<meta property="og:image" content="https://bigantsolutions.com/img/bigant-og2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a7a4b">
 <link rel="icon" type="image/svg+xml" href="img/bigant-mark.svg?v=2">
 <link rel="icon" type="image/png" href="img/bigant-mark.png?v=2">
 <link rel="apple-touch-icon" href="img/bigant-mark.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+/* language before the first paint: the address, then the last choice, then the browser */
+{
+  let l = (/[?&]lang=(fr|en)/.exec(location.search) || [])[1];
+  try { l = l || localStorage.getItem("ba-lang"); } catch (e) {}
+  document.documentElement.lang = l || (/^en\b/i.test(navigator.language || "") ? "en" : "fr");
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://bigantsolutions.com/#org","name":"BigAnt Solutions","url":"https://bigantsolutions.com/","logo":"https://bigantsolutions.com/img/bigant-mark.png","email":"nouhouconde@bigantsolutions.com","telephone":"+224623139312","areaServed":"GN","contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+224623139312","availableLanguage":["fr","en"]}},
+{"@type":"SoftwareApplication","name":"Colony","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","inLanguage":["fr","en"],"publisher":{"@id":"https://bigantsolutions.com/#org"},"offers":{"@type":"Offer","price":"1500000","priceCurrency":"GNF"}}]}
+</script>
 <style>
 :root {
-  --ink: #1d2320; --mute: #5a625d; --line: #e3e1da; --bg: #f6f5f1; --card: #fff;
-  --green: #0a7a4b; --green-soft: #e7f3ec; --orange: #b5530c; --orange-soft: #fdf4ec;
+  color-scheme: light;
+  --leaf: #0a7a4b; --deep: #075a37; --ink: #14211c; --paper: #f6f5f1; --white: #fff;
+  --clay: #a84a08; --clayd: #7d3504; --sand: #fdf1e4; --mango: #ffc93c;
+  --mute: #56605a; --line: #dedbd1; --mint: #dff0e6;
+  --head: "Space Grotesk", Inter, system-ui, sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font: 16px/1.55 Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
-h1, h2, h3, .logo { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.01em; }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.55 Inter, system-ui, sans-serif; color: var(--ink); background: var(--paper); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 700; }
+h3 { font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
 a { color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-/* language: show only the active one */
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 6px; }
 html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none !important; }
+.band { overflow-x: clip; padding: clamp(64px, 8vw, 120px) max(5vw, 20px); }
+.in { max-width: 1200px; margin: 0 auto; }
+.lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--mute); max-width: 38em; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px;
+  font-weight: 600; font-size: 17px; text-decoration: none; transition: background 0.15s, transform 0.15s; }
+.btn:active { transform: translateY(1px); }
+.btn.go { background: var(--mango); color: var(--ink); }
+.btn.go:hover { background: #ffd666; }
+.btn.line { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55); color: #fff; }
+.btn.line:hover { background: rgba(255, 255, 255, 0.12); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; padding: 10px 16px; }
 
-header { position: sticky; top: 0; z-index: 10; background: rgba(246, 245, 241, 0.92); backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line); }
-header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
-.logo { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
-.logo svg { width: 40px; height: 40px; flex: none; }
-.logo .wm { display: flex; flex-direction: column; gap: 3px; }
-.logo .wm b { font-size: 24px; line-height: 0.95; font-weight: 700; letter-spacing: -0.02em; color: #14211C; }
-.logo .wm small { font: 600 9px/1 "Space Grotesk", sans-serif; letter-spacing: 0.4em; color: var(--green); }
-header nav { display: flex; align-items: center; gap: 20px; margin-left: auto; font-size: 15px; }
-header nav a { text-decoration: none; color: var(--mute); }
-header nav a:hover { color: var(--ink); }
-.lang { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 10px; font: 500 14px Inter, sans-serif; cursor: pointer; }
-.btn { display: inline-block; white-space: nowrap; text-decoration: none; border-radius: 10px; padding: 12px 20px; font-weight: 600; font-size: 15px; }
-.btn.pri { background: var(--green); color: #fff; }
-.btn.pri:hover { background: #086640; }
-.btn.sec { background: var(--card); border: 1px solid var(--line); }
-.btn.sm { padding: 8px 14px; font-size: 14px; }
+/* ants */
+.ant .a { animation: la 0.36s steps(2, jump-none) infinite alternate; transform-origin: 50px 46px; }
+.ant .b { animation: lb 0.36s steps(2, jump-none) infinite alternate; transform-origin: 50px 46px; }
+@keyframes la { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes lb { from { transform: rotate(5deg); } to { transform: rotate(-5deg); } }
 
-.hero { padding: 72px 0 40px; }
-.hero .eyebrow { color: var(--green); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
-.hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 14px 0 18px; max-width: 780px; }
-.hero p.lead { font-size: 19px; color: var(--mute); max-width: 640px; }
-.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.shot { margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
-  box-shadow: 0 20px 50px rgba(29, 35, 32, 0.12); background: #fff; }
+/* top bar */
+header { position: sticky; top: 0; z-index: 30; background: var(--paper); }
+header .in { display: flex; align-items: center; gap: 26px; height: 70px; max-width: 1360px; padding: 0 20px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+.logo svg { width: 42px; height: 42px; flex: none; }
+.logo b { display: block; font: 700 24px/0.95 var(--head); letter-spacing: -0.02em; }
+.logo small { display: block; font: 600 9px/1 var(--head); letter-spacing: 0.4em; color: var(--leaf); margin-top: 4px; }
+header nav { display: flex; gap: 24px; font-size: 16px; font-weight: 500; }
+header nav a { text-decoration: none; padding: 12px 0; }
+header nav a:hover { color: var(--leaf); }
+.tool { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tool:hover { border-color: var(--leaf); }
 
-section { padding: 64px 0; }
-section h2 { font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 10px; }
-section .sub { color: var(--mute); font-size: 17px; max-width: 640px; margin-bottom: 36px; }
-.tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; margin-bottom: 14px; }
-.tag.g { background: var(--green-soft); color: var(--green); }
-.tag.o { background: var(--orange-soft); color: var(--orange); }
+/* hero */
+.hero { position: relative; overflow: hidden; background: var(--leaf); color: #fff; }
+.hero .in { position: relative; z-index: 2; max-width: 1360px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 4vw, 72px); align-items: center;
+  padding: clamp(44px, 5vw, 84px) 20px clamp(120px, 11vw, 176px); }
+.hero h1 { font-size: clamp(38px, 4.5vw, 64px); line-height: 1.02; font-weight: 700; }
+.hero p { font-size: clamp(17px, 1.4vw, 20px); margin-top: 22px; color: #e2f3ea; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+#trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.tablet { background: #101815; border-radius: clamp(18px, 2.2vw, 30px); padding: clamp(9px, 1vw, 15px); box-shadow: 0 2px 0 1px #2c3a33, 0 36px 60px -18px rgba(4, 40, 24, 0.6); }
+.tablet img { border-radius: clamp(10px, 1.2vw, 17px); width: 100%; }
+.hero .tablet { width: min(118%, 860px); }
+.phone { background: #101815; border-radius: 38px; padding: 11px; box-shadow: 0 1px 0 1px #3a332c, 0 30px 50px -16px rgba(60, 22, 0, 0.6); }
+.phone img { border-radius: 28px; width: 100%; }
 
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-.card h3 { font-size: 18px; margin-bottom: 6px; }
-.card p { color: var(--mute); font-size: 15px; }
+/* demo */
+#demo { background: var(--paper); }
+.play { display: grid; grid-template-columns: minmax(0, 1.25fr) 170px minmax(0, 0.9fr); align-items: stretch; margin-top: 44px; }
+.dev { background: #fff; border-radius: 22px; border: 8px solid #101815; display: flex; flex-direction: column; overflow: hidden; }
+.dev > header { position: static; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--line); }
+.dev > header b { font: 600 18px/1.2 var(--head); }
+.dev > header div > span { display: block; font-size: 14px; color: var(--mute); }
+.net { margin-left: auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 14px; border: 0; border-radius: 99px; background: var(--mint); color: var(--deep); font-weight: 600; font-size: 15px; white-space: nowrap; }
+.net i { width: 44px; height: 26px; border-radius: 99px; background: var(--leaf); position: relative; transition: background 0.2s; }
+.net i::after { content: ""; position: absolute; top: 3px; left: 21px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left 0.2s; }
+.net[aria-checked="false"] { background: #fde7e4; color: #a01c12; }
+.net[aria-checked="false"] i { background: #a01c12; }
+.net[aria-checked="false"] i::after { left: 3px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); flex: 1; }
+.pick { padding: 18px; background: var(--paper); }
+.pick p { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.keys + p { margin-top: 20px; }
+.key { min-height: 62px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; padding: 8px 12px; text-align: left; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.key small { display: block; font-weight: 400; font-size: 14px; color: var(--mute); }
+.key:hover:not(:disabled) { border-color: var(--leaf); }
+.key:active:not(:disabled) { background: var(--mint); }
+.key.pay { background: var(--leaf); border-color: var(--leaf); color: #fff; min-height: 48px; }
+.key.pay:last-child { grid-column: span 2; }
+.key:disabled { opacity: 0.45; cursor: default; }
+.bill { padding: 18px; display: flex; flex-direction: column; min-height: 340px; }
+.bill ul, .feed { list-style: none; font-size: 15px; }
+.bill li, .feed li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #efede6; }
+.bill li b, .feed li b, .tot b, .tills b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bill li.new, .feed li.new { animation: pop 0.5s; }
+@keyframes pop { from { background: #fff1c2; } }
+.tot { margin-top: auto; flex-direction: column; padding-top: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 2px; }
+.tot b { font: 700 26px/1.1 var(--head); }
+.paid { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--leaf); display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; }
+.paid button { border: 0; background: none; text-decoration: underline; min-height: 44px; padding: 0 4px; font-weight: 600; }
+.wire { position: relative; align-self: center; height: 150px; }
+.wire::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 4px dotted #b9c9bf; }
+.wire svg { position: absolute; width: 58px; height: 58px; left: 0; top: calc(50% - 27px); }
+.wire p { position: absolute; left: 6px; right: 6px; top: calc(50% + 38px); text-align: center; font-size: 14px; font-weight: 600; color: var(--mute); line-height: 1.3; }
+.wire.off::before { border-color: #a01c12; opacity: 0.35; }
+.wire.off p { color: #a01c12; }
+.dev.cg { border-radius: 36px; border-width: 10px; }
+.tills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px 16px 6px; }
+.tills div { background: var(--sand); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--clayd); }
+.tills div:first-child { grid-column: span 2; background: var(--clay); color: #fff; }
+.tills b { display: block; font: 700 21px/1.2 var(--head); color: var(--ink); }
+.tills div:first-child b { font-size: 30px; color: #fff; }
+.feed { padding: 4px 16px 18px; min-height: 176px; }
+.note { font-size: 14px; color: var(--mute); margin-top: 16px; }
 
-.split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
-.split .shot { margin-top: 0; }
-.phone { max-width: 300px; margin: 0 auto; border-radius: 28px; overflow: hidden; border: 1px solid var(--line);
-  box-shadow: 0 20px 50px rgba(29, 35, 32, 0.12); }
-#cigale { background: var(--orange-soft); }
-#cigale .card { border-color: #f1dfcd; }
-#cigale .list { display: grid; gap: 12px; }
+/* colony */
+#colony { background: var(--mint); }
+.cal { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+.pts { display: grid; gap: 28px; }
+.pts p { color: #3d4b44; margin-top: 6px; font-size: 16.5px; }
+.slip { margin-top: clamp(72px, 8vw, 120px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
+.paper { position: relative; justify-self: center; width: min(100%, 370px); filter: drop-shadow(0 22px 24px rgba(7, 60, 36, 0.28)); transform: rotate(-2.2deg); }
+.paper img { width: 100%; clip-path: polygon(0 0, 100% 0, 100% 98.6%, 96% 100%, 92% 98.6%, 88% 100%, 84% 98.6%, 80% 100%, 76% 98.6%, 72% 100%, 68% 98.6%, 64% 100%, 60% 98.6%, 56% 100%, 52% 98.6%, 48% 100%, 44% 98.6%, 40% 100%, 36% 98.6%, 32% 100%, 28% 98.6%, 24% 100%, 20% 98.6%, 16% 100%, 12% 98.6%, 8% 100%, 4% 98.6%, 0 100%); }
+.slip .pts { grid-template-columns: 1fr 1fr; gap: 30px 36px; margin-top: 36px; }
 
+/* roles */
+.roles { width: 100%; border-collapse: collapse; margin-top: 44px; font-size: 16.5px; }
+.roles th { text-align: left; font: 600 18px/1.25 var(--head); padding: 14px 14px; vertical-align: bottom; }
+.roles td { padding: 17px 14px; border-top: 1.5px solid var(--line); vertical-align: top; }
+.roles tbody th { border-top: 1.5px solid var(--line); vertical-align: top; padding-left: 0; }
+.roles td.y { font-weight: 600; color: var(--leaf); }
+.roles td.n { color: #6f7872; }
+.roles thead td { border: 0; }
+.plan .s:empty { min-height: 0; }
+
+/* cigale */
+#cigale { background: var(--clay); color: #fff; overflow: hidden; }
+#cigale .lead { color: #ffe9d4; }
+.cgt { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); gap: 40px; align-items: center; }
+.cgt svg { width: 100%; max-width: 270px; justify-self: center; }
+.soon { display: inline-block; background: #fff; color: var(--clayd); font-weight: 600; font-size: 15px; border-radius: 99px; padding: 6px 14px; margin-bottom: 20px; }
+.duo { position: relative; margin: 56px 0 60px; padding-right: 17%; }
+.duo .phone { position: absolute; right: 0; bottom: -34px; width: 25%; border-radius: clamp(20px, 3vw, 38px); padding: clamp(5px, 0.8vw, 11px); }
+.duo .phone img { border-radius: clamp(15px, 2.3vw, 28px); }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.four p { color: #ffe9d4; margin-top: 8px; font-size: 16.5px; }
+
+/* résidence diop */
 .proof { background: var(--ink); color: #fff; }
-.proof blockquote { font-family: "Space Grotesk", Inter, sans-serif; font-size: clamp(22px, 3vw, 30px); line-height: 1.3; max-width: 820px; }
-.proof .who { margin-top: 18px; color: #b8c2bc; }
+.proof blockquote { margin: 0; font: 500 clamp(28px, 3.9vw, 50px)/1.16 var(--head); letter-spacing: -0.02em; max-width: 21em; text-wrap: balance; }
+.proof p { margin-top: 26px; color: #b9c8c0; font-size: 18px; }
 
-.offer .grid { grid-template-columns: repeat(3, 1fr); }
-.offer .card { border-left: 4px solid var(--green); }
+/* prices */
+#prix { background: #fff; }
+.tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 34px; font-weight: 600; }
+.step { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; }
+.step button { width: 48px; height: 48px; border: 0; background: none; font-size: 24px; line-height: 1; }
+.step output { width: 34px; text-align: center; font: 700 22px/1 var(--head); }
+.tabs span.h { font-weight: 400; color: var(--mute); font-size: 16px; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 30px; border-radius: 22px; overflow: hidden; }
+.plan { padding: clamp(24px, 2.6vw, 38px); background: var(--paper); display: flex; flex-direction: column; gap: 6px; }
+.plan:nth-child(2) { background: var(--mint); }
+.plan:nth-child(3) { background: var(--leaf); color: #fff; }
+.plan .n { font: 700 clamp(30px, 3.3vw, 44px)/1.1 var(--head); letter-spacing: -0.02em; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.plan .n small { font-size: 18px; font-weight: 500; letter-spacing: 0; }
+.plan .s { font-weight: 600; min-height: 1.6em; }
+.all { columns: 2; column-gap: 48px; list-style: none; margin-top: 34px; font-size: 16.5px; max-width: 900px; }
+.all li { break-inside: avoid; padding: 7px 0 7px 32px; position: relative; }
+.all li::before { content: ""; position: absolute; left: 3px; top: 13px; width: 14px; height: 7px; border-left: 3px solid var(--leaf); border-bottom: 3px solid var(--leaf); transform: rotate(-45deg); }
 
-#contact .box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 40px;
-  display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
-#contact .lines { display: grid; gap: 10px; font-size: 16px; }
-#contact .lines a { text-decoration: none; font-weight: 600; }
+/* start */
+#contact { background: var(--leaf); color: #fff; position: relative; overflow: hidden; }
+.start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
+.steps { list-style: none; margin-top: 38px; display: grid; gap: 26px; }
+.steps p { color: #dbf0e4; margin-top: 4px; }
+form { background: #fff; color: var(--ink); border-radius: 22px; padding: clamp(22px, 3vw, 38px); display: grid; gap: 16px; }
+label { font-weight: 600; font-size: 15px; display: grid; gap: 6px; }
+input, select { width: 100%; min-height: 52px; border: 1.5px solid #b9bdb6; border-radius: 10px; padding: 0 14px; background: #fff; font-weight: 400; font-size: 17px; }
+input:focus, select:focus { outline: 3px solid var(--mint); border-color: var(--leaf); }
+.half { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+form .btn { background: var(--leaf); color: #fff; }
+form .btn:hover { background: var(--deep); }
+form small { font-size: 14px; color: var(--mute); }
+.direct { margin-top: 38px; font-size: 17px; line-height: 1.75; }
+.direct a { font-weight: 600; text-underline-offset: 4px; }
 
-footer { padding: 32px 0 48px; color: var(--mute); font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+/* questions */
+.ask { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.ask .btn { margin-top: 24px; background: var(--ink); color: #fff; }
+details { border-top: 1.5px solid var(--line); }
+details:last-child { border-bottom: 1.5px solid var(--line); }
+summary { list-style: none; cursor: pointer; font: 600 20px/1.3 var(--head); padding: 20px 44px 20px 0; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 8px; top: 14px; font-size: 28px; font-weight: 500; color: var(--leaf); }
+details[open] summary::after { content: "–"; }
+details p { padding: 0 44px 22px 0; color: var(--mute); }
 
-@media (max-width: 860px) {
-  header nav a.hide-sm { display: none; }
-  .grid, .offer .grid { grid-template-columns: 1fr 1fr; }
-  .split, #contact .box { grid-template-columns: 1fr; }
-  #contact .box { padding: 28px; }
+footer { background: var(--ink); color: #c6d2cb; padding: 52px max(5vw, 20px) 44px; font-size: 16px; }
+footer .in { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-end; }
+footer .logo { color: #f7f6f2; } footer .logo small { color: #3fbf86; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+footer nav a { text-decoration: none; padding: 10px 0; } footer nav a:hover { color: #fff; }
+footer .c { width: 100%; font-size: 14px; color: #93a39a; }
+.wa { position: fixed; right: 16px; bottom: 16px; z-index: 25; display: none; background: var(--ink); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
+
+@media (max-width: 1080px) {
+  .play { grid-template-columns: 1fr; }
+  .wire { width: 100%; height: 118px; }
+  .wire::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 4px dotted #b9c9bf; }
+  .wire svg { left: calc(50% - 27px); top: 0; }
+  .wire p { left: calc(50% + 44px); right: 0; top: 50%; transform: translateY(-50%); text-align: left; }
+  .dev.cg { width: min(100%, 440px); justify-self: center; }
+  .four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  header nav { display: none; }
+  header .in { gap: 10px; }
+  .hero .in { grid-template-columns: 1fr; gap: 104px; padding-bottom: 72px; }
+  .hero .tablet { width: 130%; }
+  .cal, .slip, .start, .ask { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
+  .cgt { grid-template-columns: 1fr; } .cgt svg { display: none; }
+  .wa.on { display: inline-flex; }
+}
+@media (max-width: 720px) {
+  .roles thead { display: none; }
+  .roles tr { display: block; border-top: 1.5px solid var(--line); padding: 16px 0; }
+  .roles tbody th { display: block; border: 0; padding: 0 0 6px; font-size: 21px; }
+  .roles td { display: flex; justify-content: space-between; gap: 16px; border: 0; padding: 4px 0; text-align: right; }
+  .roles td.n { display: none; }
+  .roles td::before { content: attr(data-fr); font-weight: 400; color: var(--mute); text-align: left; }
+  html[lang="en"] .roles td::before { content: attr(data-en); }
 }
 @media (max-width: 560px) {
-  header nav { gap: 8px; }
-  .logo { font-size: 17px; gap: 8px; }
-  .logo svg { width: 32px; height: 32px; }
-  .logo .wm b { font-size: 20px; }
-  .logo .wm small { font-size: 8px; }
-  header .wrap { gap: 10px; padding: 0 16px; }
-  header nav a:not(.btn) { display: none; }
-  .grid, .offer .grid { grid-template-columns: 1fr; }
-  .hero { padding-top: 44px; }
-  .shot { max-width: 320px; margin-left: auto; margin-right: auto; border-radius: 26px; }
-  .phone { max-width: 320px; }
-  section { padding: 48px 0; }
-  #cigale .split { gap: 28px; }
+  body { font-size: 16px; }
+  .logo svg { width: 36px; height: 36px; } .logo b { font-size: 21px; } .logo small { font-size: 8px; }
+  .tool { padding: 0 11px; font-size: 14px; }
+  .cta .btn { width: 100%; }
+  .cols, .slip .pts, .four, .half { grid-template-columns: 1fr; }
+  .bill { min-height: 0; }
+  .dev > header { flex-wrap: wrap; }
+  .net { margin-left: 0; width: 100%; justify-content: space-between; }
+  .all { columns: 1; }
+  .cal .tablet { width: 150%; }
+  .duo { padding: 0; margin-top: 40px; } .duo .tablet { width: 150%; } .duo .phone { position: relative; width: 74%; margin: -60px auto 0; border-radius: 34px; padding: 9px; bottom: 0; } .duo .phone img { border-radius: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 18 L36 8 L30 4"/><path d="M56 18 L64 8 L70 4"/><path d="M43 38 L26 28 L20 17"/><path d="M57 38 L74 28 L80 17"/><path d="M42 46 L23 46 L15 39"/><path d="M58 46 L77 46 L85 39"/><path d="M43 53 L26 61 L19 72"/><path d="M57 53 L74 61 L81 72"/></g><g fill="currentColor"><circle cx="50" cy="26" r="11"/><ellipse cx="50" cy="45" rx="8.5" ry="9"/><ellipse cx="50" cy="70" rx="14" ry="17"/></g></symbol>
+</svg>
 
 <header>
-  <div class="wrap">
-    <a class="logo" href="#" aria-label="BigAnt Solutions"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#14211C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 18 L36 8 L30 4"/><path d="M56 18 L64 8 L70 4"/><path d="M43 38 L26 28 L20 17"/><path d="M57 38 L74 28 L80 17"/><path d="M42 46 L23 46 L15 39"/><path d="M58 46 L77 46 L85 39"/><path d="M43 53 L26 61 L19 72"/><path d="M57 53 L74 61 L81 72"/></g><g fill="#14211C"><circle cx="50" cy="26" r="11"/><ellipse cx="50" cy="45" rx="8.5" ry="9"/><ellipse cx="50" cy="70" rx="14" ry="17"/></g></svg><span class="wm"><b>BigAnt</b><small>SOLUTIONS</small></span></a>
+  <div class="in">
+    <a class="logo" href="#main" aria-label="BigAnt Solutions"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>BigAnt</b><small>SOLUTIONS</small></span></a>
     <nav>
-      <a class="hide-sm" href="#colony">Colony</a>
-      <a class="hide-sm" href="#cigale">Cigale</a>
-      <a class="hide-sm" href="/guide/"><span lang="fr">Aide</span><span lang="en">Help</span></a>
+      <a href="#demo"><span lang="fr">Essayer</span><span lang="en">Try it</span></a>
+      <a href="#colony">Colony</a>
+      <a href="#cigale">Cigale</a>
+      <a href="#prix"><span lang="fr">Tarifs</span><span lang="en">Prices</span></a>
+      <a href="/guide/"><span lang="fr">Aide</span><span lang="en">Help</span></a>
       <a href="#contact">Contact</a>
-      <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
-      <a class="btn sec sm" href="https://app.bigantsolutions.com"><span lang="fr">Se connecter</span><span lang="en">Sign in</span></a>
     </nav>
+    <button class="tool" id="lang" type="button">EN</button>
+    <a class="tool" href="https://app.bigantsolutions.com"><span lang="fr">Se connecter</span><span lang="en">Sign in</span></a>
   </div>
 </header>
 
-<main>
-  <div class="hero">
-    <div class="wrap">
-      <div class="eyebrow"><span lang="fr">Logiciels de gestion · Guinée</span><span lang="en">Business software · Guinea</span></div>
-      <h1>
-        <span lang="fr">Votre caisse, vos ventes et votre comptabilité, au même endroit.</span>
-        <span lang="en">Your till, sales and accounts, in one place.</span>
-      </h1>
-      <p class="lead">
-        <span lang="fr">BigAnt Solutions développe des logiciels pratiques qui simplifient la gestion des entreprises. Avec Colony et Cigale, nous aidons les entreprises à gérer leurs activités plus efficacement, avec des solutions conçues pour fonctionner même quand Internet ne fonctionne pas.</span>
-        <span lang="en">BigAnt Solutions develops practical software to simplify business operations. Through Colony and Cigale, we help businesses manage their activities more efficiently, with solutions designed to work even when the Internet doesn't.</span>
-      </p>
-      <div class="cta">
-        <a class="btn pri" href="#contact"><span lang="fr">Demander une démonstration</span><span lang="en">Book a demo</span></a>
-        <a class="btn sec" href="#colony"><span lang="fr">Découvrir Colony</span><span lang="en">See Colony</span></a>
+<main id="main">
+  <section class="hero">
+    <svg id="trail" aria-hidden="true"></svg>
+    <div class="in">
+      <div>
+        <h1>
+          <span lang="fr">Votre caisse, vos ventes et votre comptabilité, au même endroit.</span>
+          <span lang="en">Your till, sales and accounts, in one place.</span>
+        </h1>
+        <p>
+          <span lang="fr">BigAnt Solutions développe des logiciels pratiques qui simplifient la gestion des entreprises. Avec Colony et Cigale, nous aidons les entreprises à gérer leurs activités plus efficacement, avec des solutions conçues pour fonctionner même quand Internet ne fonctionne pas.</span>
+          <span lang="en">BigAnt Solutions develops practical software to simplify business operations. Through Colony and Cigale, we help businesses manage their activities more efficiently, with solutions designed to work even when the Internet doesn't.</span>
+        </p>
+        <div class="cta">
+          <a class="btn go" href="#contact"><span lang="fr">Demander une démonstration</span><span lang="en">Book a demo</span></a>
+          <a class="btn line" href="#demo"><span lang="fr">Essayer ici même</span><span lang="en">Try it right here</span></a>
+        </div>
       </div>
-      <div class="shot" lang="fr"><picture><source media="(max-width: 600px)" srcset="img/colony-notes-phone.jpg" width="390" height="770"><img src="img/colony-notes.jpg" alt="Colony : écran des notes sur tablette" width="1024" height="440"></picture></div>
-      <div class="shot" lang="en"><picture><source media="(max-width: 600px)" srcset="img/colony-notes-phone-en.jpg" width="390" height="770"><img src="img/colony-notes-en.jpg" alt="Colony: the bills screen on a tablet" width="1024" height="440"></picture></div>
+      <div class="tablet" id="herotab">
+        <span lang="fr"><img src="img/resa-fr.webp" width="1600" height="1112" fetchpriority="high" alt="Colony sur une tablette : les douze chambres d’un hôtel, qui les occupe et ce qui reste à payer"></span>
+        <span lang="en"><img src="img/resa-en.webp" width="1600" height="1112" fetchpriority="high" alt="Colony on a tablet: a hotel's twelve rooms, who is in them and what is left to pay"></span>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <section id="colony">
-    <div class="wrap">
-      <span class="tag g">Colony</span>
-      <h2><span lang="fr">La caisse et les réservations</span><span lang="en">Till and bookings</span></h2>
-      <p class="sub">
+  <section class="band" id="demo">
+    <div class="in">
+      <h2><span lang="fr">Servez un client. Le patron le voit aussitôt.</span><span lang="en">Serve a guest. The boss sees it at once.</span></h2>
+      <p class="lead">
+        <span lang="fr">Ajoutez un plat, encaissez, puis coupez Internet et continuez : la tablette garde tout, et envoie le reste quand la connexion revient.</span>
+        <span lang="en">Add a dish, take the payment, then cut the Internet and carry on: the tablet keeps everything and sends the rest when the connection is back.</span>
+      </p>
+      <div class="play">
+        <div class="dev">
+          <header>
+            <div><b><span lang="fr">Chambre 2 · M. Diallo</span><span lang="en">Room 2 · Mr Diallo</span></b><span><span lang="fr">Tablette de la réception</span><span lang="en">Front desk tablet</span></span></div>
+            <button class="net" id="net" type="button" role="switch" aria-checked="true"><span id="netl">Internet</span><i></i></button>
+          </header>
+          <div class="cols">
+            <div class="pick">
+              <p><span lang="fr">Ajouter à la note</span><span lang="en">Add to the bill</span></p>
+              <div class="keys" id="menu"></div>
+              <p><span lang="fr">Encaisser</span><span lang="en">Take payment</span></p>
+              <div class="keys" id="pays"></div>
+            </div>
+            <div class="bill" aria-live="polite">
+              <ul id="lines"></ul>
+              <div class="tot"><span><span lang="fr">Reste à payer</span><span lang="en">Left to pay</span></span><b id="due"></b></div>
+              <div class="paid"><span id="pst"></span><button id="again" type="button"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="wire" id="wire"><p id="wl"></p></div>
+        <div class="dev cg">
+          <header><div><b><span lang="fr">Cigale · Aujourd’hui</span><span lang="en">Cigale · Today</span></b><span><span lang="fr">Téléphone du patron</span><span lang="en">The boss's phone</span></span></div></header>
+          <div class="tills" id="tills"></div>
+          <ul class="feed" id="feed"></ul>
+        </div>
+      </div>
+      <p class="note"><span lang="fr">Exemple simplifié, avec des montants inventés.</span><span lang="en">Simplified example with made-up amounts.</span></p>
+    </div>
+  </section>
+
+  <section class="band" id="colony">
+    <div class="in">
+      <h2><span lang="fr">Colony, la caisse et les réservations</span><span lang="en">Colony, till and bookings</span></h2>
+      <p class="lead" style="color:#3d4b44">
         <span lang="fr">Une note par chambre, table ou compte mensuel. La réception, le bar et la direction peuvent travailler sur la même note, chacun avec ses propres droits d'accès.</span>
         <span lang="en">One bill per room, table or monthly account. Front desk, bar and management teams can work from the same bill, with individual access permissions.</span>
       </p>
-      <div class="grid">
-        <div class="card"><h3><span lang="fr">Tous les moyens de paiement</span><span lang="en">Every way to pay</span></h3>
-          <p><span lang="fr">Espèces, Orange Money, MTN MoMo et carte, avec les frais de carte calculés automatiquement.</span><span lang="en">Cash, Orange Money, MTN MoMo and card, with card fees worked out for you.</span></p></div>
-        <div class="card"><h3><span lang="fr">Chambres, bar et restaurant</span><span lang="en">Rooms, bar and restaurant</span></h3>
-          <p><span lang="fr">Le barman ajoute les consommations directement sur la note de la chambre.</span><span lang="en">The barman adds drinks and meals straight onto the room's bill.</span></p></div>
-        <div class="card"><h3><span lang="fr">Réservations</span><span lang="en">Bookings</span></h3>
-          <p><span lang="fr">Calendrier de toutes les chambres, arrivées et départs du jour, départ tardif, chambres bloquées pour travaux.</span><span lang="en">A calendar of every room, today's arrivals and departures, late checkout, rooms blocked for repairs.</span></p></div>
-        <div class="card"><h3><span lang="fr">Factures conformes</span><span lang="en">Proper invoices</span></h3>
-          <p><span lang="fr">NIF, TVA et taxe touristique calculées, clients exonérés, cachet et signature. Impression ou PDF en un geste.</span><span lang="en">Tax ID, VAT and tourist tax worked out, exempt clients, stamp and signature. Print or PDF in one tap.</span></p></div>
-        <div class="card"><h3><span lang="fr">Bons papier gardés</span><span lang="en">Paper slips kept</span></h3>
-          <p><span lang="fr">La photo du bon est jointe à la note : plus de bon perdu, une copie complète pour la direction.</span><span lang="en">A photo of each order slip is attached to the bill: no more lost slips, a full copy for management.</span></p></div>
-        <div class="card"><h3><span lang="fr">Même sans Internet</span><span lang="en">Works offline</span></h3>
-          <p><span lang="fr">Continue pendant les coupures et synchronise tous les appareils au retour de la connexion.</span><span lang="en">Keeps going during outages and syncs every device when the connection comes back.</span></p></div>
-      </div>
-      <div class="shot" lang="fr"><picture><source media="(max-width: 600px)" srcset="img/colony-resa-phone.jpg" width="390" height="620"><img src="img/colony-resa.jpg" alt="Colony : calendrier des réservations" width="1024" height="956" loading="lazy"></picture></div>
-      <div class="shot" lang="en"><picture><source media="(max-width: 600px)" srcset="img/colony-resa-phone-en.jpg" width="390" height="620"><img src="img/colony-resa-en.jpg" alt="Colony: the bookings calendar" width="1024" height="956" loading="lazy"></picture></div>
-    </div>
-  </section>
-
-  <section id="cigale">
-    <div class="wrap split">
-      <div>
-        <span class="tag o"><span lang="fr">Cigale · dès janvier 2027</span><span lang="en">Cigale · from January 2027</span></span>
-        <h2><span lang="fr">La comptabilité, sans double saisie</span><span lang="en">Accounting with no double entry</span></h2>
-        <p class="sub">
-          <span lang="fr">Cigale reprend chaque encaissement de Colony et suit tout l'argent qui sort.</span>
-          <span lang="en">Cigale picks up every payment from Colony and tracks all the money going out.</span>
-        </p>
-        <div class="list">
-          <div class="card"><h3><span lang="fr">Ventes reprises de Colony</span><span lang="en">Sales straight from Colony</span></h3>
-            <p><span lang="fr">Par caisse et par moyen de paiement, sans rien ressaisir.</span><span lang="en">By till and by payment method, with nothing typed twice.</span></p></div>
-          <div class="card"><h3><span lang="fr">Dépenses, salaires, caisses et banque</span><span lang="en">Expenses, payroll, tills and bank</span></h3>
-            <p><span lang="fr">Chaque dépense a son numéro de pièce. Relevés bancaires importés et rapprochés.</span><span lang="en">Every expense gets a voucher number. Bank statements imported and reconciled.</span></p></div>
-          <div class="card"><h3><span lang="fr">Export pour le comptable</span><span lang="en">Export for your accountant</span></h3>
-            <p><span lang="fr">Les journaux du mois, prêts en Excel.</span><span lang="en">The month's journals, ready in Excel.</span></p></div>
+      <div class="cal">
+        <div class="tablet">
+          <span lang="fr"><img src="img/cal-fr.webp" width="1600" height="1112" loading="lazy" alt="Calendrier de Colony : une ligne par chambre, les séjours payés en gris, ouverts en vert et non payés en rouge"></span>
+          <span lang="en"><img src="img/cal-en.webp" width="1600" height="1112" loading="lazy" alt="Colony's calendar: one row per room, paid stays in grey, open ones in green and unpaid ones in red"></span>
+        </div>
+        <div class="pts">
+          <div><h3><span lang="fr">Tout le mois d’un coup d’œil</span><span lang="en">The whole month at a glance</span></h3>
+            <p><span lang="fr">Gris : payé. Vert : compte ouvert. Rouge : pas encore payé. Rayé : chambre en travaux.</span><span lang="en">Grey is paid, green is an open account, red is not paid yet, stripes are a room under repair.</span></p></div>
+          <div><h3><span lang="fr">Arrivées, départs, ménage</span><span lang="en">Arrivals, departures, cleaning</span></h3>
+            <p><span lang="fr">Qui arrive, qui part, départ tardif et chambres à nettoyer, remis à zéro chaque matin.</span><span lang="en">Who arrives, who leaves, late checkouts and rooms to clean, reset every morning.</span></p></div>
+          <div><h3><span lang="fr">Une seule note pour un groupe</span><span lang="en">One bill for a group</span></h3>
+            <p><span lang="fr">Plusieurs chambres sur la même note, ou une facture d’entreprise payable plus tard.</span><span lang="en">Several rooms on the same bill, or a company invoice to be paid later.</span></p></div>
         </div>
       </div>
-      <div class="phone" lang="fr"><img src="img/cigale-jour.jpg" alt="Cigale : la journée sur téléphone" width="390" height="780" loading="lazy"></div>
-      <div class="phone" lang="en"><img src="img/cigale-jour-en.jpg" alt="Cigale: the day view on a phone" width="390" height="780" loading="lazy"></div>
+
+      <div class="slip">
+        <div class="paper">
+          <span lang="fr"><img src="img/recu-fr.webp" width="522" height="1177" loading="lazy" alt="Facture de Colony : séjour de trois nuits, taxe touristique, TVA et net à payer"></span>
+          <span lang="en"><img src="img/recu-en.webp" width="522" height="1177" loading="lazy" alt="A Colony invoice: a three-night stay, tourist tax, VAT and the amount to pay"></span>
+        </div>
+        <div>
+          <h2><span lang="fr">Une facture propre, sans calculatrice</span><span lang="en">A proper invoice, no calculator</span></h2>
+          <div class="pts">
+            <div><h3><span lang="fr">Taxes calculées</span><span lang="en">Taxes worked out</span></h3>
+              <p><span lang="fr">NIF, TVA et taxe touristique sur chaque facture. Clients exonérés prévus.</span><span lang="en">Tax ID, VAT and tourist tax on every invoice. Exempt clients are covered.</span></p></div>
+            <div><h3><span lang="fr">Tous les paiements</span><span lang="en">Every way to pay</span></h3>
+              <p><span lang="fr">Espèces, Orange Money, MTN MoMo et carte, avec les frais de carte calculés automatiquement.</span><span lang="en">Cash, Orange Money, MTN MoMo and card, with card fees worked out for you.</span></p></div>
+            <div><h3><span lang="fr">Votre code marchand</span><span lang="en">Your merchant code</span></h3>
+              <p><span lang="fr">Le QR Orange Money et le montant à payer, imprimés sur la note du client.</span><span lang="en">The Orange Money QR code and the amount due, printed on the guest's bill.</span></p></div>
+            <div><h3><span lang="fr">Cachet et signature</span><span lang="en">Stamp and signature</span></h3>
+              <p><span lang="fr">Ajoutés à la facture, sur papier ou en PDF, prête à envoyer.</span><span lang="en">Added to the invoice, on paper or as a PDF ready to send.</span></p></div>
+            <div><h3><span lang="fr">Bons papier gardés</span><span lang="en">Paper slips kept</span></h3>
+              <p><span lang="fr">La photo du bon est jointe à la note : plus de bon perdu, une copie complète pour la direction.</span><span lang="en">A photo of each order slip is attached to the bill: no more lost slips, a full copy for management.</span></p></div>
+            <div><h3><span lang="fr">Reçus numérotés</span><span lang="en">Numbered receipts</span></h3>
+              <p><span lang="fr">Une clôture à chaque service, et le rapport du jour imprimé ou exporté en Excel.</span><span lang="en">A close at the end of every shift, and a daily report to print or export to Excel.</span></p></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="proof">
-    <div class="wrap">
+  <section class="band" id="equipe">
+    <div class="in">
+      <h2><span lang="fr">Chacun son accès</span><span lang="en">Everyone gets their own access</span></h2>
+      <p class="lead"><span lang="fr">Vous donnez un rôle à chaque personne. Le serveur le fait respecter, pas seulement l’écran.</span><span lang="en">You give each person a role. The server enforces it, not just the screen.</span></p>
+      <table class="roles">
+        <thead><tr id="rh"></tr></thead>
+        <tbody id="rb"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="cigale">
+    <div class="in">
+      <div class="cgt">
+        <div>
+          <span class="soon"><span lang="fr">Dès janvier 2027</span><span lang="en">From January 2027</span></span>
+          <h2><span lang="fr">Cigale, la comptabilité sans double saisie</span><span lang="en">Cigale, accounting with no double entry</span></h2>
+          <p class="lead">
+            <span lang="fr">Dans la fable, la fourmi travaille et la cigale chante. Chez nous, la fourmi encaisse et la cigale compte : Cigale reprend chaque encaissement de Colony et suit tout l'argent qui sort.</span>
+            <span lang="en">In the fable, the ant works and the cicada sings. Here the ant takes the money and the cicada counts it: Cigale picks up every payment from Colony and tracks all the money going out.</span>
+          </p>
+        </div>
+        <svg viewBox="0 0 300 330" aria-hidden="true">
+          <g fill="none" stroke="#5c2602" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M112 96 L70 82 L50 52"/><path d="M188 96 L230 82 L250 52"/><path d="M108 124 L62 134 L34 116"/><path d="M192 124 L238 134 L266 116"/></g>
+          <path d="M126 104 C64 134 26 218 40 308 C44 324 60 322 72 308 C108 262 136 196 140 122 Z" fill="#ffc98f"/>
+          <path d="M174 104 C236 134 274 218 260 308 C256 324 240 322 228 308 C192 262 164 196 160 122 Z" fill="#ffb469"/>
+          <g fill="none" stroke="#a84a08" stroke-width="3" stroke-linecap="round" opacity=".65"><path d="M124 124 C92 176 62 236 56 304"/><path d="M130 142 C112 200 92 246 72 284"/><path d="M112 146 C82 178 58 212 44 252"/><path d="M176 124 C208 176 238 236 244 304"/><path d="M170 142 C188 200 208 246 228 284"/><path d="M188 146 C218 178 242 212 256 252"/></g>
+          <path d="M118 104 C116 180 126 252 150 286 C174 252 184 180 182 104 Z" fill="#5c2602"/>
+          <path d="M150 104 L182 104 C184 180 174 252 150 286 Z" fill="#421a00"/>
+          <g stroke="#a84a08" stroke-width="4" stroke-linecap="round"><path d="M124 160 H176"/><path d="M127 184 H173"/><path d="M131 208 H169"/><path d="M136 232 H164"/></g>
+          <path d="M98 74 C98 42 124 34 150 34 C176 34 202 42 202 74 C202 108 184 122 150 122 C116 122 98 108 98 74 Z" fill="#6e2f04"/>
+          <path d="M150 34 C176 34 202 42 202 74 C202 108 184 122 150 122 Z" fill="#5c2602"/>
+          <circle cx="98" cy="58" r="15" fill="#ffc93c"/><circle cx="202" cy="58" r="15" fill="#f2b21e"/><circle cx="94" cy="54" r="5" fill="#fff3c9"/><circle cx="198" cy="54" r="5" fill="#fff3c9"/>
+          <g fill="none" stroke="#5c2602" stroke-width="4" stroke-linecap="round"><path d="M134 36 C130 22 124 14 114 8"/><path d="M166 36 C170 22 176 14 186 8"/></g>
+        </svg>
+      </div>
+      <div class="duo">
+        <div class="tablet">
+          <span lang="fr"><img src="img/cgbud-fr.webp" width="1600" height="1112" loading="lazy" alt="Budget de l’année dans Cigale : entrées et sorties mois par mois, et ce qui reste"></span>
+          <span lang="en"><img src="img/cgbud-en.webp" width="1600" height="1112" loading="lazy" alt="The year's budget in Cigale: money in and out month by month, and what is left"></span>
+        </div>
+        <div class="phone">
+          <span lang="fr"><img src="img/phone-fr.webp" width="640" height="1313" loading="lazy" alt="Cigale sur téléphone : le solde des espèces, d’Orange Money et de la banque aujourd’hui"></span>
+          <span lang="en"><img src="img/phone-en.webp" width="640" height="1313" loading="lazy" alt="Cigale on a phone: today's cash, Orange Money and bank balances"></span>
+        </div>
+      </div>
+      <div class="four">
+        <div><h3><span lang="fr">Combien il y a, où</span><span lang="en">How much, and where</span></h3>
+          <p><span lang="fr">Espèces, Orange Money, MoMo et banque, au jour le jour, sans rien ressaisir.</span><span lang="en">Cash, Orange Money, MoMo and bank, day by day, with nothing typed twice.</span></p></div>
+        <div><h3><span lang="fr">Où part l’argent</span><span lang="en">Where the money goes</span></h3>
+          <p><span lang="fr">Dépenses, salaires et fournisseurs. Chaque dépense a son numéro de pièce.</span><span lang="en">Expenses, payroll and suppliers. Every expense gets a voucher number.</span></p></div>
+        <div><h3><span lang="fr">Les 12 mois à venir</span><span lang="en">The next 12 months</span></h3>
+          <p><span lang="fr">Budget de l’année, prévu contre réel, et ce qui restera à la fin de chaque mois.</span><span lang="en">A yearly budget, planned against real, and what will be left at the end of each month.</span></p></div>
+        <div><h3><span lang="fr">Votre comptable, prêt</span><span lang="en">Your accountant, ready</span></h3>
+          <p><span lang="fr">Relevés bancaires importés et rapprochés, journaux du mois exportés en Excel.</span><span lang="en">Bank statements imported and reconciled, the month's journals exported to Excel.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band proof">
+    <div class="in">
       <blockquote>
-        <span lang="fr">Colony est utilisée chaque jour à la Résidence Diop, à Sangarédi : chambres, bar, clients mensuels et caisse.</span>
+        <span lang="fr">Colony est utilisée chaque jour à la Résidence Diop, à Sangarédi : chambres, bar, clients mensuels et caisse.</span>
         <span lang="en">Colony is used every day at Résidence Diop in Sangarédi: rooms, bar, monthly clients and till.</span>
       </blockquote>
-      <p class="who"><span lang="fr">Notre premier client, depuis 2026.</span><span lang="en">Our first client, since 2026.</span></p>
+      <p><span lang="fr">Notre premier client, depuis 2026.</span><span lang="en">Our first client, since 2026.</span></p>
     </div>
   </section>
 
-  <section class="offer">
-    <div class="wrap">
-      <h2><span lang="fr">Comment ça se passe</span><span lang="en">How it works</span></h2>
-      <p class="sub"><span lang="fr">Nous venons à vous, et nous restons joignables.</span><span lang="en">We come to you, and we stay within reach.</span></p>
-      <div class="grid">
-        <div class="card"><h3><span lang="fr">1. Démonstration</span><span lang="en">1. Demo</span></h3>
-          <p><span lang="fr">20 minutes, directement dans votre hôtel.</span><span lang="en">20 minutes, right at your hotel.</span></p></div>
-        <div class="card"><h3><span lang="fr">2. Installation sur place</span><span lang="en">2. Set-up on site</span></h3>
-          <p><span lang="fr">Vos chambres, vos tarifs, votre menu, et la formation du personnel.</span><span lang="en">Your rooms, rates and menu, and training for your staff.</span></p></div>
-        <div class="card"><h3><span lang="fr">3. 14 jours d'essai gratuit</span><span lang="en">3. A free 14-day trial</span></h3>
-          <p><span lang="fr">Votre équipe utilise Colony pendant 14 jours, sans engagement. Ensuite, vous choisissez votre formule, avec ou sans tablettes.</span><span lang="en">Your team uses Colony for 14 days, with no commitment. Then you choose your plan, with or without tablets.</span></p></div>
+  <section class="band" id="prix">
+    <div class="in">
+      <h2><span lang="fr">Un prix simple, Colony et Cigale compris</span><span lang="en">One simple price, Colony and Cigale included</span></h2>
+      <p class="lead"><span lang="fr">14 jours d’essai gratuit, sans engagement. Ensuite, vous choisissez la durée.</span><span lang="en">A free 14-day trial with no commitment. Then you choose how long.</span></p>
+      <div class="tabs">
+        <span id="tabl"><span lang="fr">Tablettes en location</span><span lang="en">Rented tablets</span></span>
+        <div class="step" role="group" aria-labelledby="tabl"><button type="button" id="tm" aria-label="−1">−</button><output id="tn">0</output><button type="button" id="tp" aria-label="+1">+</button></div>
+        <span class="h"><span lang="fr">250 000 GNF par tablette et par mois. Vos propres appareils conviennent aussi.</span><span lang="en">250 000 GNF per tablet per month. Your own devices work too.</span></span>
       </div>
+      <div class="plans" id="plans"></div>
+      <p class="note"><span lang="fr">Prix hors taxes, en francs guinéens. Paiement par Orange Money.</span><span lang="en">Prices exclude tax, in Guinean francs. Payment by Orange Money.</span></p>
+      <ul class="all">
+        <li><span lang="fr">Caisse, notes, réservations et factures</span><span lang="en">Till, bills, bookings and invoices</span></li>
+        <li><span lang="fr">Comptabilité, budget et export Excel</span><span lang="en">Accounting, budget and Excel export</span></li>
+        <li><span lang="fr">Un accès pour chaque membre de l’équipe</span><span lang="en">An access for everyone on the team</span></li>
+        <li><span lang="fr">Mises à jour comprises</span><span lang="en">Updates included</span></li>
+        <li><span lang="fr">Français et anglais</span><span lang="en">French and English</span></li>
+        <li><span lang="fr">Aide sur WhatsApp</span><span lang="en">Help on WhatsApp</span></li>
+      </ul>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="wrap">
-      <div class="box">
-        <div>
-          <h2><span lang="fr">Demandez une démonstration</span><span lang="en">Book a demo</span></h2>
-          <p class="sub" style="margin-bottom:0"><span lang="fr">Écrivez-nous sur WhatsApp ou par e-mail. Nous répondons en français ou en anglais.</span><span lang="en">Message us on WhatsApp or by email. We answer in French or English.</span></p>
+  <section class="band" id="contact">
+    <div class="in start">
+      <div>
+        <h2><span lang="fr">Nous venons à vous</span><span lang="en">We come to you</span></h2>
+        <ol class="steps">
+          <li><h3><span lang="fr">Démonstration</span><span lang="en">Demo</span></h3>
+            <p><span lang="fr">20 minutes, directement dans votre hôtel.</span><span lang="en">20 minutes, right at your hotel.</span></p></li>
+          <li><h3><span lang="fr">Installation sur place</span><span lang="en">Set-up on site</span></h3>
+            <p><span lang="fr">Vos chambres, vos tarifs, votre menu, et la formation du personnel.</span><span lang="en">Your rooms, rates and menu, and training for your staff.</span></p></li>
+          <li><h3><span lang="fr">14 jours d’essai gratuit</span><span lang="en">A free 14-day trial</span></h3>
+            <p><span lang="fr">Votre équipe utilise Colony pour de vrai, et nous restons joignables.</span><span lang="en">Your team uses Colony for real, and we stay within reach.</span></p></li>
+        </ol>
+        <p class="direct"><b>Nouhou Condé</b>, <span lang="fr">fondateur</span><span lang="en">founder</span><br>
+          <a href="https://wa.me/224623139312">+224 623 13 93 12</a> (WhatsApp)<br>
+          <a href="mailto:nouhouconde@bigantsolutions.com">nouhouconde@bigantsolutions.com</a></p>
+      </div>
+      <form id="f">
+        <h3 style="font-size:26px"><span lang="fr">Demandez une démonstration</span><span lang="en">Book a demo</span></h3>
+        <label for="fn"><span><span lang="fr">Votre nom</span><span lang="en">Your name</span></span><input id="fn" autocomplete="name"></label>
+        <label for="fb"><span><span lang="fr">Votre établissement</span><span lang="en">Your business</span></span><input id="fb" autocomplete="organization"></label>
+        <div class="half">
+          <label for="fc"><span><span lang="fr">Ville</span><span lang="en">Town</span></span><input id="fc" autocomplete="address-level2"></label>
+          <label for="fr"><span><span lang="fr">Chambres</span><span lang="en">Rooms</span></span><input id="fr" inputmode="numeric" placeholder="0"></label>
         </div>
-        <div class="lines">
-          <div><b>Nouhou Condé</b>, <span lang="fr">fondateur</span><span lang="en">founder</span></div>
-          <a href="https://wa.me/224623139312">WhatsApp · +224 623 13 93 12</a>
-          <a href="mailto:nouhouconde@bigantsolutions.com">nouhouconde@bigantsolutions.com</a>
-          <a class="btn pri" href="https://wa.me/224623139312" style="justify-self:start;margin-top:8px"><span lang="fr">Écrire sur WhatsApp</span><span lang="en">Message on WhatsApp</span></a>
-        </div>
+        <a class="btn" id="fs" href="https://wa.me/224623139312" target="_blank" rel="noopener"><span lang="fr">Envoyer sur WhatsApp</span><span lang="en">Send on WhatsApp</span></a>
+        <small><span lang="fr">WhatsApp s’ouvre avec votre message déjà écrit. Rien n’est enregistré sur ce site.</span><span lang="en">WhatsApp opens with your message already written. Nothing is stored on this site.</span></small>
+      </form>
+    </div>
+  </section>
+
+  <section class="band" id="questions">
+    <div class="in ask">
+      <div>
+        <h2><span lang="fr">Questions fréquentes</span><span lang="en">Common questions</span></h2>
+        <a class="btn" href="/guide/"><span lang="fr">Ouvrir le centre d’aide</span><span lang="en">Open the help centre</span></a>
+      </div>
+      <div>
+        <details open><summary><span lang="fr">Que se passe-t-il quand Internet coupe ?</span><span lang="en">What happens when the Internet goes down?</span></summary>
+          <p><span lang="fr">Vous continuez : notes, commandes et paiements restent sur l’appareil. Au retour de la connexion, tous les appareils se remettent à jour tout seuls.</span><span lang="en">You carry on: bills, orders and payments stay on the device. When the connection is back, every device catches up by itself.</span></p></details>
+        <details><summary><span lang="fr">Quel matériel faut-il ?</span><span lang="en">What equipment do I need?</span></summary>
+          <p><span lang="fr">Une tablette, un téléphone ou un ordinateur, Android, iPhone, iPad ou PC. Vous pouvez aussi louer des tablettes chez nous.</span><span lang="en">A tablet, a phone or a computer: Android, iPhone, iPad or PC. You can also rent tablets from us.</span></p></details>
+        <details><summary><span lang="fr">Et si je n’ai pas de chambres ?</span><span lang="en">What if I have no rooms?</span></summary>
+          <p><span lang="fr">Colony tient aussi les notes de table et les comptes mensuels d’un bar ou d’un restaurant.</span><span lang="en">Colony also handles table bills and monthly accounts for a bar or restaurant.</span></p></details>
+        <details><summary><span lang="fr">Mon comptable peut-il y accéder ?</span><span lang="en">Can my accountant have access?</span></summary>
+          <p><span lang="fr">Oui, avec un accès en consultation : reçus, rapports et Cigale, sans rien pouvoir modifier. Il exporte les journaux en Excel.</span><span lang="en">Yes, with a view-only access: receipts, reports and Cigale, with no way to change anything. They export the journals to Excel.</span></p></details>
+        <details><summary><span lang="fr">Que deviennent mes données après l’essai ?</span><span lang="en">What happens to my data after the trial?</span></summary>
+          <p><span lang="fr">Rien n’est effacé. L’accès est suspendu, puis tout revient dès que vous prenez un abonnement.</span><span lang="en">Nothing is deleted. Access is paused, and everything comes back as soon as you subscribe.</span></p></details>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div>© 2026 BigAnt Solutions · <span lang="fr">Guinée</span><span lang="en">Guinea</span></div>
-    <div><a href="/guide/"><span lang="fr">Centre d’aide</span><span lang="en">Help centre</span></a> · <a href="https://app.bigantsolutions.com"><span lang="fr">Accès clients</span><span lang="en">Client sign-in</span></a></div>
+  <div class="in">
+    <a class="logo" style="margin:0" href="#main" aria-label="BigAnt Solutions"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>BigAnt</b><small>SOLUTIONS</small></span></a>
+    <nav>
+      <a href="#colony">Colony</a><a href="#cigale">Cigale</a>
+      <a href="#prix"><span lang="fr">Tarifs</span><span lang="en">Prices</span></a>
+      <a href="/guide/"><span lang="fr">Centre d’aide</span><span lang="en">Help centre</span></a>
+      <a href="https://app.bigantsolutions.com"><span lang="fr">Accès clients</span><span lang="en">Client sign-in</span></a>
+    </nav>
+    <div class="c">© <span id="yr">2026</span> BigAnt Solutions · <span lang="fr">Guinée</span><span lang="en">Guinea</span></div>
   </div>
 </footer>
+<a class="btn wa" id="wa" href="https://wa.me/224623139312">WhatsApp</a>
 
 <script>
-(function () {
-  var root = document.documentElement, btn = document.getElementById("lang");
-  function set(l) {
-    root.lang = l;
-    document.title = l === "fr" ? "BigAnt Solutions · Logiciels de gestion en Guinée" : "BigAnt Solutions · Business software in Guinea";
-    btn.textContent = l === "fr" ? "EN" : "FR";
-    try { localStorage.setItem("ba-lang", l); } catch (e) {}
+{
+  const $ = (id) => document.getElementById(id),
+    root = document.documentElement,
+    calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
+    T = (fr, en) => (root.lang === "en" ? en : fr),
+    // non-breaking spaces, so that an amount never splits
+    nn = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
+
+  /* ---------- ants: the logo's ant, seen from above, walking head first ---------- */
+  const LOAD = {
+    slip: '<g transform="translate(50 -9) rotate(-7)"><path d="M-19-28H19V20L13 15 6 20 0 15-6 20-13 15-19 20Z" fill="#fff"/><path d="M-11-17H11M-11-7H11M-11 3H3" stroke="#0a7a4b" stroke-width="4"/></g>',
+    key: '<g transform="translate(50 -12)" fill="none" stroke="#ffc93c" stroke-width="7"><circle cy="-14" r="11"/><path d="M0-3V26M0 12H11M0 22H9"/></g>',
+    coin: '<g transform="translate(50 -8)"><circle r="21" fill="#ffc93c"/><circle r="14" fill="none" stroke="#c98d00" stroke-width="4"/></g>',
+    note: '<g transform="translate(50 -6) rotate(5)"><path d="M-34-17H34V17H-34Z" fill="#ffd9b0"/><circle r="9" fill="#a84a08"/><path d="M-26-9V9M26-9V9" stroke="#a84a08" stroke-width="4"/></g>',
+    cup: '<g transform="translate(50 -10)"><path d="M-5-36H5V-20C5-14 12-12 12-4V24H-12V-4C-12-12-5-14-5-20Z" fill="#7fd6a8"/><path d="M-6-40H6V-32H-6Z" fill="#ffc93c"/><path d="M-12 0H12V14H-12Z" fill="#fff"/></g>',
+  };
+  const ant = (load) =>
+    `<g class="ant"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 18 36 8 30 4M56 18 64 8 70 4"/><path class="a" d="M43 38 26 28 20 17M58 46H77L85 39M43 53 26 61 19 72"/><path class="b" d="M57 38 74 28 80 17M42 46H23L15 39M57 53 74 61 81 72"/></g><g fill="currentColor"><circle cx="50" cy="26" r="11"/><ellipse cx="50" cy="45" rx="8.5" ry="9"/><ellipse cx="50" cy="70" rx="14" ry="17"/></g>${LOAD[load] || ""}</g>`;
+
+  /* the hero's trail is drawn from where the tablet really is, and ends under it */
+  const hero = document.querySelector(".hero"),
+    trail = $("trail");
+  let heroW = 0;
+  function drawTrail() {
+    const h = hero.getBoundingClientRect(),
+      b = $("herotab").getBoundingClientRect(),
+      W = h.width,
+      H = h.height,
+      x = b.left - h.left,
+      y = b.top - h.top,
+      small = W <= 900,
+      s = small ? 0.52 : Math.min(0.74, Math.max(0.56, W / 1900)),
+      foot = y + b.height;
+    if (!W || !b.width) return;
+    heroW = W;
+    const d = small
+      ? `M-60 ${y - 74} C${W * 0.2} ${y - 104} ${W * 0.32} ${y - 26} ${W * 0.52} ${y - 52} S${W * 0.86} ${y - 92} ${W * 0.84} ${y + 60}`
+      : `M-70 ${H - 58} C${W * 0.1} ${H - 118} ${W * 0.2} ${H - 44} ${W * 0.33} ${H - 74} S${W * 0.5} ${H - 100} ${W * 0.6} ${H - 62} S${W * 0.8} ${H - 40} ${W * 0.79} ${foot - 60}`;
+    const loads = ["slip", "coin", "key", "note", "cup", "slip", "note", "coin", "key"].slice(0, small ? 5 : 9),
+      dur = small ? 17 : 34;
+    trail.innerHTML =
+      `<path id="way" d="${d}" fill="none" stroke="#3b9b71" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 15"/>` +
+      loads
+        .map(
+          (l, i) =>
+            `<g color="#0b1f16"><g transform="rotate(90) scale(${s}) translate(-50 -46)">${ant(l)}</g><animateMotion dur="${dur}s" begin="${(-dur * i) / loads.length - 0.6}s" repeatCount="indefinite" rotate="auto"><mpath href="#way"/></animateMotion></g>`,
+        )
+        .join("");
+    if (calm) trail.pauseAnimations();
   }
-  var saved = null;
-  try { saved = localStorage.getItem("ba-lang"); } catch (e) {}
-  set(saved || (/^en\b/i.test(navigator.language || "") ? "en" : "fr"));
-  btn.addEventListener("click", function () { set(root.lang === "fr" ? "en" : "fr"); });
-})();
+  const heroSize = new ResizeObserver(() => drawTrail());
+  heroSize.observe(hero);
+  // nothing moves while the hero is out of sight
+  const heroSeen = new IntersectionObserver((e) => {
+    if (calm) return;
+    if (e[0].isIntersecting) trail.unpauseAnimations();
+    else trail.pauseAnimations();
+  });
+  heroSeen.observe(hero);
+
+  /* ---------- the small demo: a tablet, a phone, and the line between them ---------- */
+  const MENU = [
+      { fr: "Poulet braisé", en: "Grilled chicken", p: 90000 },
+      { fr: "Riz au gras", en: "Jollof rice", p: 60000 },
+      { fr: "Jus de bissap", en: "Hibiscus juice", p: 15000 },
+      { fr: "Café", en: "Coffee", p: 10000 },
+    ],
+    PAY = [
+      { k: "cash", fr: "Espèces", en: "Cash" },
+      { k: "om", fr: "Orange Money", en: "Orange Money" },
+      { k: "momo", fr: "MTN MoMo", en: "MTN MoMo" },
+    ],
+    NIGHT = { fr: "Chambre 2 × 2 nuits", en: "Room 2 × 2 nights", p: 1320000 };
+  let D, on, queue, sending, run = 0;
+  const fresh = () => {
+    D = { items: [NIGHT], paid: "", boss: { due: NIGHT.p, till: { cash: 860000, om: 1240000, momo: 0 }, feed: [] } };
+    on = true;
+    queue = [];
+    sending = false;
+    run++;
+  };
+  const owed = () => (D.paid ? 0 : D.items.reduce((a, l) => a + l.p, 0));
+  function draw(fl) {
+    $("menu").innerHTML = MENU.map((m, i) => `<button class="key" type="button" data-m="${i}"${D.paid ? " disabled" : ""}>${T(m.fr, m.en)}<small>${nn(m.p)}</small></button>`).join("");
+    $("pays").innerHTML = PAY.map((m, i) => `<button class="key pay" type="button" data-p="${i}"${D.paid ? " disabled" : ""}>${T(m.fr, m.en)}</button>`).join("");
+    const g = [];
+    D.items.forEach((l) => {
+      const z = g.find((q) => q.l === l);
+      if (z) z.q++;
+      else g.push({ l, q: 1 });
+    });
+    $("lines").innerHTML = g
+      .map((z) => `<li${fl === z.l ? ' class="new"' : ""}><span>${T(z.l.fr, z.l.en)}${z.q > 1 ? " × " + z.q : ""}</span><b>${nn(z.l.p * z.q)}</b></li>`)
+      .join("");
+    $("due").textContent = nn(owed()) + "\u00a0GNF";
+    const m = PAY.find((q) => q.k === D.paid);
+    $("pst").textContent = m ? T("Payé · ", "Paid · ") + T(m.fr, m.en) : "";
+    $("again").hidden = D.items.length < 2 && !D.paid;
+    drawBoss();
+    drawNet();
+  }
+  function drawBoss(fl) {
+    const b = D.boss;
+    $("tills").innerHTML =
+      `<div>${T("Reste à encaisser, chambre 2", "Still to collect, room 2")}<b>${nn(b.due)}</b></div>` +
+      PAY.slice(0, 2).map((m) => `<div>${T(m.fr, m.en)}<b>${nn(b.till[m.k])}</b></div>`).join("");
+    if (b.till.momo) $("tills").innerHTML += `<div style="grid-column:span 2">MTN MoMo<b>${nn(b.till.momo)}</b></div>`;
+    $("feed").innerHTML =
+      b.feed
+        .slice(0, 4)
+        .map((e, i) => `<li${fl && !i ? ' class="new"' : ""}><span>${T(e.fr, e.en)}</span><b>+${nn(e.a)}</b></li>`)
+        .join("") || `<li style="border:0;color:var(--mute)">${T("Les mouvements arrivent ici.", "Activity shows up here.")}</li>`;
+  }
+  function drawNet() {
+    $("net").setAttribute("aria-checked", on);
+    $("netl").textContent = on ? "Internet" : T("Internet coupé", "Internet off");
+    $("wire").classList.toggle("off", !on);
+    const n = queue.length;
+    $("wl").textContent = on
+      ? n || sending ? T("Envoi en cours", "Sending") : T("À jour", "Up to date")
+      : n ? T(n + " en attente", n + " waiting") : T("Hors ligne", "Offline");
+  }
+  // one ant per change, one after the other; the phone changes when the ant arrives
+  async function send() {
+    if (sending || !on || !queue.length) return drawNet();
+    sending = true;
+    const me = run,
+      e = queue.shift();
+    drawNet();
+    if (!calm) {
+      const w = $("wire"),
+        down = w.offsetHeight < 140,
+        s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      s.setAttribute("viewBox", "0 -40 100 140");
+      s.style.cssText = "overflow:visible;color:#14211c";
+      s.innerHTML = ant(e.pay ? "note" : "slip");
+      w.append(s);
+      const r = down ? "rotate(180deg)" : "rotate(90deg)",
+        far = down ? `translateY(${w.offsetHeight - 58}px)` : `translateX(${w.offsetWidth - 58}px)`;
+      await s.animate([{ transform: "translate(0) " + r }, { transform: far + " " + r }], { duration: queue.length ? 650 : 1000, easing: "linear" }).finished;
+      s.remove();
+    }
+    if (me !== run) return;
+    sending = false;
+    const b = D.boss;
+    if (e.pay) {
+      b.till[e.pay] += e.a;
+      b.due = 0;
+    } else b.due += e.a;
+    b.feed.unshift(e);
+    drawBoss(1);
+    send();
+  }
+  $("menu").addEventListener("click", (v) => {
+    const k = v.target.closest("[data-m]");
+    if (!k) return;
+    const m = MENU[k.dataset.m];
+    D.items.push(m);
+    queue.push({ fr: m.fr, en: m.en, a: m.p });
+    draw(m);
+    $("menu").children[k.dataset.m].focus({ preventScroll: true });
+    send();
+  });
+  $("pays").addEventListener("click", (v) => {
+    const k = v.target.closest("[data-p]");
+    if (!k) return;
+    const m = PAY[k.dataset.p],
+      a = owed();
+    D.paid = m.k;
+    queue.push({ fr: "Reçu · " + m.fr, en: "Receipt · " + m.en, a, pay: m.k });
+    draw();
+    $("again").focus({ preventScroll: true });
+    send();
+  });
+  $("net").addEventListener("click", () => {
+    on = !on;
+    drawNet();
+    send();
+  });
+  $("again").addEventListener("click", () => {
+    $("wire").querySelectorAll("svg").forEach((s) => s.remove());
+    fresh();
+    draw();
+  });
+
+  /* ---------- who sees what ---------- */
+  const Y = ["Oui", "Yes"],
+    N = ["Non", "No"],
+    COLS = [["Notes et paiements", "Bills and payments"], ["Réservations", "Bookings"], ["Rapports", "Reports"], ["Cigale", "Cigale"], ["Réglages", "Settings"]],
+    ROWS = [
+      [["Direction", "Management"], Y, Y, Y, Y, Y],
+      [["Réception", "Front desk"], Y, Y, N, N, N],
+      [["Bar", "Bar"], ["Ses commandes et ses paiements", "Own orders and payments"], ["Arrivées à venir", "Coming arrivals"], ["Son service", "Own shift"], N, N],
+      [["Gestion des chambres", "Room management"], ["Non, aucun montant", "No, no amounts"], ["Nouvelles réservations et ménage", "New bookings and cleaning"], N, N, N],
+      [["Comptable", "Accountant"], ["Reçus, en consultation", "Receipts, view only"], N, ["Consultation et export", "View and export"], ["Consultation et export", "View and export"], N],
+    ];
+  function drawRoles() {
+    $("rh").innerHTML = "<td></td>" + COLS.map((c) => `<th scope="col">${T(...c)}</th>`).join("");
+    $("rb").innerHTML = ROWS.map(
+      (r) =>
+        `<tr><th scope="row">${T(...r[0])}</th>` +
+        r.slice(1).map((c, i) => `<td class="${c[0].startsWith("Non") ? "n" : "y"}" data-fr="${COLS[i][0]}" data-en="${COLS[i][1]}">${T(...c)}</td>`).join("") +
+        "</tr>",
+    ).join("");
+  }
+
+  /* ---------- prices: keep the same as SUBP in the app and PLANS in the console ---------- */
+  const PLANS = [
+      { m: 1, p: 1500000 },
+      { m: 6, p: 8100000 },
+      { m: 12, p: 15000000 },
+    ],
+    TAB = 250000;
+  let tabs = 0;
+  function drawPlans() {
+    $("tn").textContent = tabs;
+    $("tm").disabled = !tabs;
+    $("plans").innerHTML = PLANS.map((z) => {
+      const tot = z.p + tabs * TAB * z.m,
+        save = PLANS[0].p * z.m - z.p;
+      return `<div class="plan"><h3>${z.m} ${T("mois", z.m > 1 ? "months" : "month")}</h3><div class="n">${nn(tot)} <small>GNF</small></div><div>${z.m > 1 ? T("soit ", "that is ") + nn(tot / z.m) + T(" par mois", " per month") : T("sans engagement", "no commitment")}</div><div class="s">${save ? T("Vous économisez ", "You save ") + nn(save) : ""}</div></div>`;
+    }).join("");
+  }
+  $("tm").addEventListener("click", () => { tabs = Math.max(0, tabs - 1); drawPlans(); });
+  $("tp").addEventListener("click", () => { tabs = Math.min(20, tabs + 1); drawPlans(); });
+
+  /* ---------- the demo request: the link carries the message ---------- */
+  function drawForm() {
+    const v = (id) => $(id).value.trim(),
+      L = [T("Bonjour, je voudrais une démonstration de Colony.", "Hello, I would like a demo of Colony.")];
+    [["fn", "Nom", "Name"], ["fb", "Établissement", "Business"], ["fc", "Ville", "Town"], ["fr", "Chambres", "Rooms"]].forEach(([id, fr, en]) => {
+      if (v(id)) L.push(T(fr + " : ", en + ": ") + v(id));
+    });
+    $("fs").href = "https://wa.me/224623139312?text=" + encodeURIComponent(L.join("\n"));
+  }
+  $("f").addEventListener("input", drawForm);
+  $("f").addEventListener("submit", (e) => { e.preventDefault(); $("fs").click(); });
+
+  /* the WhatsApp button on phones: after the hero, and not over the form */
+  const seen = { h: true, c: false },
+    waSeen = new IntersectionObserver((es) => {
+      es.forEach((e) => (seen[e.target.id === "contact" ? "c" : "h"] = e.isIntersecting));
+      $("wa").classList.toggle("on", !seen.h && !seen.c);
+    });
+  waSeen.observe(hero);
+  waSeen.observe($("contact"));
+
+  function show() {
+    const en = root.lang === "en";
+    document.title = T("BigAnt Solutions · Logiciels de gestion en Guinée", "BigAnt Solutions · Business software in Guinea");
+    $("lang").textContent = en ? "FR" : "EN";
+    $("lang").setAttribute("aria-label", en ? "Passer en français" : "Switch to English");
+    draw();
+    drawRoles();
+    drawPlans();
+    drawForm();
+  }
+  $("lang").addEventListener("click", () => {
+    root.lang = root.lang === "fr" ? "en" : "fr";
+    try { localStorage.setItem("ba-lang", root.lang); } catch (e) {}
+    show();
+  });
+  $("yr").textContent = Math.max(2026, new Date().getFullYear());
+  fresh();
+  show();
+}
 </script>
 </body>
 </html>
