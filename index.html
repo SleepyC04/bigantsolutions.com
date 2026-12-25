@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BigAnt Solutions · Logiciels de gestion en Guinée</title>
-<meta name="claude:search" content="Company website for BigAnt Solutions, in French and English. It presents Colony, a hotel till and booking app, and Cigale, its accounting add-on, with a small working demo, app pictures, prices, questions and a WhatsApp demo request. Green and orange, with ants walking along a trail.">
+<meta name="claude:search" content="Company website for BigAnt Solutions, in French and English. It presents Colony, a hotel till and booking app, and Cigale, its accounting add-on, with a small working demo, app pictures, questions and a WhatsApp demo request. Green and orange, with ants walking along a trail.">
 <meta name="description" content="Colony (caisse, notes et réservations) et Cigale (comptabilité) : les logiciels de gestion de BigAnt Solutions pour les hôtels, bars et restaurants de Guinée. 14 jours d’essai gratuit.">
 <link rel="canonical" href="https://bigantsolutions.com/">
 <link rel="alternate" hreflang="fr" href="https://bigantsolutions.com/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://bigantsolutions.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bigantsolutions.com/">
-<meta property="og:title" content="BigAnt Solutions">
+<meta property="og:title" content="Colony : caisse et réservations pour hôtels, bars et restaurants en Guinée">
 <meta property="og:description" content="Votre caisse, vos ventes et votre comptabilité, au même endroit. Conçues en Guinée.">
 <meta property="og:image" content="https://bigantsolutions.com/img/bigant-og2.png">
 <meta property="og:image:width" content="1200">
@@ -22,23 +22,25 @@
 <link rel="icon" type="image/svg+xml" href="img/bigant-mark.svg?v=2">
 <link rel="icon" type="image/png" href="img/bigant-mark.png?v=2">
 <link rel="apple-touch-icon" href="img/bigant-mark.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* language before the first paint: the address, then the last choice, then the browser */
 {
   let l = (/[?&]lang=(fr|en)/.exec(location.search) || [])[1];
   try { l = l || localStorage.getItem("ba-lang"); } catch (e) {}
-  document.documentElement.lang = l || (/^en\b/i.test(navigator.language || "") ? "en" : "fr");
+  document.documentElement.lang = l = l || (/^en\b/i.test(navigator.language || "") ? "en" : "fr");
+  if (l === "en") document.querySelector("[rel=canonical]").href = "https://bigantsolutions.com/?lang=en";
 }
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://bigantsolutions.com/#org","name":"BigAnt Solutions","url":"https://bigantsolutions.com/","logo":"https://bigantsolutions.com/img/bigant-mark.png","email":"nouhouconde@bigantsolutions.com","telephone":"+224623139312","areaServed":"GN","contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+224623139312","availableLanguage":["fr","en"]}},
-{"@type":"SoftwareApplication","name":"Colony","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","inLanguage":["fr","en"],"publisher":{"@id":"https://bigantsolutions.com/#org"},"offers":{"@type":"Offer","price":"1500000","priceCurrency":"GNF"}}]}
+{"@type":"SoftwareApplication","name":"Colony","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","inLanguage":["fr","en"],"publisher":{"@id":"https://bigantsolutions.com/#org"}}]}
 </script>
 <style>
+@font-face { font-family: "Space Grotesk"; src: url(fonts/space-grotesk.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: light;
   --leaf: #0a7a4b; --deep: #075a37; --ink: #14211c; --paper: #f6f5f1; --white: #fff;
@@ -58,13 +60,13 @@ a { color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 7px #fff; border-radius: 6px; }
 html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none !important; }
 .band { overflow-x: clip; padding: clamp(64px, 8vw, 120px) max(5vw, 20px); }
 .in { max-width: 1200px; margin: 0 auto; }
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--mute); max-width: 38em; margin-top: 18px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px;
-  font-weight: 600; font-size: 17px; text-decoration: none; transition: background 0.15s, transform 0.15s; }
+  font-weight: 600; font-size: 17px; line-height: 1.25; text-align: center; text-decoration: none; transition: background 0.15s, transform 0.15s; }
 .btn:active { transform: translateY(1px); }
 .btn.go { background: var(--mango); color: var(--ink); }
 .btn.go:hover { background: #ffd666; }
@@ -80,17 +82,25 @@ html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none !import
 @keyframes lb { from { transform: rotate(5deg); } to { transform: rotate(-5deg); } }
 
 /* top bar */
-header { position: sticky; top: 0; z-index: 30; background: var(--paper); }
-header .in { display: flex; align-items: center; gap: 26px; height: 70px; max-width: 1360px; padding: 0 20px; }
+body > header { position: sticky; top: 0; z-index: 30; background: var(--paper); }
+body > header .in { display: flex; align-items: center; gap: 26px; height: 70px; max-width: 1360px; padding: 0 20px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
 .logo svg { width: 42px; height: 42px; flex: none; }
 .logo b { display: block; font: 700 24px/0.95 var(--head); letter-spacing: -0.02em; }
 .logo small { display: block; font: 600 9px/1 var(--head); letter-spacing: 0.4em; color: var(--leaf); margin-top: 4px; }
-header nav { display: flex; gap: 24px; font-size: 16px; font-weight: 500; }
-header nav a { text-decoration: none; padding: 12px 0; }
-header nav a:hover { color: var(--leaf); }
+body > header nav { display: flex; gap: 24px; font-size: 16px; font-weight: 500; }
+body > header nav a { text-decoration: none; padding: 12px 0; }
+body > header nav a:hover { color: var(--leaf); }
 .tool { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .tool:hover { border-color: var(--leaf); }
+.menu { display: none; position: relative; }
+.menu, .menu:last-child { border: 0; }
+.menu summary { padding: 0 14px; font: 600 15px Inter, sans-serif; }
+.menu summary::after, .menu[open] summary::after { content: none; }
+.menu div { position: absolute; right: 0; top: 54px; width: 240px; background: #fff; border-radius: 14px; padding: 8px; box-shadow: 0 18px 50px rgba(20, 33, 28, 0.3); }
+.menu div a { display: block; padding: 12px 14px; font-weight: 600; text-decoration: none; border-radius: 8px; }
+.menu div a:hover { background: var(--mint); }
+.menu div a:last-child { border-top: 1.5px solid var(--line); border-radius: 0; }
 
 /* hero */
 .hero { position: relative; overflow: hidden; background: var(--leaf); color: #fff; }
@@ -98,6 +108,8 @@ header nav a:hover { color: var(--leaf); }
   padding: clamp(44px, 5vw, 84px) 20px clamp(120px, 11vw, 176px); }
 .hero h1 { font-size: clamp(38px, 4.5vw, 64px); line-height: 1.02; font-weight: 700; }
 .hero p { font-size: clamp(17px, 1.4vw, 20px); margin-top: 22px; color: #e2f3ea; max-width: 34em; }
+.hero .who { margin: 0 0 16px; font-weight: 600; font-size: 17px; color: #fff; }
+.hero .plus { font-size: 16px; margin-top: 20px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 #trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .tablet { background: #101815; border-radius: clamp(18px, 2.2vw, 30px); padding: clamp(9px, 1vw, 15px); box-shadow: 0 2px 0 1px #2c3a33, 0 36px 60px -18px rgba(4, 40, 24, 0.6); }
@@ -108,9 +120,9 @@ header nav a:hover { color: var(--leaf); }
 
 /* demo */
 #demo { background: var(--paper); }
-.play { display: grid; grid-template-columns: minmax(0, 1.25fr) 170px minmax(0, 0.9fr); align-items: stretch; margin-top: 44px; }
+.play { display: grid; grid-template-columns: minmax(0, 1.25fr) 170px minmax(0, 0.9fr); align-items: stretch; margin-top: 18px; }
 .dev { background: #fff; border-radius: 22px; border: 8px solid #101815; display: flex; flex-direction: column; overflow: hidden; }
-.dev > header { position: static; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--line); }
+.dev > header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--line); }
 .dev > header b { font: 600 18px/1.2 var(--head); }
 .dev > header div > span { display: block; font-size: 14px; color: var(--mute); }
 .net { margin-left: auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 14px; border: 0; border-radius: 99px; background: var(--mint); color: var(--deep); font-weight: 600; font-size: 15px; white-space: nowrap; }
@@ -137,10 +149,16 @@ header nav a:hover { color: var(--leaf); }
 .bill li b, .feed li b, .tot b, .tills b { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bill li.new, .feed li.new { animation: pop 0.5s; }
 @keyframes pop { from { background: #fff1c2; } }
-.tot { margin-top: auto; flex-direction: column; padding-top: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 2px; }
+.say { margin-top: auto; padding-top: 14px; }
+.tot { flex-direction: column; padding-top: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 2px; }
 .tot b { font: 700 26px/1.1 var(--head); }
 .paid { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--leaf); display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; }
 .paid button { border: 0; background: none; text-decoration: underline; min-height: 44px; padding: 0 4px; font-weight: 600; }
+.say { font-size: 14.5px; color: var(--mute); padding: 0 0 12px; min-height: 2.9em; }
+.next { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 24px; }
+.next .btn { background: var(--leaf); color: #fff; } .next .btn:hover { background: var(--deep); }
+.guide { margin-top: 30px; display: inline-block; background: var(--mango); border-radius: 12px; padding: 12px 18px; font: 600 18px/1.3 var(--head); }
+.play { isolation: isolate; }
 .wire { position: relative; align-self: center; height: 150px; }
 .wire::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 4px dotted #b9c9bf; }
 .wire svg { position: absolute; width: 58px; height: 58px; left: 0; top: calc(50% - 27px); }
@@ -149,8 +167,8 @@ header nav a:hover { color: var(--leaf); }
 .wire.off p { color: #a01c12; }
 .dev.cg { border-radius: 36px; border-width: 10px; }
 .tills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px 16px 6px; }
-.tills div { background: var(--sand); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--clayd); }
-.tills div:first-child { grid-column: span 2; background: var(--clay); color: #fff; }
+.tills div { background: var(--mint); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--deep); }
+.tills div:first-child { grid-column: span 2; background: var(--leaf); color: #fff; }
 .tills b { display: block; font: 700 21px/1.2 var(--head); color: var(--ink); }
 .tills div:first-child b { font-size: 30px; color: #fff; }
 .feed { padding: 4px 16px 18px; min-height: 176px; }
@@ -172,7 +190,9 @@ header nav a:hover { color: var(--leaf); }
 .roles td { padding: 17px 14px; border-top: 1.5px solid var(--line); vertical-align: top; }
 .roles tbody th { border-top: 1.5px solid var(--line); vertical-align: top; padding-left: 0; }
 .roles td.y { font-weight: 600; color: var(--leaf); }
-.roles td.n { color: #6f7872; }
+.roles td.n { color: #5d6660; }
+.rolel { display: none; margin-top: 30px; }
+.rolel div { padding: 16px 0; border-top: 1.5px solid var(--line); } .rolel p { color: var(--mute); margin-top: 4px; }
 .roles thead td { border: 0; }
 .plan .s:empty { min-height: 0; }
 
@@ -189,27 +209,25 @@ header nav a:hover { color: var(--leaf); }
 .four p { color: #ffe9d4; margin-top: 8px; font-size: 16.5px; }
 
 /* résidence diop */
-.proof { background: var(--ink); color: #fff; }
-.proof blockquote { margin: 0; font: 500 clamp(28px, 3.9vw, 50px)/1.16 var(--head); letter-spacing: -0.02em; max-width: 21em; text-wrap: balance; }
-.proof p { margin-top: 26px; color: #b9c8c0; font-size: 18px; }
+.proof { background: var(--ink); color: #fff; padding-block: clamp(52px, 6vw, 88px); }
+.proof .in { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px 72px; align-items: end; }
+.proof p { color: #c6d2cb; font-size: 18px; }
 
-/* prices */
+/* the plan */
 #prix { background: #fff; }
-.tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 34px; font-weight: 600; }
-.step { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; }
-.step button { width: 48px; height: 48px; border: 0; background: none; font-size: 24px; line-height: 1; }
+.quote { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: 40px; }
+.box { background: var(--mint); border-radius: 22px; padding: clamp(22px, 3vw, 40px); display: grid; gap: 26px; }
+.box p { font-weight: 600; margin-bottom: 10px; } .box small { display: block; font-weight: 400; font-size: 15px; color: #3d4b44; margin-top: 10px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.seg button { min-height: 54px; border: 1.5px solid #a9c9b7; border-radius: 12px; background: #fff; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.step { display: inline-flex; align-items: center; background: #fff; border: 1.5px solid #a9c9b7; border-radius: 12px; }
+.step button { width: 52px; height: 52px; border: 0; background: none; font-size: 24px; line-height: 1; }
 .step output { width: 34px; text-align: center; font: 700 22px/1 var(--head); }
-.tabs span.h { font-weight: 400; color: var(--mute); font-size: 16px; }
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 30px; border-radius: 22px; overflow: hidden; }
-.plan { padding: clamp(24px, 2.6vw, 38px); background: var(--paper); display: flex; flex-direction: column; gap: 6px; }
-.plan:nth-child(2) { background: var(--mint); }
-.plan:nth-child(3) { background: var(--leaf); color: #fff; }
-.plan .n { font: 700 clamp(30px, 3.3vw, 44px)/1.1 var(--head); letter-spacing: -0.02em; margin-top: 14px; font-variant-numeric: tabular-nums; }
-.plan .n small { font-size: 18px; font-weight: 500; letter-spacing: 0; }
-.plan .s { font-weight: 600; min-height: 1.6em; }
-.all { columns: 2; column-gap: 48px; list-style: none; margin-top: 34px; font-size: 16.5px; max-width: 900px; }
-.all li { break-inside: avoid; padding: 7px 0 7px 32px; position: relative; }
-.all li::before { content: ""; position: absolute; left: 3px; top: 13px; width: 14px; height: 7px; border-left: 3px solid var(--leaf); border-bottom: 3px solid var(--leaf); transform: rotate(-45deg); }
+.box .btn { background: var(--leaf); color: #fff; } .box .btn:hover { background: var(--deep); }
+.all { list-style: none; font-size: 18px; }
+.all li { padding: 11px 0 11px 34px; position: relative; }
+.all li::before { content: ""; position: absolute; left: 3px; top: 18px; width: 14px; height: 7px; border-left: 3px solid var(--leaf); border-bottom: 3px solid var(--leaf); transform: rotate(-45deg); }
 
 /* start */
 #contact { background: var(--leaf); color: #fff; position: relative; overflow: hidden; }
@@ -256,23 +274,20 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
   .four { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
-  header nav { display: none; }
-  header .in { gap: 10px; }
+  body > header nav, body > header .sign { display: none; }
+  body > header .in { gap: 10px; }
+  .menu { display: block; }
   .hero .in { grid-template-columns: 1fr; gap: 104px; padding-bottom: 72px; }
   .hero .tablet { width: 130%; }
   .cal, .slip, .start, .ask { grid-template-columns: 1fr; }
-  .plans { grid-template-columns: 1fr; }
+  .quote, .proof .in { grid-template-columns: 1fr; }
+  .start form { grid-row: 1; }
   .cgt { grid-template-columns: 1fr; } .cgt svg { display: none; }
   .wa.on { display: inline-flex; }
 }
 @media (max-width: 720px) {
-  .roles thead { display: none; }
-  .roles tr { display: block; border-top: 1.5px solid var(--line); padding: 16px 0; }
-  .roles tbody th { display: block; border: 0; padding: 0 0 6px; font-size: 21px; }
-  .roles td { display: flex; justify-content: space-between; gap: 16px; border: 0; padding: 4px 0; text-align: right; }
-  .roles td.n { display: none; }
-  .roles td::before { content: attr(data-fr); font-weight: 400; color: var(--mute); text-align: left; }
-  html[lang="en"] .roles td::before { content: attr(data-en); }
+  .roles { display: none; }
+  .rolel { display: block; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
@@ -281,11 +296,24 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
   .cta .btn { width: 100%; }
   .cols, .slip .pts, .four, .half { grid-template-columns: 1fr; }
   .bill { min-height: 0; }
-  .dev > header { flex-wrap: wrap; }
-  .net { margin-left: 0; width: 100%; justify-content: space-between; }
-  .all { columns: 1; }
-  .cal .tablet { width: 150%; }
-  .duo { padding: 0; margin-top: 40px; } .duo .tablet { width: 150%; } .duo .phone { position: relative; width: 74%; margin: -60px auto 0; border-radius: 34px; padding: 9px; bottom: 0; } .duo .phone img { border-radius: 26px; }
+  .hero .tablet, .cal .tablet { width: min(100%, 320px); justify-self: center; margin-inline: auto; border-radius: 36px; padding: 10px; }
+  .hero .tablet img, .cal .tablet img { border-radius: 27px; }
+  .duo { padding: 0; margin: 40px 0 48px; } .duo .tablet { display: none; } .duo .phone { position: static; width: min(100%, 300px); margin: 0 auto; border-radius: 36px; padding: 10px; } .duo .phone img { border-radius: 27px; }
+  /* the demo in one screen: the boss's phone, the ant's line, the tablet */
+  #demo .lead { display: none; }
+  .play { margin-top: 12px; } .guide { margin-top: 24px; min-height: 66px; width: 100%; display: flex; align-items: center; font-size: 17px; padding: 8px 16px; } .box .btn { padding: 0 12px; font-size: 16px; }
+  .dev.cg { order: 1; width: 100%; border-width: 6px; border-radius: 22px; }
+  .dev.cg > header { padding: 7px 14px; } .dev.cg > header div { display: flex; gap: 8px; align-items: baseline; } .dev.cg > header b { font-size: 15px; }
+  .tills { padding: 8px 10px 0; gap: 0; } .tills div:first-child { display: flex; justify-content: space-between; align-items: center; } .tills div:first-child b { font-size: 21px; } .tills div:not(:first-child) { display: none; }
+  .feed { padding: 0 14px 4px; min-height: 0; } .feed li { border: 0; } .feed li:not(:first-child) { display: none; }
+  .wire { order: 2; height: 58px; } .wire svg { width: 42px; height: 42px; left: calc(50% - 19px); }
+  .play > .dev:not(.cg) { order: 3; border-width: 6px; }
+  .dev > header { flex-wrap: nowrap; padding: 8px 12px; } .dev > header b { font-size: 16px; } .dev > header div > span { font-size: 13px; }
+  .net { width: auto; margin-left: auto; padding: 0 6px 0 12px; font-size: 14px; }
+  .bill { order: -1; padding: 8px 14px; } .bill ul { display: none; } .tot { flex-direction: row; justify-content: space-between; width: 100%; padding: 0; align-items: baseline; } .tot b { font-size: 23px; }
+  .say { min-height: 1.5em; padding: 0; } .paid { min-height: 0; margin: 0; } .paid button { min-height: 44px; }
+  .pick { padding: 10px 12px 12px; } .pick p { display: none; }
+  .key { min-height: 52px; padding: 5px 12px; font-size: 15px; } .keys + p + .keys { grid-template-columns: repeat(3, 1fr); margin-top: 8px; } .key.pay { font-size: 14px; padding: 4px 8px; text-align: center; } .key.pay:last-child { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -312,7 +340,10 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
       <a href="#contact">Contact</a>
     </nav>
     <button class="tool" id="lang" type="button">EN</button>
-    <a class="tool" href="https://app.bigantsolutions.com"><span lang="fr">Se connecter</span><span lang="en">Sign in</span></a>
+    <a class="tool sign" href="https://app.bigantsolutions.com"><span lang="fr">Se connecter</span><span lang="en">Sign in</span></a>
+    <details class="menu" id="menub"><summary class="tool">Menu</summary><div>
+      <a href="#demo"><span lang="fr">Essayer</span><span lang="en">Try it</span></a><a href="#colony">Colony</a><a href="#cigale">Cigale</a><a href="#prix"><span lang="fr">Tarifs</span><span lang="en">Prices</span></a><a href="#contact">Contact</a><a href="/guide/"><span lang="fr">Centre d’aide</span><span lang="en">Help centre</span></a><a href="https://app.bigantsolutions.com"><span lang="fr">Se connecter</span><span lang="en">Sign in</span></a>
+    </div></details>
   </div>
 </header>
 
@@ -321,6 +352,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     <svg id="trail" aria-hidden="true"></svg>
     <div class="in">
       <div>
+        <p class="who"><span lang="fr">Logiciels de gestion pour hôtels, bars, restaurants et entreprises de Guinée</span><span lang="en">Management software for hotels, bars, restaurants and businesses in Guinea</span></p>
         <h1>
           <span lang="fr">Votre caisse, vos ventes et votre comptabilité, au même endroit.</span>
           <span lang="en">Your till, sales and accounts, in one place.</span>
@@ -331,27 +363,28 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
         </p>
         <div class="cta">
           <a class="btn go" href="#contact"><span lang="fr">Demander une démonstration</span><span lang="en">Book a demo</span></a>
-          <a class="btn line" href="#demo"><span lang="fr">Essayer ici même</span><span lang="en">Try it right here</span></a>
+          <a class="btn line" href="#demo"><span lang="fr">Essayer maintenant</span><span lang="en">Try it now</span></a>
         </div>
+        <p class="plus"><span lang="fr">14 jours d’essai gratuit. Orange Money, MoMo, espèces et carte.</span><span lang="en">Free 14-day trial. Orange Money, MoMo, cash and card.</span></p>
       </div>
       <div class="tablet" id="herotab">
-        <span lang="fr"><img src="img/resa-fr.webp" width="1600" height="1112" fetchpriority="high" alt="Colony sur une tablette : les douze chambres d’un hôtel, qui les occupe et ce qui reste à payer"></span>
-        <span lang="en"><img src="img/resa-en.webp" width="1600" height="1112" fetchpriority="high" alt="Colony on a tablet: a hotel's twelve rooms, who is in them and what is left to pay"></span>
+        <picture><source media="(max-width: 560px)" data-i srcset="img/resa-phone-fr.webp" width="640" height="1132"><img data-i src="img/resa-fr.webp" width="1600" height="1112" fetchpriority="high" alt="L’écran Chambres de Colony : qui occupe chaque chambre et ce qui reste à payer" data-en="Colony's Rooms screen: who is in each room and what is left to pay"></picture>
       </div>
     </div>
   </section>
 
   <section class="band" id="demo">
     <div class="in">
-      <h2><span lang="fr">Servez un client. Le patron le voit aussitôt.</span><span lang="en">Serve a guest. The boss sees it at once.</span></h2>
+      <h2><span lang="fr">Servez un client. Le patron le voit sur son téléphone.</span><span lang="en">Serve a guest. The boss sees it on their phone.</span></h2>
       <p class="lead">
-        <span lang="fr">Ajoutez un plat, encaissez, puis coupez Internet et continuez : la tablette garde tout, et envoie le reste quand la connexion revient.</span>
-        <span lang="en">Add a dish, take the payment, then cut the Internet and carry on: the tablet keeps everything and sends the rest when the connection is back.</span>
+        <span lang="fr">Ajoutez un plat, coupez Internet, continuez à servir et encaissez. Remettez Internet : tout part chez le patron.</span>
+        <span lang="en">Add a dish, cut the Internet, keep serving and take the payment. Switch it back on and everything reaches the boss.</span>
       </p>
+      <p class="guide" id="hint"></p>
       <div class="play">
         <div class="dev">
           <header>
-            <div><b><span lang="fr">Chambre 2 · M. Diallo</span><span lang="en">Room 2 · Mr Diallo</span></b><span><span lang="fr">Tablette de la réception</span><span lang="en">Front desk tablet</span></span></div>
+            <div><b><span lang="fr">Chambre 2</span><span lang="en">Room 2</span></b><span><span lang="fr">À la réception</span><span lang="en">At the front desk</span></span></div>
             <button class="net" id="net" type="button" role="switch" aria-checked="true"><span id="netl">Internet</span><i></i></button>
           </header>
           <div class="cols">
@@ -361,21 +394,30 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
               <p><span lang="fr">Encaisser</span><span lang="en">Take payment</span></p>
               <div class="keys" id="pays"></div>
             </div>
-            <div class="bill" aria-live="polite">
+            <div class="bill">
               <ul id="lines"></ul>
+              <p class="say" id="say" role="status"></p>
               <div class="tot"><span><span lang="fr">Reste à payer</span><span lang="en">Left to pay</span></span><b id="due"></b></div>
-              <div class="paid"><span id="pst"></span><button id="again" type="button"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button></div>
+              <div class="paid"><span id="pst"></span><button id="again" type="button"><span lang="fr">Client suivant</span><span lang="en">Next guest</span></button></div>
             </div>
           </div>
         </div>
         <div class="wire" id="wire"><p id="wl"></p></div>
         <div class="dev cg">
-          <header><div><b><span lang="fr">Cigale · Aujourd’hui</span><span lang="en">Cigale · Today</span></b><span><span lang="fr">Téléphone du patron</span><span lang="en">The boss's phone</span></span></div></header>
+          <header><div><b>Colony</b><span><span lang="fr">Téléphone du patron</span><span lang="en">The boss's phone</span></span></div></header>
           <div class="tills" id="tills"></div>
           <ul class="feed" id="feed"></ul>
         </div>
       </div>
       <p class="note"><span lang="fr">Exemple simplifié, avec des montants inventés.</span><span lang="en">Simplified example with made-up amounts.</span></p>
+      <div class="next"><a class="btn" data-w="demo" href="https://wa.me/224623139312?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20Colony."><span lang="fr">Voir Colony avec mes chambres</span><span lang="en">See Colony with my own rooms</span></a><span><span lang="fr">Démonstration sur place ou réponse sur WhatsApp.</span><span lang="en">A demo at your place, or an answer on WhatsApp.</span></span></div>
+    </div>
+  </section>
+
+  <section class="band proof">
+    <div class="in">
+      <h2><span lang="fr">À la Résidence Diop, à Sangarédi, Colony travaille chaque jour.</span><span lang="en">At Résidence Diop in Sangarédi, Colony works every day.</span></h2>
+      <p><span lang="fr">Chambres, bar, clients mensuels et caisse, depuis 2026.</span><span lang="en">Rooms, bar, monthly clients and till, since 2026.</span></p>
     </div>
   </section>
 
@@ -383,19 +425,18 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     <div class="in">
       <h2><span lang="fr">Colony, la caisse et les réservations</span><span lang="en">Colony, till and bookings</span></h2>
       <p class="lead" style="color:#3d4b44">
-        <span lang="fr">Une note par chambre, table ou compte mensuel. La réception, le bar et la direction peuvent travailler sur la même note, chacun avec ses propres droits d'accès.</span>
+        <span lang="fr">Une note par chambre, table ou compte mensuel. La réception, le bar et la direction peuvent travailler sur la même note, chacun avec ses propres droits d’accès.</span>
         <span lang="en">One bill per room, table or monthly account. Front desk, bar and management teams can work from the same bill, with individual access permissions.</span>
       </p>
       <div class="cal">
         <div class="tablet">
-          <span lang="fr"><img src="img/cal-fr.webp" width="1600" height="1112" loading="lazy" alt="Calendrier de Colony : une ligne par chambre, les séjours payés en gris, ouverts en vert et non payés en rouge"></span>
-          <span lang="en"><img src="img/cal-en.webp" width="1600" height="1112" loading="lazy" alt="Colony's calendar: one row per room, paid stays in grey, open ones in green and unpaid ones in red"></span>
+          <picture><source media="(max-width: 560px)" data-i srcset="img/cal-phone-fr.webp" width="640" height="1132"><img data-i src="img/cal-fr.webp" width="1600" height="1112" loading="lazy" alt="Calendrier de Colony : une ligne par chambre, les séjours payés en gris, ouverts en vert et non payés en rouge" data-en="Colony's calendar: one row per room, paid stays in grey, open ones in green and unpaid ones in red"></picture>
         </div>
         <div class="pts">
           <div><h3><span lang="fr">Tout le mois d’un coup d’œil</span><span lang="en">The whole month at a glance</span></h3>
             <p><span lang="fr">Gris : payé. Vert : compte ouvert. Rouge : pas encore payé. Rayé : chambre en travaux.</span><span lang="en">Grey is paid, green is an open account, red is not paid yet, stripes are a room under repair.</span></p></div>
           <div><h3><span lang="fr">Arrivées, départs, ménage</span><span lang="en">Arrivals, departures, cleaning</span></h3>
-            <p><span lang="fr">Qui arrive, qui part, départ tardif et chambres à nettoyer, remis à zéro chaque matin.</span><span lang="en">Who arrives, who leaves, late checkouts and rooms to clean, reset every morning.</span></p></div>
+            <p><span lang="fr">Qui arrive, qui part, quelles chambres nettoyer. La liste du ménage repart à zéro chaque matin.</span><span lang="en">Who arrives, who leaves, which rooms to clean. The cleaning list starts again every morning.</span></p></div>
           <div><h3><span lang="fr">Une seule note pour un groupe</span><span lang="en">One bill for a group</span></h3>
             <p><span lang="fr">Plusieurs chambres sur la même note, ou une facture d’entreprise payable plus tard.</span><span lang="en">Several rooms on the same bill, or a company invoice to be paid later.</span></p></div>
         </div>
@@ -403,14 +444,13 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
 
       <div class="slip">
         <div class="paper">
-          <span lang="fr"><img src="img/recu-fr.webp" width="522" height="1177" loading="lazy" alt="Facture de Colony : séjour de trois nuits, taxe touristique, TVA et net à payer"></span>
-          <span lang="en"><img src="img/recu-en.webp" width="522" height="1177" loading="lazy" alt="A Colony invoice: a three-night stay, tourist tax, VAT and the amount to pay"></span>
+          <img data-i src="img/recu-fr.webp" width="557" height="1592" loading="lazy" alt="Note de Colony : nuit, taxe touristique, repas, TVA, net à payer, QR Orange Money, cachet et signature" data-en="A Colony bill: one night, tourist tax, meal, VAT, amount due, Orange Money QR code, stamp and signature">
         </div>
         <div>
-          <h2><span lang="fr">Une facture propre, sans calculatrice</span><span lang="en">A proper invoice, no calculator</span></h2>
+          <h2><span lang="fr">Une facture en règle, sans calculatrice</span><span lang="en">A proper invoice, no calculator</span></h2>
           <div class="pts">
             <div><h3><span lang="fr">Taxes calculées</span><span lang="en">Taxes worked out</span></h3>
-              <p><span lang="fr">NIF, TVA et taxe touristique sur chaque facture. Clients exonérés prévus.</span><span lang="en">Tax ID, VAT and tourist tax on every invoice. Exempt clients are covered.</span></p></div>
+              <p><span lang="fr">NIF, TVA et taxe touristique sur chaque facture. Les clients exonérés de TVA sont gérés aussi.</span><span lang="en">Tax ID, VAT and tourist tax on every invoice. VAT-exempt clients are handled too.</span></p></div>
             <div><h3><span lang="fr">Tous les paiements</span><span lang="en">Every way to pay</span></h3>
               <p><span lang="fr">Espèces, Orange Money, MTN MoMo et carte, avec les frais de carte calculés automatiquement.</span><span lang="en">Cash, Orange Money, MTN MoMo and card, with card fees worked out for you.</span></p></div>
             <div><h3><span lang="fr">Votre code marchand</span><span lang="en">Your merchant code</span></h3>
@@ -430,11 +470,12 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
   <section class="band" id="equipe">
     <div class="in">
       <h2><span lang="fr">Chacun son accès</span><span lang="en">Everyone gets their own access</span></h2>
-      <p class="lead"><span lang="fr">Vous donnez un rôle à chaque personne. Le serveur le fait respecter, pas seulement l’écran.</span><span lang="en">You give each person a role. The server enforces it, not just the screen.</span></p>
+      <p class="lead"><span lang="fr">Vous donnez un rôle à chaque personne. Chacun ne voit et ne modifie que ce que vous autorisez.</span><span lang="en">You give each person a role. They only see and change what you allow.</span></p>
       <table class="roles">
         <thead><tr id="rh"></tr></thead>
         <tbody id="rb"></tbody>
       </table>
+      <div class="rolel" id="rl"></div>
     </div>
   </section>
 
@@ -445,7 +486,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
           <span class="soon"><span lang="fr">Dès janvier 2027</span><span lang="en">From January 2027</span></span>
           <h2><span lang="fr">Cigale, la comptabilité sans double saisie</span><span lang="en">Cigale, accounting with no double entry</span></h2>
           <p class="lead">
-            <span lang="fr">Dans la fable, la fourmi travaille et la cigale chante. Chez nous, la fourmi encaisse et la cigale compte : Cigale reprend chaque encaissement de Colony et suit tout l'argent qui sort.</span>
+            <span lang="fr">Dans la fable, la fourmi travaille et la cigale chante. Chez nous, la fourmi encaisse et la cigale compte : Cigale reprend chaque encaissement de Colony et suit tout l’argent qui sort.</span>
             <span lang="en">In the fable, the ant works and the cicada sings. Here the ant takes the money and the cicada counts it: Cigale picks up every payment from Colony and tracks all the money going out.</span>
           </p>
         </div>
@@ -465,56 +506,47 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
       </div>
       <div class="duo">
         <div class="tablet">
-          <span lang="fr"><img src="img/cgbud-fr.webp" width="1600" height="1112" loading="lazy" alt="Budget de l’année dans Cigale : entrées et sorties mois par mois, et ce qui reste"></span>
-          <span lang="en"><img src="img/cgbud-en.webp" width="1600" height="1112" loading="lazy" alt="The year's budget in Cigale: money in and out month by month, and what is left"></span>
+          <img data-i src="img/cgbud-fr.webp" width="1600" height="1112" loading="lazy" alt="Budget de l’année dans Cigale : entrées et sorties mois par mois, et ce qui reste" data-en="The year's budget in Cigale: money in and out month by month, and what is left">
         </div>
         <div class="phone">
-          <span lang="fr"><img src="img/phone-fr.webp" width="640" height="1313" loading="lazy" alt="Cigale sur téléphone : le solde des espèces, d’Orange Money et de la banque aujourd’hui"></span>
-          <span lang="en"><img src="img/phone-en.webp" width="640" height="1313" loading="lazy" alt="Cigale on a phone: today's cash, Orange Money and bank balances"></span>
+          <img data-i src="img/phone-fr.webp" width="640" height="1313" loading="lazy" alt="Cigale sur téléphone : le solde des espèces, d’Orange Money et de la banque aujourd’hui" data-en="Cigale on a phone: today's cash, Orange Money and bank balances">
         </div>
       </div>
       <div class="four">
-        <div><h3><span lang="fr">Combien il y a, où</span><span lang="en">How much, and where</span></h3>
+        <div><h3><span lang="fr">Combien vous avez, et où</span><span lang="en">How much you have, and where</span></h3>
           <p><span lang="fr">Espèces, Orange Money, MoMo et banque, au jour le jour, sans rien ressaisir.</span><span lang="en">Cash, Orange Money, MoMo and bank, day by day, with nothing typed twice.</span></p></div>
         <div><h3><span lang="fr">Où part l’argent</span><span lang="en">Where the money goes</span></h3>
           <p><span lang="fr">Dépenses, salaires et fournisseurs. Chaque dépense a son numéro de pièce.</span><span lang="en">Expenses, payroll and suppliers. Every expense gets a voucher number.</span></p></div>
         <div><h3><span lang="fr">Les 12 mois à venir</span><span lang="en">The next 12 months</span></h3>
           <p><span lang="fr">Budget de l’année, prévu contre réel, et ce qui restera à la fin de chaque mois.</span><span lang="en">A yearly budget, planned against real, and what will be left at the end of each month.</span></p></div>
-        <div><h3><span lang="fr">Votre comptable, prêt</span><span lang="en">Your accountant, ready</span></h3>
+        <div><h3><span lang="fr">Tout est prêt pour le comptable</span><span lang="en">Ready for your accountant</span></h3>
           <p><span lang="fr">Relevés bancaires importés et rapprochés, journaux du mois exportés en Excel.</span><span lang="en">Bank statements imported and reconciled, the month's journals exported to Excel.</span></p></div>
       </div>
     </div>
   </section>
 
-  <section class="band proof">
-    <div class="in">
-      <blockquote>
-        <span lang="fr">Colony est utilisée chaque jour à la Résidence Diop, à Sangarédi : chambres, bar, clients mensuels et caisse.</span>
-        <span lang="en">Colony is used every day at Résidence Diop in Sangarédi: rooms, bar, monthly clients and till.</span>
-      </blockquote>
-      <p><span lang="fr">Notre premier client, depuis 2026.</span><span lang="en">Our first client, since 2026.</span></p>
-    </div>
-  </section>
-
   <section class="band" id="prix">
     <div class="in">
-      <h2><span lang="fr">Un prix simple, Colony et Cigale compris</span><span lang="en">One simple price, Colony and Cigale included</span></h2>
-      <p class="lead"><span lang="fr">14 jours d’essai gratuit, sans engagement. Ensuite, vous choisissez la durée.</span><span lang="en">A free 14-day trial with no commitment. Then you choose how long.</span></p>
-      <div class="tabs">
-        <span id="tabl"><span lang="fr">Tablettes en location</span><span lang="en">Rented tablets</span></span>
-        <div class="step" role="group" aria-labelledby="tabl"><button type="button" id="tm" aria-label="−1">−</button><output id="tn">0</output><button type="button" id="tp" aria-label="+1">+</button></div>
-        <span class="h"><span lang="fr">250 000 GNF par tablette et par mois. Vos propres appareils conviennent aussi.</span><span lang="en">250 000 GNF per tablet per month. Your own devices work too.</span></span>
+      <h2><span lang="fr">Une seule formule, Colony et Cigale compris</span><span lang="en">One plan, Colony and Cigale included</span></h2>
+      <p class="lead"><span lang="fr">Commencez par 14 jours d’essai gratuit, sans engagement. Ensuite, dites-nous ce qu’il vous faut : nous vous envoyons le prix sur WhatsApp.</span><span lang="en">Start with a free 14-day trial and no commitment. Then tell us what you need and we send you the price on WhatsApp.</span></p>
+      <div class="quote">
+        <ul class="all">
+          <li><span lang="fr">Caisse, notes, réservations et factures</span><span lang="en">Till, bills, bookings and invoices</span></li>
+          <li><span lang="fr">Utilisateurs et appareils illimités</span><span lang="en">Unlimited users and devices</span></li>
+          <li><span lang="fr">Cigale, comptabilité et budget, dès janvier 2027, sans supplément</span><span lang="en">Cigale, accounting and budget, from January 2027 at no extra cost</span></li>
+          <li><span lang="fr">Mises à jour comprises</span><span lang="en">Updates included</span></li>
+          <li><span lang="fr">En français et en anglais</span><span lang="en">In French and English</span></li>
+          <li><span lang="fr">Aide sur WhatsApp</span><span lang="en">Help on WhatsApp</span></li>
+        </ul>
+        <div class="box">
+          <div><p id="durl"><span lang="fr">Pour combien de temps ?</span><span lang="en">For how long?</span></p>
+            <div class="seg" id="dur" role="group" aria-labelledby="durl"></div></div>
+          <div><p id="tabl"><span lang="fr">Tablettes à louer</span><span lang="en">Tablets to rent</span></p>
+            <div class="step" role="group" aria-labelledby="tabl"><button type="button" id="tm">−</button><output id="tn">0</output><button type="button" id="tp">+</button></div>
+            <small><span lang="fr">Vos propres appareils conviennent aussi.</span><span lang="en">Your own devices work too.</span></small></div>
+          <a class="btn" id="askp" href="https://wa.me/224623139312?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20Colony." target="_blank" rel="noopener"><span lang="fr">Demander le prix sur WhatsApp</span><span lang="en">Ask for the price on WhatsApp</span></a>
+        </div>
       </div>
-      <div class="plans" id="plans"></div>
-      <p class="note"><span lang="fr">Prix hors taxes, en francs guinéens. Paiement par Orange Money.</span><span lang="en">Prices exclude tax, in Guinean francs. Payment by Orange Money.</span></p>
-      <ul class="all">
-        <li><span lang="fr">Caisse, notes, réservations et factures</span><span lang="en">Till, bills, bookings and invoices</span></li>
-        <li><span lang="fr">Comptabilité, budget et export Excel</span><span lang="en">Accounting, budget and Excel export</span></li>
-        <li><span lang="fr">Un accès pour chaque membre de l’équipe</span><span lang="en">An access for everyone on the team</span></li>
-        <li><span lang="fr">Mises à jour comprises</span><span lang="en">Updates included</span></li>
-        <li><span lang="fr">Français et anglais</span><span lang="en">French and English</span></li>
-        <li><span lang="fr">Aide sur WhatsApp</span><span lang="en">Help on WhatsApp</span></li>
-      </ul>
     </div>
   </section>
 
@@ -528,22 +560,22 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
           <li><h3><span lang="fr">Installation sur place</span><span lang="en">Set-up on site</span></h3>
             <p><span lang="fr">Vos chambres, vos tarifs, votre menu, et la formation du personnel.</span><span lang="en">Your rooms, rates and menu, and training for your staff.</span></p></li>
           <li><h3><span lang="fr">14 jours d’essai gratuit</span><span lang="en">A free 14-day trial</span></h3>
-            <p><span lang="fr">Votre équipe utilise Colony pour de vrai, et nous restons joignables.</span><span lang="en">Your team uses Colony for real, and we stay within reach.</span></p></li>
+            <p><span lang="fr">Votre équipe utilise Colony en conditions réelles, et nous restons joignables.</span><span lang="en">Your team uses Colony for real, and we stay within reach.</span></p></li>
         </ol>
         <p class="direct"><b>Nouhou Condé</b>, <span lang="fr">fondateur</span><span lang="en">founder</span><br>
-          <a href="https://wa.me/224623139312">+224 623 13 93 12</a> (WhatsApp)<br>
+          <a data-w="demo" href="https://wa.me/224623139312?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20Colony.">+224 623 13 93 12</a> (WhatsApp)<br>
           <a href="mailto:nouhouconde@bigantsolutions.com">nouhouconde@bigantsolutions.com</a></p>
       </div>
       <form id="f">
         <h3 style="font-size:26px"><span lang="fr">Demandez une démonstration</span><span lang="en">Book a demo</span></h3>
-        <label for="fn"><span><span lang="fr">Votre nom</span><span lang="en">Your name</span></span><input id="fn" autocomplete="name"></label>
         <label for="fb"><span><span lang="fr">Votre établissement</span><span lang="en">Your business</span></span><input id="fb" autocomplete="organization"></label>
         <div class="half">
           <label for="fc"><span><span lang="fr">Ville</span><span lang="en">Town</span></span><input id="fc" autocomplete="address-level2"></label>
-          <label for="fr"><span><span lang="fr">Chambres</span><span lang="en">Rooms</span></span><input id="fr" inputmode="numeric" placeholder="0"></label>
+          <label for="ft"><span><span lang="fr">Activité</span><span lang="en">Type</span></span><select id="ft"></select></label>
         </div>
-        <a class="btn" id="fs" href="https://wa.me/224623139312" target="_blank" rel="noopener"><span lang="fr">Envoyer sur WhatsApp</span><span lang="en">Send on WhatsApp</span></a>
+        <a class="btn" id="fs" href="https://wa.me/224623139312?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20Colony." target="_blank" rel="noopener"><span lang="fr">Envoyer sur WhatsApp</span><span lang="en">Send on WhatsApp</span></a>
         <small><span lang="fr">WhatsApp s’ouvre avec votre message déjà écrit. Rien n’est enregistré sur ce site.</span><span lang="en">WhatsApp opens with your message already written. Nothing is stored on this site.</span></small>
+        <button type="submit" hidden>OK</button>
       </form>
     </div>
   </section>
@@ -561,8 +593,10 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
           <p><span lang="fr">Une tablette, un téléphone ou un ordinateur, Android, iPhone, iPad ou PC. Vous pouvez aussi louer des tablettes chez nous.</span><span lang="en">A tablet, a phone or a computer: Android, iPhone, iPad or PC. You can also rent tablets from us.</span></p></details>
         <details><summary><span lang="fr">Et si je n’ai pas de chambres ?</span><span lang="en">What if I have no rooms?</span></summary>
           <p><span lang="fr">Colony tient aussi les notes de table et les comptes mensuels d’un bar ou d’un restaurant.</span><span lang="en">Colony also handles table bills and monthly accounts for a bar or restaurant.</span></p></details>
+        <details><summary><span lang="fr">Orange Money est-il encaissé automatiquement ?</span><span lang="en">Does Colony detect Orange Money payments?</span></summary>
+          <p><span lang="fr">Non. Le client paie avec le QR ou le code imprimé sur la note, vous vérifiez la réception sur votre téléphone, puis vous enregistrez le paiement dans Colony.</span><span lang="en">No. The guest pays with the QR code or the code printed on the bill, you check that the money has arrived on your phone, then you record the payment in Colony.</span></p></details>
         <details><summary><span lang="fr">Mon comptable peut-il y accéder ?</span><span lang="en">Can my accountant have access?</span></summary>
-          <p><span lang="fr">Oui, avec un accès en consultation : reçus, rapports et Cigale, sans rien pouvoir modifier. Il exporte les journaux en Excel.</span><span lang="en">Yes, with a view-only access: receipts, reports and Cigale, with no way to change anything. They export the journals to Excel.</span></p></details>
+          <p><span lang="fr">Oui, avec un accès en consultation : reçus et rapports, puis Cigale et l’export des journaux en Excel, sans rien pouvoir modifier.</span><span lang="en">Yes, with a view-only access: receipts and reports, then Cigale and its Excel journals, with no way to change anything.</span></p></details>
         <details><summary><span lang="fr">Que deviennent mes données après l’essai ?</span><span lang="en">What happens to my data after the trial?</span></summary>
           <p><span lang="fr">Rien n’est effacé. L’accès est suspendu, puis tout revient dès que vous prenez un abonnement.</span><span lang="en">Nothing is deleted. Access is paused, and everything comes back as soon as you subscribe.</span></p></details>
       </div>
@@ -582,7 +616,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     <div class="c">© <span id="yr">2026</span> BigAnt Solutions · <span lang="fr">Guinée</span><span lang="en">Guinea</span></div>
   </div>
 </footer>
-<a class="btn wa" id="wa" href="https://wa.me/224623139312">WhatsApp</a>
+<a class="btn wa" id="wa" data-w="demo" href="https://wa.me/224623139312?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20Colony."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.6 19z"/></svg><span lang="fr">Démo sur WhatsApp</span><span lang="en">Demo on WhatsApp</span></a>
 
 <script>
 {
@@ -658,13 +692,12 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
       { k: "momo", fr: "MTN MoMo", en: "MTN MoMo" },
     ],
     NIGHT = { fr: "Chambre 2 × 2 nuits", en: "Room 2 × 2 nights", p: 1320000 };
-  let D, on, queue, sending, run = 0;
+  let D, on, queue, sending;
   const fresh = () => {
-    D = { items: [NIGHT], paid: "", boss: { due: NIGHT.p, till: { cash: 860000, om: 1240000, momo: 0 }, feed: [] } };
+    D = { items: [NIGHT], paid: "", say: null, boss: { due: NIGHT.p, till: { cash: 860000, om: 1240000, momo: 0 }, feed: [] } };
     on = true;
     queue = [];
     sending = false;
-    run++;
   };
   const owed = () => (D.paid ? 0 : D.items.reduce((a, l) => a + l.p, 0));
   function draw(fl) {
@@ -682,23 +715,39 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     $("due").textContent = nn(owed()) + "\u00a0GNF";
     const m = PAY.find((q) => q.k === D.paid);
     $("pst").textContent = m ? T("Payé · ", "Paid · ") + T(m.fr, m.en) : "";
-    $("again").hidden = D.items.length < 2 && !D.paid;
+    $("again").hidden = !D.paid;
     drawBoss();
     drawNet();
   }
   function drawBoss(fl) {
     const b = D.boss;
     $("tills").innerHTML =
-      `<div>${T("Reste à encaisser, chambre 2", "Still to collect, room 2")}<b>${nn(b.due)}</b></div>` +
-      PAY.slice(0, 2).map((m) => `<div>${T(m.fr, m.en)}<b>${nn(b.till[m.k])}</b></div>`).join("");
-    if (b.till.momo) $("tills").innerHTML += `<div style="grid-column:span 2">MTN MoMo<b>${nn(b.till.momo)}</b></div>`;
+      `<div>${T("Reste à encaisser", "Still to collect")}<b>${nn(b.due)}</b></div>` +
+      PAY.slice(0, 2).map((m) => `<div>${T("Encaissé · ", "Collected · ") + T(m.fr, m.en)}<b>${nn(b.till[m.k])}</b></div>`).join("");
+    if (b.till.momo) $("tills").innerHTML += `<div style="grid-column:span 2">${T("Encaissé · ", "Collected · ")}MTN MoMo<b>${nn(b.till.momo)}</b></div>`;
     $("feed").innerHTML =
       b.feed
         .slice(0, 4)
-        .map((e, i) => `<li${fl && !i ? ' class="new"' : ""}><span>${T(e.fr, e.en)}</span><b>+${nn(e.a)}</b></li>`)
-        .join("") || `<li style="border:0;color:var(--mute)">${T("Les mouvements arrivent ici.", "Activity shows up here.")}</li>`;
+        .map((e, i) => `<li${fl && !i ? ' class="new"' : ""}><span>${T(e.fr, e.en)}</span><b>${nn(e.a)}</b></li>`)
+        .join("") || `<li style="border:0;color:var(--mute)">${T("Ce que vous ajoutez arrive ici.", "What you add arrives here.")}</li>`;
+  }
+  // what to try next, and one spoken line for what just happened
+  function drawHint() {
+    const q = queue.length || sending,
+      added = D.items.length > 1;
+    $("hint").textContent = D.paid
+      ? on
+        ? q ? T("La fourmi livre au patron.", "The ant is delivering to the boss.") : T("Payé, et le patron est à jour. Au client suivant !", "Paid, and the boss is up to date. Next guest!")
+        : T("Remettez Internet : tout part chez le patron.", "Switch the Internet back on: it all goes to the boss.")
+      : !added
+        ? T("Touchez un plat pour l’ajouter à la note.", "Tap a dish to add it to the bill.")
+        : on
+          ? T("Maintenant, coupez Internet.", "Now switch the Internet off.")
+          : queue.length ? T("Encaissez : la tablette garde tout.", "Take the payment: the tablet keeps everything.") : T("Continuez à servir, sans Internet.", "Keep serving, with no Internet.");
+    $("say").textContent = D.say ? T(D.say.fr, D.say.en) : "";
   }
   function drawNet() {
+    drawHint();
     $("net").setAttribute("aria-checked", on);
     $("netl").textContent = on ? "Internet" : T("Internet coupé", "Internet off");
     $("wire").classList.toggle("off", !on);
@@ -711,32 +760,34 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
   async function send() {
     if (sending || !on || !queue.length) return drawNet();
     sending = true;
-    const me = run,
-      e = queue.shift();
+    const e = queue.shift();
     drawNet();
     if (!calm) {
       const w = $("wire"),
-        down = w.offsetHeight < 140,
+        up = w.offsetHeight < 80,
+        down = !up && w.offsetHeight < 140,
         s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       s.setAttribute("viewBox", "0 -40 100 140");
       s.style.cssText = "overflow:visible;color:#14211c";
       s.innerHTML = ant(e.pay ? "note" : "slip");
       w.append(s);
-      const r = down ? "rotate(180deg)" : "rotate(90deg)",
-        far = down ? `translateY(${w.offsetHeight - 58}px)` : `translateX(${w.offsetWidth - 58}px)`;
-      await s.animate([{ transform: "translate(0) " + r }, { transform: far + " " + r }], { duration: queue.length ? 650 : 1000, easing: "linear" }).finished;
+      if (up) s.style.zIndex = 2;
+      const r = up ? "rotate(0deg)" : down ? "rotate(180deg)" : "rotate(90deg)",
+        near = up ? `translateY(${w.offsetHeight - 40}px)` : "translate(0)",
+        far = up ? "translateY(-14px)" : down ? `translateY(${w.offsetHeight - 58}px)` : `translateX(${w.offsetWidth - 58}px)`;
+      await s.animate([{ transform: near + " " + r }, { transform: far + " " + r }], { duration: queue.length ? 650 : 1000, easing: "linear" }).finished;
       s.remove();
     }
-    if (me !== run) return;
     sending = false;
     const b = D.boss;
     if (e.pay) {
       b.till[e.pay] += e.a;
-      b.due = 0;
+      b.due -= e.a;
     } else b.due += e.a;
     b.feed.unshift(e);
     drawBoss(1);
-    send();
+    if (queue.length) send();
+    else drawNet();
   }
   $("menu").addEventListener("click", (v) => {
     const k = v.target.closest("[data-m]");
@@ -744,6 +795,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     const m = MENU[k.dataset.m];
     D.items.push(m);
     queue.push({ fr: m.fr, en: m.en, a: m.p });
+    D.say = { fr: m.fr + " ajouté à la note", en: m.en + " added to the bill" };
     draw(m);
     $("menu").children[k.dataset.m].focus({ preventScroll: true });
     send();
@@ -755,6 +807,7 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
       a = owed();
     D.paid = m.k;
     queue.push({ fr: "Reçu · " + m.fr, en: "Receipt · " + m.en, a, pay: m.k });
+    D.say = null;
     draw();
     $("again").focus({ preventScroll: true });
     send();
@@ -764,10 +817,15 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     drawNet();
     send();
   });
+  // the next guest: a new bill, on the same tablet and with the same connection
   $("again").addEventListener("click", () => {
-    $("wire").querySelectorAll("svg").forEach((s) => s.remove());
-    fresh();
+    D.items = [NIGHT];
+    D.paid = "";
+    D.say = { fr: "Nouveau client, chambre 2", en: "New guest, room 2" };
+    queue.push({ fr: "Nouveau séjour, chambre 2", en: "New stay, room 2", a: NIGHT.p });
     draw();
+    $("menu").children[0].focus({ preventScroll: true });
+    send();
   });
 
   /* ---------- who sees what ---------- */
@@ -781,6 +839,13 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
       [["Gestion des chambres", "Room management"], ["Non, aucun montant", "No, no amounts"], ["Nouvelles réservations et ménage", "New bookings and cleaning"], N, N, N],
       [["Comptable", "Accountant"], ["Reçus, en consultation", "Receipts, view only"], N, ["Consultation et export", "View and export"], ["Consultation et export", "View and export"], N],
     ];
+  const SHORT = [
+    [["Direction", "Management"], ["Voit tout et règle tout.", "Sees and sets up everything."]],
+    [["Réception", "Front desk"], ["Notes, paiements et réservations.", "Bills, payments and bookings."]],
+    [["Bar", "Bar"], ["Ses commandes, ses paiements et les arrivées à venir.", "Own orders, own payments and coming arrivals."]],
+    [["Gestion des chambres", "Room management"], ["Nouvelles réservations et ménage, sans voir aucun montant.", "New bookings and cleaning, without seeing any amount."]],
+    [["Comptable", "Accountant"], ["Reçus, rapports et Cigale, en consultation.", "Receipts, reports and Cigale, view only."]],
+  ];
   function drawRoles() {
     $("rh").innerHTML = "<td></td>" + COLS.map((c) => `<th scope="col">${T(...c)}</th>`).join("");
     $("rb").innerHTML = ROWS.map(
@@ -789,48 +854,70 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
         r.slice(1).map((c, i) => `<td class="${c[0].startsWith("Non") ? "n" : "y"}" data-fr="${COLS[i][0]}" data-en="${COLS[i][1]}">${T(...c)}</td>`).join("") +
         "</tr>",
     ).join("");
+    $("rl").innerHTML = SHORT.map((r) => `<div><h3>${T(...r[0])}</h3><p>${T(...r[1])}</p></div>`).join("");
   }
 
-  /* ---------- prices: keep the same as SUBP in the app and PLANS in the console ---------- */
-  const PLANS = [
-      { m: 1, p: 1500000 },
-      { m: 6, p: 8100000 },
-      { m: 12, p: 15000000 },
-    ],
-    TAB = 250000;
-  let tabs = 0;
-  function drawPlans() {
+  /* ---------- every WhatsApp link carries its message ---------- */
+  const wa = (L) => "https://wa.me/224623139312?text=" + encodeURIComponent(L.filter(Boolean).join("\n")),
+    HELLO = () => T("Bonjour, je voudrais une démonstration de Colony.", "Hello, I would like a demo of Colony."),
+    TYPES = [["Hôtel", "Hotel"], ["Bar", "Bar"], ["Restaurant", "Restaurant"], ["Autre", "Other"]];
+  let tabs = 0,
+    dur = 12;
+  function drawPlan() {
+    const mo = (m) => m + T(" mois", m > 1 ? " months" : " month");
     $("tn").textContent = tabs;
     $("tm").disabled = !tabs;
-    $("plans").innerHTML = PLANS.map((z) => {
-      const tot = z.p + tabs * TAB * z.m,
-        save = PLANS[0].p * z.m - z.p;
-      return `<div class="plan"><h3>${z.m} ${T("mois", z.m > 1 ? "months" : "month")}</h3><div class="n">${nn(tot)} <small>GNF</small></div><div>${z.m > 1 ? T("soit ", "that is ") + nn(tot / z.m) + T(" par mois", " per month") : T("sans engagement", "no commitment")}</div><div class="s">${save ? T("Vous économisez ", "You save ") + nn(save) : ""}</div></div>`;
-    }).join("");
+    $("tm").setAttribute("aria-label", T("Retirer une tablette", "Remove a tablet"));
+    $("tp").setAttribute("aria-label", T("Ajouter une tablette", "Add a tablet"));
+    $("dur").innerHTML = [1, 6, 12].map((m) => `<button type="button" data-d="${m}" aria-pressed="${m === dur}">${mo(m)}</button>`).join("");
+    $("askp").href = wa([
+      T("Bonjour, je voudrais connaître le prix de Colony.", "Hello, I would like to know the price of Colony."),
+      T("Durée : ", "Duration: ") + mo(dur),
+      T("Tablettes à louer : ", "Tablets to rent: ") + tabs,
+    ]);
   }
-  $("tm").addEventListener("click", () => { tabs = Math.max(0, tabs - 1); drawPlans(); });
-  $("tp").addEventListener("click", () => { tabs = Math.min(20, tabs + 1); drawPlans(); });
-
-  /* ---------- the demo request: the link carries the message ---------- */
+  $("tm").addEventListener("click", () => { tabs = Math.max(0, tabs - 1); drawPlan(); });
+  $("tp").addEventListener("click", () => { tabs = Math.min(20, tabs + 1); drawPlan(); });
+  $("dur").addEventListener("click", (e) => {
+    const k = e.target.closest("[data-d]");
+    if (!k) return;
+    dur = +k.dataset.d;
+    drawPlan();
+    $("dur").querySelector(`[data-d="${dur}"]`).focus({ preventScroll: true });
+  });
   function drawForm() {
     const v = (id) => $(id).value.trim(),
-      L = [T("Bonjour, je voudrais une démonstration de Colony.", "Hello, I would like a demo of Colony.")];
-    [["fn", "Nom", "Name"], ["fb", "Établissement", "Business"], ["fc", "Ville", "Town"], ["fr", "Chambres", "Rooms"]].forEach(([id, fr, en]) => {
-      if (v(id)) L.push(T(fr + " : ", en + ": ") + v(id));
-    });
-    $("fs").href = "https://wa.me/224623139312?text=" + encodeURIComponent(L.join("\n"));
+      ty = TYPES[$("ft").value];
+    $("fs").href = wa([
+      HELLO(),
+      v("fb") && T("Établissement : ", "Business: ") + v("fb"),
+      v("fc") && T("Ville : ", "Town: ") + v("fc"),
+      ty && T("Activité : ", "Type: ") + T(...ty),
+    ]);
+  }
+  function drawLinks() {
+    const k = $("ft").value;
+    $("ft").innerHTML = `<option value="">${T("Choisir", "Choose")}</option>` + TYPES.map((z, i) => `<option value="${i}">${T(...z)}</option>`).join("");
+    $("ft").value = k;
+    document.querySelectorAll("[data-w]").forEach((a) => (a.href = wa([HELLO()])));
+    drawForm();
   }
   $("f").addEventListener("input", drawForm);
   $("f").addEventListener("submit", (e) => { e.preventDefault(); $("fs").click(); });
 
-  /* the WhatsApp button on phones: after the hero, and not over the form */
-  const seen = { h: true, c: false },
+  /* phone menu: closes after a choice, a tap outside or Escape */
+  document.addEventListener("click", (e) => {
+    if ($("menub").open && (!$("menub").contains(e.target) || e.target.closest("a"))) $("menub").open = false;
+  });
+  document.addEventListener("keydown", (e) => e.key === "Escape" && ($("menub").open = false));
+
+  /* the WhatsApp button on phones: not over the hero, the demo or the forms */
+  const seen = { hero: true },
     waSeen = new IntersectionObserver((es) => {
-      es.forEach((e) => (seen[e.target.id === "contact" ? "c" : "h"] = e.isIntersecting));
-      $("wa").classList.toggle("on", !seen.h && !seen.c);
+      es.forEach((e) => (seen[e.target.id || "hero"] = e.isIntersecting));
+      $("wa").classList.toggle("on", !Object.values(seen).some(Boolean));
     });
-  waSeen.observe(hero);
-  waSeen.observe($("contact"));
+  [hero, $("demo"), $("prix"), $("contact")].forEach((e) => waSeen.observe(e));
 
   function show() {
     const en = root.lang === "en";
@@ -839,12 +926,24 @@ footer .c { width: 100%; font-size: 14px; color: #93a39a; }
     $("lang").setAttribute("aria-label", en ? "Passer en français" : "Switch to English");
     draw();
     drawRoles();
-    drawPlans();
-    drawForm();
+    drawPlan();
+    drawLinks();
+    // pictures and their descriptions in the page's language
+    document.querySelectorAll("[data-i]").forEach((e) => {
+      const k = e.tagName === "IMG" ? "src" : "srcset",
+        v = e.getAttribute(k).replace(/-(fr|en)\.webp/, `-${root.lang}.webp`);
+      if (v !== e.getAttribute(k)) e.setAttribute(k, v);
+      if (k === "src") {
+        e.dataset.fr = e.dataset.fr || e.alt;
+        e.alt = e.dataset[root.lang];
+      }
+    });
   }
   $("lang").addEventListener("click", () => {
     root.lang = root.lang === "fr" ? "en" : "fr";
     try { localStorage.setItem("ba-lang", root.lang); } catch (e) {}
+    try { history.replaceState(null, "", root.lang === "en" ? "?lang=en" : location.pathname); } catch (e) {}
+    document.querySelector("[rel=canonical]").href = "https://bigantsolutions.com/" + (root.lang === "en" ? "?lang=en" : "");
     show();
   });
   $("yr").textContent = Math.max(2026, new Date().getFullYear());
