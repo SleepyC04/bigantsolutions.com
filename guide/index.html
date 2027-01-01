@@ -1353,6 +1353,13 @@ footer button { background: none; border: 0; cursor: pointer; text-decoration: u
   }
   document.querySelectorAll(".appsw button").forEach(function (b) { b.addEventListener("click", function () { setApp(b.dataset.app); }); });
   lb.addEventListener("click", function () { setLang(root.lang === "fr" ? "en" : "fr"); });
+  // opened from the Android app (?store=1): Google Play does not allow an app to lead to another way to pay its
+  // subscription, so the pages and lines about paying are left out, and the links to the website too
+  if (/[?&]store=1/.test(location.search)) {
+    document.querySelectorAll('#fr-sub, #en-sub, #fr-q20, #en-q20, .cats a[href="#fr-sub"], .cats a[href="#en-sub"]').forEach(function (e) { e.remove(); });
+    document.querySelectorAll("td").forEach(function (e) { if (/^(Abonnement|Subscription)$/.test(e.textContent.trim())) e.closest("tr").remove(); });
+    document.querySelectorAll('a[href="/"], a[href^="https://app.bigantsolutions.com"]').forEach(function (e) { e.removeAttribute("href"); });
+  }
   var saved = null; try { saved = localStorage.getItem("ba-lang"); } catch (e) {}
   var p = new URLSearchParams(location.search);
   root.lang = p.get("lang") === "en" || p.get("lang") === "fr" ? p.get("lang") : saved || (/^en\b/i.test(navigator.language || "") ? "en" : "fr");
